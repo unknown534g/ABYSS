@@ -6,8 +6,9 @@ local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
-local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("ABYSS_V2")
-    :WaitForChild("Shared"):WaitForChild("Config"))
+local shared = game:GetService("ReplicatedStorage"):WaitForChild("ABYSS_V2"):WaitForChild("Shared")
+local Config = require(shared:WaitForChild("Config"))
+local CreatureCatalog = require(shared:WaitForChild("CreatureCatalog"))
 
 local store = DataStoreService:GetDataStore(Config.DataStoreName)
 
@@ -62,6 +63,7 @@ local function sanitize(raw: any): PlayerData
         for _, record in ipairs(raw.Creatures) do
             if type(record) == "table"
                 and type(record.CreatureId) == "string"
+                and CreatureCatalog[record.CreatureId] ~= nil
                 and #clean.Creatures < 500 then
                 table.insert(clean.Creatures, {
                     Uid = type(record.Uid) == "string" and record.Uid or HttpService:GenerateGUID(false),
