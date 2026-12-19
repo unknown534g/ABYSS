@@ -10,7 +10,7 @@ The game must feel like the player is actively exploring and making decisions. I
 
 ## 2. Core gameplay loop
 
-1. Spawn at the central underwater hub.
+1. Spawn in the colorful central hub.
 2. Check missions, equipment, skills, hoverboard, and available worlds.
 3. Choose an unlocked zone through a portal/gate and travel there.
 4. Explore connected paths, landmarks, hidden pockets, and points of interest.
@@ -19,7 +19,7 @@ The game must feel like the player is actively exploring and making decisions. I
 7. Navigate walkable routes, jumps, paths, optional traversal challenges, tool cooldowns, and carrying capacity. No oxygen or swimming system.
 8. Return to the hub.
 9. Add discoveries to the collection, receive currency/rewards, complete quests, and upgrade.
-10. Unlock deeper regions and discover new creatures, mechanics, and secrets.
+10. Unlock new worlds and discover new creatures, mechanics, and secrets.
 
 The first vertical slice should make this loop feel satisfying in the Shallows before content is expanded across every zone.
 
@@ -77,7 +77,7 @@ Six planned zones. They must be distinct environments rather than palette swaps.
 
 | Zone | Visual identity | Gameplay identity |
 |---|---|---|
-| The Shallows | Bright starter reef, warm sand, colorful coral shelves, shallow caverns | Learn diving, exploration, basic capture, and safe navigation |
+| The Shallows | Bright starter reef, warm sand, colorful coral shelves, shallow caverns | Learn walking, hoverboard traversal, exploration, basic capture, and safe navigation |
 | Coral Gardens | Dense sculpted coral towers, arches, gardens, and vivid schools of fish | Navigate branching coral routes and find creatures in cover |
 | Kelp Forest | Tall stylized kelp columns, winding channels, filtered green light | Hidden paths, navigation challenges, sonar discovery |
 | Sunken Ruins | Ancient submerged structures, broken plazas, statues, and treasure rooms | Environmental puzzles, exploration, and secrets |
