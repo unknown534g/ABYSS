@@ -1,152 +1,205 @@
-# ABYSS - Game Design
+# ABYSS - Full Game Design
 
-**Status:** working design target, not a statement that these features are implemented.
+**Status:** approved working target. This document describes what the game should become, not what is already implemented.
 
-## 1. Core fantasy
+## 1. Product vision
 
-The player is an explorer descending into a mysterious underwater world. Each dive should offer discovery, movement, decisions, and opportunities to use skills. Players return to the hub with creatures and rewards, improve their equipment, and gain access to more dangerous and unusual regions.
+ABYSS is a multiplayer underwater exploration and creature-collection adventure. The player is an explorer who prepares at a central hub, dives into visually distinct regions, searches for marine life and discoveries, uses active tools and skills to capture creatures, returns with rewards, improves equipment, and unlocks increasingly mysterious depths.
 
-The experience should support solo play and multiplayer sessions, with social moments such as showing collections, trading, and exploring together.
+The game must feel like the player is actively exploring and making decisions. It must not become a passive simulator or a menu-only collection game.
 
 ## 2. Core gameplay loop
 
-1. Prepare in the central lobby.
-2. Choose an unlocked diving region.
-3. Explore the environment and find creatures, points of interest, and resources.
-4. Use the appropriate skill or capture tool to interact with creatures.
-5. Manage the dive, including equipment limits and oxygen or other zone hazards where appropriate.
-6. Return to the lobby with collected rewards.
-7. Add discoveries to the collection, earn currency, and upgrade skills or equipment.
-8. Unlock the next region and repeat with new mechanics and discoveries.
+1. Spawn at the central underwater hub.
+2. Check missions, equipment, skills, and available dive zones.
+3. Choose an unlocked zone and begin a dive.
+4. Explore connected paths, landmarks, hidden pockets, and points of interest.
+5. Find creatures using observation and skills such as Sonar.
+6. Use a capture tool at the right moment. Different creatures may need different approaches.
+7. Manage dive constraints such as oxygen, depth, hazards, tool cooldowns, and carrying capacity where appropriate.
+8. Return to the hub.
+9. Add discoveries to the collection, receive currency/rewards, complete quests, and upgrade.
+10. Unlock deeper regions and discover new creatures, mechanics, and secrets.
 
-The first playable milestone should make this loop fun in the Shallows before the team builds all six zones.
+The first vertical slice should make this loop feel satisfying in the Shallows before content is expanded across every zone.
 
-## 3. World and zones
+## 3. Visual identity and art direction
 
-The six planned zones should have clearly different geometry, atmosphere, colors, landmarks, creatures, and gameplay.
+### Global style
 
-| Zone | Identity | Intended gameplay |
+- Stylized cartoon low-poly, not realistic.
+- Strong readable silhouettes, deliberate shape language, rounded/beveled forms, controlled exaggeration, and handcrafted composition.
+- Bright, inviting underwater colors with depth separation. Use turquoise/cyan water, warm sand, saturated coral accents, deep blues, and carefully placed glowing details.
+- Soft stylized lighting, readable shadows, subtle underwater haze, controlled rays/caustics, bubbles, and particles. Effects must support readability rather than obscure the scene.
+- Surfaces should feel authored: coherent materials, color variation, edge treatment, and deliberate prop placement.
+- Build important visible props and creatures as Blender meshes or well-made modular kits. Do not present primitive blockouts as finished art.
+- Avoid the generic AI-generated look: repeated asset clusters, random clutter, excessive glow, noisy colors, floating decoration without purpose, and generic symmetrical layouts.
+
+### Quality references
+
+Study polished Roblox worlds and interfaces for quality standards: clear navigation, strong landmarks, interesting negative space, well-composed vistas, readable interactions, responsive UI, and consistent art direction. Use references for design analysis only. Do not copy their maps, models, branding, names, or UI layouts.
+
+### Build order for art
+
+1. Establish an ABYSS visual bible: palette, materials, shape language, lighting, creature proportions, icon style, typography, and UI components.
+2. Create a polished new hub prototype as the visual benchmark.
+3. Create a polished Shallows prototype that matches the hub's art direction.
+4. Create a UI prototype that visually belongs to the world.
+5. Review screenshots and in-game camera views at normal play distance and mobile aspect ratios.
+6. Only after the replacements are accepted, migrate/replace old environment art. Preserve backups.
+
+### Environment rules
+
+- Every zone must have a distinct macro silhouette, route structure, focal landmark, palette, flora, rock formations, and points of interest.
+- Avoid flat empty floors and repeated decorations.
+- Use layered foreground, midground, and distant silhouettes to create depth.
+- Guide players with color, lighting, environmental framing, signage, and landmarks rather than cluttering the screen with arrows.
+- Provide safe navigation and readable routes, while leaving optional hidden areas for discovery.
+- Keep performance budgets in mind from the first asset.
+
+### UI rules
+
+The current basic coin/toast HUD is a prototype, not the finished UI.
+
+Create a consistent cartoon UI system with:
+- A compact main HUD for currency, oxygen/dive status, active tool/skill, and interaction hints.
+- Inventory and collection book with clear creature cards, rarity treatment, discovery status, and useful sorting/filtering.
+- Skills and equipment panels with stats, unlock requirements, and upgrade feedback.
+- Zone selection with unlock requirements and clear zone identity.
+- Quests/daily rewards, shop, trading, settings, and accessibility panels.
+- Toasts, progress feedback, confirmations, errors, cooldown states, and tutorial prompts.
+- Responsive layout for mouse/keyboard, touch, and controller where practical. Do not obscure important gameplay on mobile.
+- Consistent typography, spacing, borders, icon style, button states, and color semantics.
+
+## 4. World and zones
+
+Six planned zones. They must be distinct environments rather than palette swaps.
+
+| Zone | Visual identity | Gameplay identity |
 |---|---|---|
-| The Shallows | Bright starter reef, warm sand, friendly coral | Learn movement, exploration, and basic capture |
-| Coral Gardens | Dense, colorful coral formations | Navigate routes and find creatures among cover |
-| Kelp Forest | Tall kelp columns, winding paths, filtered light | Search through hidden routes and use sonar |
-| Sunken Ruins | Ancient submerged structures and treasure | Explore landmarks and solve simple environmental puzzles |
-| The Deep | Darker blue environment and unusual life | Stronger equipment requirements and more challenging encounters |
-| Abyssal Trench | Vast, mysterious endgame depths | Advanced challenges and the rarest discoveries |
+| The Shallows | Bright starter reef, warm sand, colorful coral shelves, shallow caverns | Learn diving, exploration, basic capture, and safe navigation |
+| Coral Gardens | Dense sculpted coral towers, arches, gardens, and vivid schools of fish | Navigate branching coral routes and find creatures in cover |
+| Kelp Forest | Tall stylized kelp columns, winding channels, filtered green light | Hidden paths, navigation challenges, sonar discovery |
+| Sunken Ruins | Ancient submerged structures, broken plazas, statues, and treasure rooms | Environmental puzzles, exploration, and secrets |
+| The Deep | Large dark-blue rock formations, glowing life, unusual silhouettes | More demanding gear and encounters |
+| Abyssal Trench | Massive vertical scale, dramatic depth, rare bioluminescent forms | Endgame exploration, advanced challenges, rare discoveries |
 
-Do not build the zones as six recolors of the same flat map. Each region needs a recognizable layout and at least one memorable landmark or traversal feature.
+Each zone needs: a recognizable entrance, central landmark, several exploration routes, a safe return/navigation method, unique creature set, distinct color identity, and at least one special gameplay feature.
 
-## 4. Creatures and collection
+## 5. Creatures and collection
 
-**Initial content target:** 24 creatures, approximately four per zone, with room to expand.
+Initial target: at least 24 distinctive creatures, roughly four per zone. This is a launch content target, not a limit.
 
-Creatures should have distinctive silhouettes, readable behavior, and appealing stylized designs. Rarity should communicate discovery value without making ordinary creatures feel useless.
+Creature requirements:
+- Unique silhouettes and readable animation/behavior.
+- Clear habitat/zone and discovery method.
+- Rarity and useful attributes.
+- Size variants and optional mutations only where they add meaningful variety.
+- Distinct capture difficulty or preferred tools for selected creatures.
+- Collection book/gallery with discovery state, rarity, habitat, size/variants, and useful sorting.
+- Duplicate handling, inventory capacity, and clear rewards.
 
-The collection system should support:
-- Creature discovery and collection records.
-- Rarity and useful creature attributes.
-- Size or variant differences where they add meaningful variety.
-- Optional mutations or special appearances.
-- A collection book or gallery.
-- Clear inventory capacity and duplicate handling.
+Suggested rarity ladder: Common, Uncommon, Rare, Epic, Legendary, Mythic. Balance actual probabilities through testing. Ordinary discoveries should remain useful.
 
-Creature data should be configuration-driven. The server must validate capture success and award the creature.
+## 6. Skills and capture tools
 
-## 5. Skills and tools
+Planned tool set:
+- **Harpoon:** starter active capture tool. Easy to understand and responsive.
+- **Capture Net:** alternate capture method suited to certain movement patterns or groups.
+- **Abyss Trap:** placeable device for a timed or conditional capture opportunity.
+- **Sonar:** reveals nearby creatures, points of interest, or hidden routes.
+- **Shockwave:** area interaction/defense tool with clear cooldown and balanced limits.
+- **Abyssal Core:** late-game special ability concept; define its role and balance before implementation.
 
-Planned skill/tool set:
+Skills should unlock through meaningful play. Optional paid access may offer earlier access or convenience, but the complete core adventure must remain achievable without paying. All skill effects, cooldowns, captures, and rewards must be validated server-side.
 
-- **Harpoon:** starter tool and basic capture interaction.
-- **Capture Net:** an alternate capture method.
-- **Abyss Trap:** placeable tool for a timed or conditional capture opportunity.
-- **Sonar:** reveals nearby points of interest or helps locate creatures.
-- **Shockwave:** an area interaction skill with balanced limits.
-- **Abyssal Core:** a late-game or optional premium-themed skill concept.
+## 7. Equipment and progression
 
-Skills should unlock through meaningful play. Optional paid access may shorten progression or offer convenience, but core regions and a satisfying free progression path must remain achievable without paying.
+Equipment categories:
+- Diving suit and depth rating.
+- Oxygen capacity or dive duration.
+- Fins/propulsion and movement handling.
+- Capture tool capacity/effectiveness.
+- Storage/carry capacity.
+- Utility upgrades related to sonar or exploration.
 
-Each skill needs a clear purpose, readable feedback, cooldown or resource rules, and server-side validation.
+Progression should have visible goals, understandable costs, and meaningful choices. Tune stats and prices through playtests, not arbitrary permanent assumptions. Deeper zones may require gear, but avoid artificial paywalls.
 
-## 6. Equipment and progression
+## 8. Hub and social spaces
 
-Equipment upgrades should support deeper exploration and give players visible goals. Planned categories include diving gear, oxygen capacity, movement or propulsion, capture capacity, and tool improvements.
-
-Exact stats and prices should be balanced through playtesting rather than guessed once and treated as final. Deeper zones can introduce new requirements, but avoid progress walls that exist only to force purchases.
-
-## 7. Lobby and social hub
-
-The planned central hub includes:
-
+The hub should become a memorable, polished environment with a strong focal point and clear navigation. Planned areas:
 - Central Plaza and spawn.
-- Diving Gates leading to unlocked zones.
+- Diving Gates for the six regions.
 - Trading Hub.
-- Creature Gallery.
+- Creature Gallery / display area.
 - Skill Shop.
 - Equipment Upgrade Shop.
-- Social area for meeting other players.
+- Social and party area.
+- Quest board and tutorial area.
 
-The lobby should be a memorable, attractive environment with a strong focal point, clear navigation, and distinct shop identities. It must use the same polished stylized-cartoon visual language as the zones.
+Each area needs its own visual identity and readable signage. Use custom meshes, landmarks, lighting, and deliberate composition. The hub should not look like a collection of generic Parts.
 
-## 8. Interface
+## 9. Interface and onboarding
 
-The UI should be clean, readable, and consistent with the world. Planned screens and panels:
-
-- Main HUD, currency, oxygen or dive status, and interaction prompts.
+Planned:
+- Main HUD, currency, oxygen/dive status, tool/skill state, interaction prompts.
 - Inventory.
-- Creature collection book.
+- Creature Collection Book/Gallery.
 - Skills.
-- Equipment and upgrades.
+- Equipment/upgrades.
 - Zone selection and unlock requirements.
-- Quests and daily rewards.
+- Quest log and daily rewards.
 - Shop.
 - Trading.
-- Settings and accessibility.
+- Settings/accessibility.
+- New-player tutorial and contextual prompts.
 
-Design for mouse/keyboard, touch, and controller where practical. Do not let large panels obscure essential gameplay on mobile.
+Onboarding should teach one action at a time: move/explore, locate a creature, capture it, return, view collection, and upgrade.
 
-## 9. Economy and monetization
+## 10. Economy and monetization
 
-Use a simple, understandable in-game economy. Rewards should come from exploration, captures, quests, and progression.
+Use clear soft-currency rewards from exploration, captures, quests, and milestones. Add sinks such as equipment, skill unlocks, storage, and cosmetics.
 
-Possible future monetization includes cosmetics, optional convenience, and clearly described game passes or developer products. No real product IDs or Robux prices should be invented. Do not configure or publish paid products without the owner's explicit approval.
+Potential optional purchases:
+- Cosmetic effects, skins, trails, emotes, and display themes.
+- Convenience or progression accelerators.
+- Optional skill bundles/early unlocks, provided equivalent core gameplay remains earnable by playing.
+- Carefully balanced passes or products after the core game is fun.
 
-Avoid deceptive countdowns, manipulative pressure, or paywalls that make the free game feel broken. Paid options must be transparent and must not compromise fair multiplayer play.
+Never invent product IDs or prices. Do not spend Robux, create/configure paid products, or publish monetization without explicit owner approval. Avoid deceptive urgency or paywalls that make free progression feel broken. Paid advantages must not destroy fair multiplayer interactions.
 
-## 10. Quests and social systems
+## 11. Quests, social, and multiplayer
 
-Planned systems include:
-- Beginner tutorial.
+- Beginner tutorial and milestone rewards.
 - Daily quests and rewards.
 - Zone discovery objectives.
 - Creature collection milestones.
-- Trading with server-side ownership and validation.
-- Social spaces and ways to show off discoveries.
+- Party/co-op exploration where useful.
+- Trading with atomic server-side ownership validation and final confirmation by both players.
+- Social hub and creature display options.
 
-Trading must protect players from duplication, spoofed ownership, and interrupted transactions. A trade should only complete after both sides confirm the exact final offer.
+Prevent duplication, spoofed ownership, interrupted trades, and client-side reward manipulation.
 
-## 11. Technical requirements
+## 12. Technical architecture
 
-- Server-authoritative currency, inventory, captures, unlocks, trades, and purchases.
-- DataStore persistence with safe loading, saving, retry handling, and session-conflict protection.
-- Rate limits and validation for remote events.
-- Data-driven configuration for creatures, zones, skills, equipment, and rewards.
-- Mobile-aware controls and UI.
-- Streaming and asset optimization for larger environments.
-- Clear error handling and useful debug output.
-- Test multiplayer behavior, reconnects, and data failure cases before release.
+- Server-authoritative capture, currency, inventory, upgrades, unlocks, trades, and purchases.
+- DataStore persistence with safe load/save, retry handling, autosave, and session-conflict protection.
+- Strict validation and rate limits on client-to-server remotes.
+- Data-driven configuration for creatures, zones, rarities, skills, equipment, and rewards.
+- Clear separation between client presentation and server authority.
+- Mobile-aware controls/UI, streaming, and optimized assets.
+- Useful logging, error handling, and test harnesses that do not accidentally load separate module state and misrepresent live server state.
+- Multiplayer tests, reconnects, save failures, and exploit-resistance checks before release.
 
-## 12. Audio and atmosphere
+## 13. Audio and atmosphere
 
-Use properly licensed or original underwater ambience, zone-specific music, and concise interaction sounds. Audio IDs must be verified and approved for use. Add bubbles, particles, light rays, and underwater effects only where they improve readability and atmosphere.
+Use original or properly licensed underwater ambience, distinct zone music, creature sounds, and short interaction feedback. Verify permissions and asset IDs. Sound should add atmosphere without masking important UI/audio cues.
 
-## 13. Quality bar
+## 14. Definition of done
 
-ABYSS should feel deliberately art-directed:
-- Consistent stylized materials and silhouettes.
-- A focused palette for each region.
-- Terrain and meshes that create interesting exploration routes.
-- Distinct landmarks and memorable creature designs.
-- Responsive feedback for every important player action.
-- Smooth performance on common mobile devices.
-
-A feature is not complete until it has been implemented, tested in Roblox, and its status recorded in `PROJECT_STATE.md`.
+A feature is not done because code was written. It is done only when:
+1. It is implemented in the intended Roblox location.
+2. It works in a Play test.
+3. Server/client responsibilities and edge cases are checked.
+4. Desktop and mobile implications are reviewed.
+5. The tested result, limitations, and changed objects are recorded in PROJECT_STATE.md and TASKS.md.
