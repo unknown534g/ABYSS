@@ -37,7 +37,7 @@ It must feel like a finished, inviting Roblox adventure. It must not look realis
 - Creatures must be expressive, cute or intriguing, and immediately recognizable by silhouette.
 - Use stylized proportions, clear eyes/features where appropriate, appealing color blocking, and simple readable animation.
 - Each creature needs a distinct identity. Do not recolor the same base mesh twenty-four times and call them unique.
-- Animation should communicate swimming, idle behavior, alertness, escape, and capture feedback where appropriate.
+- Creature animation may include swimming, hovering, idle behavior, alertness, escape, and capture feedback. Player locomotion is walking/running on solid paths, with optional hoverboard riding, never underwater swimming.
 - Match creature scale and colors to its habitat.
 
 ## 4. UI style
@@ -122,3 +122,29 @@ Provide:
 6. Reuse the accepted style system consistently across the complete game.
 
 The quality bar applies to the complete game, not just the first zone.
+
+
+## 9. Player movement and simulator UI direction
+
+### Player locomotion
+- Players walk and run normally on solid, walkable seabed paths and fantasy underwater terrain.
+- Do not implement underwater swimming movement, swim animations for the player, oxygen meters, or realistic underwater physics as core mechanics.
+- Creatures may swim/float as NPCs.
+- Hoverboards are a signature traversal feature. They ride above walkable ground and need polished acceleration, steering, boost, braking, idle, mount, and dismount animations/effects.
+
+### Left-side simulator navigation
+- Use a colorful, polished vertical navigation rail on the left side of the screen.
+- Include clear icon buttons for Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, and Settings.
+- Panels should open cleanly without obscuring too much of the world.
+- On mobile, collapse the rail into a thumb-friendly expandable menu.
+- Keep gameplay controls and key world interactions unobstructed.
+
+### Gamepass panel
+- A dedicated Gamepasses button belongs in the left navigation.
+- Gamepass cards must show the exact benefit and a clear Roblox purchase prompt.
+- Example concepts: VIP cosmetic/title, coin boost, extra storage/equip slots, exclusive hoverboard appearance.
+- Do not hard-code fake pass IDs or prices; verify ownership on the server and keep a meaningful free progression path.
+- Never use deceptive timers, confusing purchase buttons, or manipulative pressure.
+
+### Required style review
+Review screenshots of the player walking, riding a hoverboard, opening the left menu, and viewing the Gamepasses panel. Judge at actual gameplay scale on desktop and a mobile layout.
