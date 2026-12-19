@@ -30,6 +30,10 @@ local dirty: {[number]: boolean} = {}
 local generations: {[number]: number} = {}
 local saving: {[number]: boolean} = {}
 
+local function isFiniteNumber(value: any): boolean
+    return type(value) == "number" and value == value and value > -math.huge and value < math.huge
+end
+
 local function newProfile(): PlayerData
     return {
         SchemaVersion = Config.DataSchemaVersion,
@@ -50,8 +54,8 @@ local function sanitize(raw: any): PlayerData
         return clean
     end
 
-    if type(raw.Coins) == "number" and raw.Coins >= 0 then
-        clean.Coins = math.floor(raw.Coins)
+    if isFiniteNumber(raw.Coins) and raw.Coins >= 0 then
+        clean.Coins = math.clamp(math.floor(raw.Coins), 0, 1_000_000_000)
     end
 
     if type(raw.Creatures) == "table" then
@@ -62,7 +66,7 @@ local function sanitize(raw: any): PlayerData
                 table.insert(clean.Creatures, {
                     Uid = type(record.Uid) == "string" and record.Uid or HttpService:GenerateGUID(false),
                     CreatureId = record.CreatureId,
-                    CapturedAt = type(record.CapturedAt) == "number" and record.CapturedAt or os.time(),
+                    CapturedAt = isFiniteNumber(record.CapturedAt) and math.clamp(math.floor(record.CapturedAt), 0, os.time() + 86400) or os.time(),
                 })
             end
         end
@@ -71,7 +75,7 @@ local function sanitize(raw: any): PlayerData
     if type(raw.Upgrades) == "table" then
         for key in pairs(clean.Upgrades) do
             local value = raw.Upgrades[key]
-            if type(value) == "number" then
+            if isFiniteNumber(value) then
                 clean.Upgrades[key] = math.clamp(math.floor(value), 0, 100)
             end
         end
@@ -141,6 +145,12 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
     end
     if #profile.Creatures >= 500 then
         return false, "Your collection is full."
+    end
+    if type(creatureId) ~= "string" or #creatureId > 64 then
+        return false, "Invalid creature."
+    end
+    if not isFiniteNumber(coins) or coins < 0 or coins > 100000 then
+        return false, "Invalid capture reward."
     end
 
     table.insert(profile.Creatures, {
