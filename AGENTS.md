@@ -59,3 +59,8 @@ Any model may contribute scoped plans, docs, scripts, code reviews, or visual cr
 - Add a polished simulator-style left navigation rail with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings.
 - Gamepass benefits must be clearly displayed, Roblox purchase prompts used, ownership verified server-side, and no invented IDs/prices. Maintain meaningful free progression.
 - Make the world walkable and playful; underwater is the visual theme, not a swimming control scheme.
+
+
+## Detailed system specifications
+
+Before implementing hoverboards or the simulator UI, read HOVERBOARD_SPEC.md and SIMULATOR_UI_SPEC.md. These are acceptance contracts, not optional suggestions. Players walk on ground; hoverboards are major traversal progression; the left-side menu includes Gamepasses and Hoverboards. Do not implement player swimming or oxygen/dive meters.
