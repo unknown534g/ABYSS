@@ -14,6 +14,10 @@ Claude's five-hour usage limit has now run out. An earlier notice said it resets
 
 **Do not rebuild ArtKit_v2.** Resume by verifying the existing .blend and FBX files, finish the pending renders, and show the visual results to the owner.
 
+## Required documents on resume
+
+Read `STYLE_GUIDE.md`, `GAME_DESIGN.md`, `AGENTS.md`, `TASKS.md`, and `PROJECT_STATE.md` before continuing. `STYLE_GUIDE.md` is the acceptance standard for all visual work.
+
 ## Owner's full-game goal
 
 Build the complete ABYSS Roblox game at polished quality:
