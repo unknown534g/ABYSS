@@ -33,9 +33,15 @@ local snapshotRemote = ensureRemote("RequestSnapshot")
 local snapshotUpdated = ensureRemote("SnapshotUpdated")
 ensureRemote("CaptureFeedback")
 
+local shared = root:WaitForChild("Shared")
+local Config = require(shared:WaitForChild("Config"))
+
 local services = script.Parent:WaitForChild("Services")
 local DataService = require(services:WaitForChild("DataService"))
 local CaptureService = require(services:WaitForChild("CaptureService"))
+
+local loading: {[number]: boolean} = {}
+local snapshotRequestAt: {[number]: number} = {}
 
 local function sendSnapshot(player: Player)
     local snapshot = DataService:GetSnapshot(player)
@@ -44,29 +50,55 @@ local function sendSnapshot(player: Player)
     end
 end
 
-Players.PlayerAdded:Connect(function(player)
+local function loadPlayer(player: Player)
+    if loading[player.UserId] or DataService:GetSnapshot(player) then
+        return
+    end
+    loading[player.UserId] = true
     local loaded = DataService:Load(player)
+    loading[player.UserId] = nil
+
+    if not player:IsDescendantOf(Players) then
+        if loaded then
+            DataService:Release(player)
+        end
+        return
+    end
+
     if not loaded then
         player:Kick("Your ABYSS data could not be loaded safely. Please rejoin.")
         return
     end
     sendSnapshot(player)
-end)
+end
+
+Players.PlayerAdded:Connect(loadPlayer)
+for _, player in ipairs(Players:GetPlayers()) do
+    task.spawn(loadPlayer, player)
+end
 
 snapshotRemote.OnServerEvent:Connect(function(player)
+    local now = os.clock()
+    local previous = snapshotRequestAt[player.UserId] or 0
+    if now - previous < 1 then
+        return
+    end
+    snapshotRequestAt[player.UserId] = now
     sendSnapshot(player)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
     DataService:Save(player)
     DataService:Release(player)
+    loading[player.UserId] = nil
+    snapshotRequestAt[player.UserId] = nil
 end)
 
 CaptureService:Start(DataService)
 
 task.spawn(function()
     while true do
-        task.wait(90)
+        task.wait(Config.Saving.AutosaveInterval)
         for _, player in ipairs(Players:GetPlayers()) do
             if DataService:IsDirty(player) then
                 DataService:Save(player)
