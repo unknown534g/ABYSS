@@ -3,7 +3,7 @@
 -- Balance values are provisional and must be playtested.
 
 local Config = {
-    DataStoreName = "ABYSS_PlayerData_v1",
+    DataStoreName = "ABYSS_V2_TEST_PlayerData",
     DataSchemaVersion = 1,
 
     Capture = {
