@@ -22,7 +22,9 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 
 - [ ] Produce the ABYSS visual bible: palette, materials, lighting, shape language, scale, creature proportions, iconography, typography, and UI components.
 - [ ] Study quality references for Roblox environments and UI. Analyze composition, readability, and navigation; do not copy assets or layouts.
-- [?] Blender modular low-poly Shallows kit is blocked: Claude reports its Blender MCP connection to localhost:9876 was refused. No Blender objects, renders, exports, or local folders were changed. Resume when Blender 5.3 is open with the MCP add-on enabled and its server listening. Planned deliverables: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms, targeting approximately 300 triangles or fewer per mesh.
+- [x] Restore Blender MCP connection: Blender 5.3 responds on localhost:9876 after the owner opened Blender, enabled the add-on, and started the server.
+- [x] Inspect the currently open Blender scene read-only: Camera and Light are present; default Cube is active; prior CoralRock meshes are absent; scene contains 3 objects and 1 mesh datablock. No changes were made.
+- [~] Check the known ABYSS_Assets folder for the previous .blend/FBX exports. If the split FBX exists, import it into a new collection without deleting or overwriting anything. If it does not, leave the prior coral work aside and proceed with ArtKit_v1 independently. Planned deliverables: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms, targeting approximately 300 triangles or fewer per mesh.
 - [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
 - [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
@@ -105,7 +107,7 @@ Claude completed a read-only inspection and reported no changes:
 - MainHUD still contains only the two starter labels; it is not the final UI.
 - No changes were made during this inspection.
 
-Next active task: restore the Blender MCP connection, then create the Blender Shallows asset kit locally, render previews, report per-mesh triangle counts and show the source project. Current blocker: Claude reports connection refused at localhost:9876; no Blender changes were made. Do not upload Roblox assets or replace the old map before owner review/approval.
+Next active task: check for previously exported Blender source/FBX files in C:\\Users\\selim\\ABYSS_Assets\\. Preserve the current default scene and all found files. Reimport the known split coral FBX into a new collection only if it exists; otherwise proceed with ArtKit_v1 independently. Then build and render the Shallows asset kit locally. Do not upload Roblox assets or replace the old map before owner review/approval.
 
 ## Current blockers and rules
 
