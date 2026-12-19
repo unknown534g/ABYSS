@@ -26,7 +26,7 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [x] Inspect the currently open Blender scene read-only: Camera and Light are present; default Cube is active; prior CoralRock meshes are absent; scene contains 3 objects and 1 mesh datablock. No changes were made.
 - [~] Check the known ABYSS_Assets folder for the previous .blend/FBX exports. If the split FBX exists, import it into a new collection without deleting or overwriting anything. If it does not, leave the prior coral work aside and proceed with ArtKit_v1 independently. Planned deliverables: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms, targeting approximately 300 triangles or fewer per mesh.
 - [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
-- [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
+- [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations, after the refined kit is visually reviewed. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
 - [ ] Build a complete UI visual prototype: main HUD, inventory, collection book, skills, equipment, zone selection, quests, shop, trading, settings, toast/feedback components.
 - [ ] Ensure the UI design is consistent, polished, readable, and works at mobile aspect ratios.
@@ -107,7 +107,40 @@ Claude completed a read-only inspection and reported no changes:
 - MainHUD still contains only the two starter labels; it is not the final UI.
 - No changes were made during this inspection.
 
-Next active task: check for previously exported Blender source/FBX files in C:\\Users\\selim\\ABYSS_Assets\\. Preserve the current default scene and all found files. Reimport the known split coral FBX into a new collection only if it exists; otherwise proceed with ArtKit_v1 independently. Then build and render the Shallows asset kit locally. Do not upload Roblox assets or replace the old map before owner review/approval.
+Next active task: perform one bounded quality refinement pass on ArtKit_v1, render close-up multi-angle previews that can be judged clearly, correct the overly procedural shapes, then present the updated kit for owner review. Only after review should the Shallows layout proceed. Do not upload Roblox assets or replace the old map before owner review/approval.
+
+## Blender kit first-pass report (2026-12-20)
+
+Claude reports the previous split FBX was found and imported into a new Blender collection named Recovered_CoralAssets (8 objects, 360 triangles total). No saved prior .blend file was found. The original source FBX files were left untouched.
+
+Claude then created ArtKit_v1 locally:
+- ArtKit_v1.blend saved as a copy.
+- Ten individual FBX exports named ART_*.fbx.
+- Three contact sheets in the renders folder (front, three-quarter, top).
+- Output folder: C:\\Users\\selim\\ABYSS_Assets\\ArtKit_v1\\
+- Existing Cube, Camera, Light, recovered coral objects, and original FBX files were reportedly left untouched.
+- No Roblox upload was performed.
+- No Shallows layout has been started.
+
+First-pass triangle counts:
+| Mesh | Triangles | Material |
+|---|---:|---|
+| ART_Coral_Branching_01 | 288 | Coral_Orange #FF9650 |
+| ART_Coral_Plate_01 | 320 | Coral_Yellow #FFD75A |
+| ART_Coral_Brain_01 | 320 | Coral_Purple #A06EE6 |
+| ART_Coral_Tube_01 | 192 | Coral_Pink #FF78A0 |
+| ART_Rock_Arch_Heavy_01 | 260 | Rock_Teal #2D5F69 |
+| ART_Rock_Arch_Slender_01 | 260 | Rock_Sand #C9B48A |
+| ART_Cave_Entrance_01 | 342 | Cave_Shadow #1E3A46 |
+| ART_Kelp_Curve_01 | 120 | Kelp_Green #3FA66A |
+| ART_Kelp_Curve_02 | 120 | Kelp_Green #3FA66A |
+| ART_Kelp_Curve_03 | 120 | Kelp_Light #7ED67A |
+
+Total reported: 2,342 triangles. Coral_Cyan #5AE1E6 is defined but unused. Plate, brain, and cave exceed the approximate 300-triangle target slightly.
+
+Quality assessment from Claude: the silhouettes and details still look procedural/basic; arches are smooth loops, kelp are bent tapered ribbons, branch/tube corals are cylinder unions, brain coral lacks readable ridged folds, and cave is an arch plus flat disc without convincing interior depth. Current contact sheets were too distant to inspect fine detail. Treat this as a first blockout kit, not final approved art.
+
+Next action: do one focused refinement pass, especially brain coral surface folds, more organic coral branching/plate variation, more sculpted asymmetrical arches, a cave with visible interior depth/thickness, and kelp with multiple shaped blades. Re-render close-up views with useful framing and show per-mesh triangle counts. Keep all work local. No upload or replacement is approved.
 
 ## Current blockers and rules
 
