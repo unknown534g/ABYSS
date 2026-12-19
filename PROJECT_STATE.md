@@ -50,11 +50,17 @@ Planned local deliverables, now partially superseded by the first-pass kit:
 - Target approximately 300 triangles or fewer per mesh where practical.
 - Multi-angle renders, Blender source project, FBX exports, per-mesh triangle counts, and palette hex values.
 
-All work is to remain local until the owner reviews previews and explicitly approves Roblox asset upload. No upload is currently authorized or completed. The next step is a single focused refinement pass, followed by a well-framed preview review. Only then should a side-by-side Shallows layout be built using the accepted meshes.
+## ArtKit_v2 refinement checkpoint (2026-12-20)
+
+Claude reports that it created a separate collection named `ArtKit_v2` and refined nine meshes. The tube coral was not part of the refinement list, so the v1 tube was carried over unchanged to complete the ten-mesh set. Claude reports that ten FBX exports and `ArtKit_v2.blend` were saved. The next action was to render each mesh close-up from front, side, and three-quarter views and create a full-kit contact sheet. Claude's usage limit ran out during this stage; the renders are not confirmed complete.
+
+No Roblox upload was reported. No Shallows layout has been started. The v2 project and exports are local and must be verified by checking the actual files when Claude resumes. Do not rebuild or overwrite v1/v2 files. Resume by rendering and verifying the existing v2 assets, then present previews for owner review.
+
+All work is to remain local until the owner reviews previews and explicitly approves Roblox asset upload. No upload is currently authorized or completed. Only after visual review should a side-by-side Shallows layout be built using the accepted meshes.
 
 ## Claude usage-limit handoff (2026-12-20)
 
-The owner reports Claude's UI says over 90% of its five-hour usage allowance is used and the limit resets at 5:20 AM. No exact remaining token count is known. This is not a project failure and does not mean work has been lost. The next session must read CURRENT_HANDOFF.md and continue from the same local paths. Claude should use any remaining allowance for a safe checkpoint and only small high-impact refinements; it should not start a large Shallows build immediately before the reset.
+The owner reports Claude's five-hour usage limit has now run out. An earlier Claude notice stated the limit would reset at 5:20 AM; check Claude's current interface for the actual availability rather than assuming it has reset. This is a temporary usage limit, not a Blender or project failure. The latest saved work is ArtKit_v2.blend plus ten FBX exports. Rendering was pending at the cutoff. Resume from CURRENT_HANDOFF.md and do not rebuild.
 
 ## Roblox experience
 
