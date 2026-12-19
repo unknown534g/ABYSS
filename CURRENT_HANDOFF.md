@@ -113,3 +113,10 @@ Never claim an asset is in Roblox if it exists only in Blender/local files. Dist
 3. Review the visual quality against GAME_DESIGN.md.
 4. Update GitHub only with evidence actually reported or inspected.
 5. Prepare the next Claude task without pretending to control Claude's usage limits or local machine.
+
+
+## Visual-style lock and multi-model collaboration
+
+The owner reconfirmed the desired target: **cartoony, playful, colorful, and genuinely playable**. All visual/environment/UI work must follow STYLE_GUIDE.md. The style cannot be guaranteed by prose alone; enforce the visual acceptance gates with actual Blender renders, Roblox in-game screenshots at normal player scale, mobile-sized UI review, and owner approval.
+
+ChatGPT can work directly with the private GitHub repo for docs, design, script drafting, and code review. Claude currently operates the local Blender and Roblox Studio MCP tools. Other models can contribute independently if they have repository/file access and suitable tools, but they are not automatically connected to Claude's MCP session. Only one agent may modify the live Roblox Studio place at a time. Use versioned files/branches and a single Studio integration operator.
