@@ -28,7 +28,11 @@ The next planned work is a local Blender asset kit for the Shallows: four coral 
 
 ## Blender asset-work status (2026-12-20)
 
-Claude attempted to start the Shallows Blender asset kit but could not connect to the local Blender MCP server; connection to `localhost:9876` was refused. Claude reports that no Blender objects, renders, exports, or local folders were changed. The Blender 5.3 MCP add-on/server must be started on the owner's machine before Blender asset creation can resume.
+Blender MCP connection is now working: the owner opened Blender 5.3, enabled the MCP add-on, and started its server; Claude confirmed a response from `localhost:9876`.
+
+Claude performed a read-only inspection of the current Blender scene. Camera and Light are present; the active object is the default Cube. The prior CoralRock objects and split pieces are absent. Datablock counts indicate a fresh startup-like scene with 3 objects and 1 mesh (the Cube). No scene changes were made.
+
+Previously reported local exports include `C:\\Users\\selim\\ABYSS_Assets\\ABYSS_CoralRocks_Split.fbx`. The existence of that file, any original FBX, or a saved `.blend` must be checked on the actual machine before assuming it remains available. Check the `ABYSS_Assets` folder first. If the split FBX exists, import it into a new collection without overwriting or deleting anything. If no prior source/export exists, continue creating ArtKit_v1 independently. Do not delete the default Cube, Camera, or Light.
 
 Planned local deliverables, not yet created:
 - Four coral forms: branching, plate, brain, and tube, with palette material/color variants.
