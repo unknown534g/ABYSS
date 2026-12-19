@@ -124,3 +124,23 @@ Never claim an asset is in Roblox if it exists only in Blender/local files. Dist
 The owner reconfirmed the desired target: **cartoony, playful, colorful, and genuinely playable**. All visual/environment/UI work must follow STYLE_GUIDE.md. The style cannot be guaranteed by prose alone; enforce the visual acceptance gates with actual Blender renders, Roblox in-game screenshots at normal player scale, mobile-sized UI review, and owner approval.
 
 ChatGPT can work directly with the private GitHub repo for docs, design, script drafting, and code review. Claude currently operates the local Blender and Roblox Studio MCP tools. Other models can contribute independently if they have repository/file access and suitable tools, but they are not automatically connected to Claude's MCP session. Only one agent may modify the live Roblox Studio place at a time. Use versioned files/branches and a single Studio integration operator.
+
+
+## Owner clarification: walkable cartoon world, hoverboards, and left-side simulator UI (2026-12-20)
+
+This is a core design change and overrides all earlier swimming/dive language in older messages and sections:
+
+- The game remains underwater-themed and fully cartoony/colorful, but **players walk and run on solid, walkable seabed paths**. Players do not swim underwater.
+- Do not implement player swimming locomotion, oxygen meters, realistic underwater physics, or dive timers as core mechanics.
+- Creatures may swim/float as NPCs.
+- Hoverboards are a key traversal and progression feature. Players unlock/equip/ride boards across walkable zones; include mount/dismount, steering, boost, braking, board styles/trails, and balanced upgrades.
+- The UI should have an original simulator-style vertical menu on the **left side**: Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, Settings.
+- Gamepasses panel should display clear benefits and use official Roblox purchase prompts. Do not invent IDs/prices; server-check ownership; optional paid advantages must not make free progression miserable.
+- For visual approval, show walking, hoverboard riding, zone gates, the left menu, and Gamepasses panel in actual Roblox gameplay on desktop and mobile.
+
+### Revised next steps after ArtKit_v2 preview
+1. Finish/verify the pending ArtKit_v2 renders, show close-up images and full-kit sheet.
+2. Get the owner's visual review.
+3. Build side-by-side Prototype_Shallows_v2 around walkable ground routes, landmarks, capture areas, hoverboard paths, and no swim mechanics.
+4. Design and test the left-side simulator navigation and Gamepasses/Hoverboards panels early in the vertical slice.
+5. Build the new hub and remaining zones to this same ground-based cartoon design.
