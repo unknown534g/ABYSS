@@ -51,3 +51,7 @@ Read these before making a change:
 ## Important integration boundary
 
 The private GitHub repository is the shared written record. It does not automatically sync another AI's private fetch tool, a local VS Code folder, or the live Roblox Studio place. Claude may need the relevant brief pasted into its chat if its fetch integration cannot read this private repository. Do not claim synchronization unless it has actually been configured and tested.
+
+## Resume point
+
+The latest checkpoint is [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Read it first when resuming work after an interrupted session or an AI usage-limit reset.
