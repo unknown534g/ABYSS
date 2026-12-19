@@ -184,3 +184,11 @@ The owner clarified that players must **walk on the ground, not swim underwater*
 The UI must include a polished, original simulator-style vertical navigation rail on the left, with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, and Settings. Gamepasses should have a dedicated panel with clear benefits and Roblox purchase prompts. Do not invent IDs/prices; verify ownership server-side and preserve meaningful free progression.
 
 Required visual acceptance for this direction: show an avatar walking, mounting/riding a hoverboard, entering a zone portal, and opening the left-side navigation and Gamepasses panel. Review desktop and mobile layouts.
+
+
+## Detailed implementation specifications
+
+- [ ] Implement Hoverboards according to HOVERBOARD_SPEC.md.
+- [ ] Implement the left-side simulator UI and all panels according to SIMULATOR_UI_SPEC.md.
+- [ ] Implement the Gamepasses panel with transparent benefits and official Roblox purchase prompts after real IDs are approved.
+- [ ] Demonstrate ground walking, hoverboard riding, portal travel, and the left-side menu in a Play test.
