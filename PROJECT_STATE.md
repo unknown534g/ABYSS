@@ -268,3 +268,12 @@ The owner clarified the intended core game mechanics:
 - Gamepasses are part of the planned left-side UI. Exact IDs/prices are not specified; ownership must be verified server-side and benefits clearly described.
 - This is a new design clarification, not an implemented feature. Current map, UI, movement code, and systems have not yet been changed to implement it.
 - Earlier documents/messages referring to swimming, dives, oxygen, or dive timers are superseded by GAME_DESIGN.md and STYLE_GUIDE.md as updated on 2026-12-20.
+
+
+## ChatGPT collaboration and access check (2026-12-20)
+
+- The GitHub integration was verified against private repository unknown534g/ABYSS. Repository visibility is private, default branch is main, and the connected GitHub integration reports admin, maintain, pull, push, and triage permissions.
+- This ChatGPT session has no direct Roblox Studio MCP or Blender MCP tools. Claude remains the local operator for Blender and Roblox Studio. No direct Claude or Gemini orchestration/provider connector was found in the available integrations.
+- Figma, Context7, and Superpowers were suggested as optional connections for UI design collaboration, current technical documentation, and structured software development/testing. Their connections have not been confirmed.
+- Added HOVERBOARD_SPEC.md and SIMULATOR_UI_SPEC.md. These are detailed design/implementation specifications, not implemented game systems.
+- Created GitHub issue #1 for the immediate ArtKit_v2 resume task: https://github.com/unknown534g/ABYSS/issues/1
