@@ -64,8 +64,10 @@ Panels open from the left rail without obscuring the character or key landmarks.
 - Each card includes icon/art, pass name, exact benefits, price fetched from the platform where supported, and purchase button.
 - Clearly distinguish Robux purchases from earned-currency purchases.
 - Do not invent GamePass IDs or prices. Store verified IDs in a central configuration after owner approval.
-- Use official Roblox purchase prompts.
-- Server checks ownership before granting any benefit.
+- Use the official `MarketplaceService:PromptGamePassPurchase()` prompt from the player's deliberate button action; never build a fake Robux checkout UI.
+- Treat the purchase prompt as UI only. Do not grant a benefit from a client event, client attribute, or client-reported success state.
+- Verify ownership on the server with `MarketplaceService:UserOwnsGamePassAsync()` before granting or refreshing any pass benefit. Handle API errors safely: show a retry/error state and do not grant the benefit when ownership cannot be verified.
+- Listen for `MarketplaceService.PromptGamePassPurchaseFinished` in a server Script, then re-check ownership before granting permanent benefits. A prompt closing or reporting success is not by itself the entitlement check.
 - Handle success, cancellation, failure, already-owned states, and network/loading states.
 - Avoid manipulative purchase pressure. Make benefits transparent.
 - Candidate concepts only, not final products: VIP cosmetic/title, coin multiplier, extra storage/equip slots, exclusive hoverboard skin or board. Balance advantages so free players can still progress and enjoy all core zones.
@@ -141,3 +143,9 @@ Show actual Roblox screenshots/video of:
 7. Walking and hoverboard gameplay with UI not obstructing character movement.
 
 The UI milestone is not accepted from Figma/mockups alone. Show it in Roblox at desktop and mobile sizes.
+
+
+### Technical references
+
+- [Roblox client-server boundary security](https://create.roblox.com/docs/scripting/security/client-server-boundary) - validate remote arguments, context, permissions, ranges, and rate limits on the server; reject invalid or non-finite numeric values.
+- [Roblox pass implementation guide](https://create.roblox.com/docs/production/monetization/passes) and [MarketplaceService reference](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) - use the official pass prompt and verify entitlement with server-side ownership checks before granting benefits.
