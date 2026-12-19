@@ -22,9 +22,9 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 
 - [ ] Produce the ABYSS visual bible: palette, materials, lighting, shape language, scale, creature proportions, iconography, typography, and UI components.
 - [ ] Study quality references for Roblox environments and UI. Analyze composition, readability, and navigation; do not copy assets or layouts.
-- [ ] Use Blender to create a polished modular low-poly underwater asset kit: rocks, coral clusters, kelp, plants, arches, portal structures, decorative props, and hero landmarks.
+- [~] Begin the Blender modular low-poly Shallows kit: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms. Claude's plan is to keep each mesh around or below 300 triangles and show rendered previews before any Roblox upload.
 - [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
-- [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations.
+- [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
 - [ ] Build a complete UI visual prototype: main HUD, inventory, collection book, skills, equipment, zone selection, quests, shop, trading, settings, toast/feedback components.
 - [ ] Ensure the UI design is consistent, polished, readable, and works at mobile aspect ratios.
@@ -91,6 +91,21 @@ Acceptance: a new player can spawn at the hub, understand the UI, enter the Shal
 - [ ] Review optional cosmetics/convenience/early unlock monetization only after the free game is satisfying.
 - [ ] Obtain explicit owner approval before uploads, paid product configuration, Robux spending, or publishing.
 - [ ] Final owner review, then publish only after explicit approval.
+
+## Latest Studio inspection and next action (2026-12-20)
+
+Claude completed a read-only inspection and reported no changes:
+- Place 133167205383260, Edit mode, connected.
+- Lobby present, 161 parts; remains the rejected older baseline.
+- Prototype_Shallows present, 91 parts, including 32 BLOCKOUT_Kelp cylinders.
+- CoralAssets present, reported as 12 parts total, including the split and original sets. Exact child-level reconciliation with the earlier count of eight MeshParts plus the older set remains to be confirmed if needed.
+- CaptureSpawns is absent in Edit mode, as expected because CaptureService creates it at runtime during Play.
+- Main, Services, Shared.Config, Shared.Creatures, and three RemoteEvents are present.
+- LobbyBackups and LightingBackup_v1 are intact.
+- MainHUD still contains only the two starter labels; it is not the final UI.
+- No changes were made during this inspection.
+
+Next active task: create the Blender Shallows asset kit locally, render previews, report per-mesh triangle counts and show the source project. Do not upload Roblox assets or replace the old map before owner review/approval.
 
 ## Current blockers and rules
 
