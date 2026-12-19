@@ -210,7 +210,7 @@ A feature is not done because code was written. It is done only when:
 The visual source of truth is [STYLE_GUIDE.md](STYLE_GUIDE.md). ABYSS must remain a bright, playful, colorful, stylized cartoon underwater adventure with handcrafted low-poly worlds, expressive creatures, and friendly polished UI. Photorealism, generic primitive Part builds, dull placeholder maps, and unstyled UI are not acceptable final quality. Each visual milestone must be shown at real Roblox player scale and reviewed before expansion.
 
 
-## 15. Owner's clarified core movement and simulator-style UX (overrides older swimming/dive wording)
+## 16. Owner's clarified core movement and simulator-style UX (overrides older swimming/dive wording)
 
 The owner clarified that the game must **not use underwater swimming for player movement**. ABYSS keeps its underwater cartoon theme, but the world is built from walkable seabed paths, platforms, terraces, caves, ruins, fantasy islands, and other solid routes. The player uses normal Roblox-style walking and running. There is no swimming locomotion, no realistic underwater physics, and no oxygen/dive-timer system as a core mechanic. Creatures may swim/float as environmental NPCs; that does not mean players swim.
 
