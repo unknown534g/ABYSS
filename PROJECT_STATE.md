@@ -107,9 +107,11 @@ Shared / ReplicatedStorage:
   - Catch chance: 60%
   - Zone: Shallows
 - Added Remotes.CaptureResult and Remotes.InventoryUpdated RemoteEvents, described as server-to-client notifications.
+- Added Remotes.RequestInventory RemoteEvent for client-to-server snapshot requests. Server handler is read-only and reportedly rate-limits accepted requests to one per player every 0.5 seconds.
 
 Server / ServerScriptService:
 - Updated Main to require the services, create in-memory inventories when players join, clear inventories when players leave, and call CaptureService.Init().
+- Latest update adds a RequestInventory.OnServerEvent handler. It returns an existing player's inventory snapshot and does not grant coins, creatures, or rewards. A per-player 0.5-second accepted-request interval is applied; the throttle's dropped-request behavior has not been independently observed.
 - Added Services.Inventory ModuleScript:
   - Holds coins and creature list in memory.
   - Rejects negative, NaN, and non-number coin amounts.
@@ -123,6 +125,7 @@ Server / ServerScriptService:
 
 Client / StarterPlayerScripts:
 - Updated Main LocalScript to receive coin/inventory updates and show capture feedback as a fading toast.
+- Latest update connects the InventoryUpdated listener before firing RequestInventory at client startup, addressing the race where the first server snapshot could arrive before the listener was connected.
 - Exact source has not been independently reviewed here.
 
 StarterGui:
@@ -138,12 +141,22 @@ StarterGui:
 - The HUD existed in PlayerGui.
 - The server printed its startup message.
 - A real ProximityPrompt interaction could not be triggered from Claude's tools. Therefore actual capture success, creature grant, +25 coin reward, client toast, and 45-second respawn are not verified.
-- A server test-harness read did not find an inventory for the joined player. The cause is unresolved and should be diagnosed before treating the inventory path as verified.
+- A prior server test-harness read did not find an inventory for the joined player. Claude suspects this was caused by the harness requiring a separate module instance/Lua state; that explanation is plausible but not proven.
 - Only one player was present; multiplayer behavior was not tested.
+
+### Inventory snapshot request update (2026-12-20)
+
+Claude reported the following additional changes:
+- Added `ReplicatedStorage.Remotes.RequestInventory` (client-to-server).
+- Updated `ServerScriptService.Main` to listen for requests, apply a per-player 0.5-second accepted-request interval, and return the existing snapshot only when that player's inventory exists. The handler is read-only and does not grant rewards.
+- Updated `StarterPlayerScripts.Main` to connect the `InventoryUpdated` listener before firing `RequestInventory` at startup, removing the earlier listener-order race.
+- Play startup reportedly produced no console errors, both server and client startup messages appeared, the HUD showed its default `Coins: 0`, and a burst of five requests caused no errors.
+- The snapshot round-trip is not yet visibly confirmed because the default label already says `Coins: 0`. The throttle's rejection behavior is also not confirmed by an observable signal.
+- CaptureService, Inventory, map, lighting, and existing assets were reportedly untouched in this pass. No StudioTestHelper was added and nothing was published.
 
 ### Save/publish status
 
-Claude reported that it did not save or publish the place during the implementation pass. The current Studio session may contain unsaved edits. Confirm that the new scripts and UI are still present, inspect them, and save the place after review. Do not publish without explicit approval.
+Claude's latest report does not explicitly confirm whether the changes were saved. Check the current Studio session and save after review. Do not publish without explicit approval.
 
 ## Lighting and audio
 
