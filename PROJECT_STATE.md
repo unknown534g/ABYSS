@@ -52,6 +52,10 @@ Planned local deliverables, now partially superseded by the first-pass kit:
 
 All work is to remain local until the owner reviews previews and explicitly approves Roblox asset upload. No upload is currently authorized or completed. The next step is a single focused refinement pass, followed by a well-framed preview review. Only then should a side-by-side Shallows layout be built using the accepted meshes.
 
+## Claude usage-limit handoff (2026-12-20)
+
+The owner reports Claude's UI says over 90% of its five-hour usage allowance is used and the limit resets at 5:20 AM. No exact remaining token count is known. This is not a project failure and does not mean work has been lost. The next session must read CURRENT_HANDOFF.md and continue from the same local paths. Claude should use any remaining allowance for a safe checkpoint and only small high-impact refinements; it should not start a large Shallows build immediately before the reset.
+
 ## Roblox experience
 
 - Experience/place name: ABYSS
