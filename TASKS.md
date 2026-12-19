@@ -27,10 +27,10 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [x] Check ABYSS_Assets for prior exports. Both FBX files exist; no previous .blend was found. Imported ABYSS_CoralRocks_Split.fbx into Recovered_CoralAssets as 8 objects (360 triangles total), leaving original FBX files untouched.
 - [x] Create first local ArtKit_v1 pass: ten individual FBX files, ArtKit_v1.blend, and three contact sheets. Total reported 2,342 triangles. First pass is a blockout-quality foundation and has not been approved as final art.
 - [~] Create ArtKit_v2 as a separate version. Claude reports nine refined meshes plus the original v1 tube coral carried over unchanged, ten FBX exports, and ArtKit_v2.blend saved. Close-up individual renders and the full contact sheet were still pending when Claude's usage limit ran out. Verify files, finish renders, then present for owner review.
-- [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
+- [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable zone gates/portals.
 - [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations, after the refined kit is visually reviewed. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
-- [ ] Build a complete UI visual prototype: main HUD, inventory, collection book, skills, equipment, zone selection, quests, shop, trading, settings, toast/feedback components.
+- [ ] Build a complete simulator-style UI prototype: main HUD plus a colorful left-side navigation rail for Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings; include polished panels, icons, toasts, and responsive states.
 - [ ] Ensure the UI design is consistent, polished, readable, and works at mobile aspect ratios.
 - [ ] Provide in-game screenshots at normal camera distance and an asset/triangle/performance summary.
 - [ ] Get owner review of the side-by-side prototypes before replacing the current Lobby or Prototype_Shallows.
@@ -45,7 +45,7 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [ ] Add a stylized Sunny Guppy model and simple distinctive movement/idle behavior after local asset preview and approval for Roblox upload.
 - [ ] Build the collection book and inventory views.
 - [ ] Build the first equipment/skill upgrade interaction and coin sink.
-- [ ] Add return-to-hub flow and clear dive completion/reward feedback.
+- [ ] Add return-to-hub/teleport flow and clear zone exploration/reward feedback.
 - [ ] Add beginner tutorial prompts.
 - [ ] Test the complete loop in a real Play session with at least two players.
 - [ ] Polish the vertical slice so the hub, Shallows, UI, creature, and gameplay all feel like one finished game.
@@ -76,9 +76,9 @@ Acceptance: a new player can spawn at the hub, understand the UI, enter the Shal
 
 ## Phase 5: complete progression, UI, and social features
 
-- [ ] Finish all UI panels and mobile interaction states.
+- [ ] Finish all UI panels and mobile interaction states, including the left-side Gamepasses and Hoverboards panels.
 - [ ] Add all planned skills: Harpoon, Capture Net, Abyss Trap, Sonar, Shockwave, and the late-game Abyssal Core concept.
-- [ ] Add equipment progression for depth, oxygen/dive duration, movement, capture tools, and storage.
+- [ ] Add equipment progression for depth, walk speed, hoverboard handling/boost, and storage capacity, movement, capture tools, and storage.
 - [ ] Add daily quests, zone objectives, collection milestones, and rewards.
 - [ ] Add trading with atomic server ownership checks and confirmation from both players.
 - [ ] Add social hub, parties/co-op where useful, and creature display/gallery features.
@@ -173,3 +173,12 @@ Claude reports:
 - No Roblox upload was reported.
 
 After usage resets, verify ArtKit_v2.blend and all ten FBX files exist, resume rendering only (do not rebuild), then show the results for owner review.
+
+
+## Owner clarification: movement, hoverboards, and simulator UI (2026-12-20)
+
+The owner clarified that players must **walk on the ground, not swim underwater**. Keep the underwater cartoon world theme, but make all player routes walkable. Hoverboards are a major traversal/progression feature. Do not build swimming locomotion, oxygen meters, or dive timers.
+
+The UI must include a polished, original simulator-style vertical navigation rail on the left, with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, and Settings. Gamepasses should have a dedicated panel with clear benefits and Roblox purchase prompts. Do not invent IDs/prices; verify ownership server-side and preserve meaningful free progression.
+
+Required visual acceptance for this direction: show an avatar walking, mounting/riding a hoverboard, entering a zone portal, and opening the left-side navigation and Gamepasses panel. Review desktop and mobile layouts.
