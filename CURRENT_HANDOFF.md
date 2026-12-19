@@ -167,3 +167,17 @@ Before the first hoverboard or simulator UI implementation, read:
 - SIMULATOR_UI_SPEC.md
 
 These define walking/hoverboard traversal and the left-side menu/Gamepasses/Hoverboards UI at a level suitable for implementation and testing. They override any older references to swimming, oxygen, or dive timers.
+
+
+## ChatGPT work completed in this session (2026-12-20)
+
+- Verified private GitHub repository access. The connected integration has admin, maintain, pull, push, and triage permissions on unknown534g/ABYSS.
+- Checked available tool connections. No direct Roblox Studio MCP, Blender MCP, Claude API, or Gemini API tool is available in this ChatGPT session. Claude remains the local Studio/Blender builder.
+- Discovered and suggested optional Figma, Context7, and Superpowers integrations. They require the owner's explicit connection action and are not yet confirmed connected.
+- Created HOVERBOARD_SPEC.md with movement states, controls, board progression, server validation, UI requirements, feedback, and test acceptance.
+- Created SIMULATOR_UI_SPEC.md with the left-side simulator rail, Gamepasses panel, Hoverboards panel, other UI screens, mobile behavior, and visual acceptance.
+- Tightened the Game Design and task roadmap to remove older diving/suit/oxygen assumptions and align with the owner's walkable-world/hoverboard/gamepass direction.
+- Created GitHub issue #1: https://github.com/unknown534g/ABYSS/issues/1
+
+### Next ChatGPT action
+When Claude returns with ArtKit_v2 renders, inspect the screenshots/paths and review the quality against STYLE_GUIDE.md. Keep the build order: ArtKit preview -> owner review -> Shallows_v2 -> hoverboard prototype and simulator UI in Roblox -> new hub -> full game systems. Do not claim to control Claude's usage limit or local MCP session.
