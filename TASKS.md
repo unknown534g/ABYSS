@@ -13,6 +13,7 @@ Status labels: [ ] not started or unverified; [~] in progress or not fully teste
 - [x] Inspect ServerScriptService.Services: empty before gameplay implementation.
 - [x] Inspect initial ServerScriptService.Main bootstrap stub.
 - [x] Inspect StarterPlayerScripts.Main, ReplicatedStorage.Shared.Config, ReplicatedStorage.Remotes, and StarterGui.MainHUD before implementation.
+- [x] Inspect remaining client/config/remote/HUD contents before gameplay implementation.
 - [ ] Assign one active Studio-writing agent. Do not let multiple assistants edit Studio simultaneously.
 
 ## Priority 1: build a polished visual slice
@@ -30,11 +31,13 @@ Status labels: [ ] not started or unverified; [~] in progress or not fully teste
 - [x] Define one starter creature: sunny_guppy / Sunny Guppy, Common, Shallows, configured with a 60% catch chance.
 - [~] Implement server-side capture interaction and reward path. Code reportedly checks proximity, cooldown, caught state, and catch roll; a real successful capture has not yet been triggered and verified.
 - [~] Implement player inventory and reward currency. In-memory Inventory service and coin validation are present, but live capture-to-inventory reward is unverified. Data is not persistent.
+- [~] Implement inventory snapshot request. RequestInventory RemoteEvent, client listener-before-request ordering, server read-only response, and 0.5-second per-player throttle are implemented; an unmistakable snapshot round-trip is not yet verified.
 - [ ] Implement collection-book UI and visible creature ownership.
 - [ ] Implement returning to the lobby and spending rewards on one upgrade.
 - [~] Add basic interaction feedback. ProximityPrompts and a client toast are implemented, but the success toast has not been verified through a real capture.
 - [ ] Test the complete loop with more than one player.
 - [ ] Verify a real capture from prompt trigger through creature grant, +25 coin reward, client update/toast, and 45-second respawn.
+- [ ] Verify RequestInventory returns the existing snapshot to the client and rapid repeated requests do not change inventory or grant rewards.
 - [ ] Verify server inventory state for an actual joined player during Play mode.
 - [ ] Add a stylized creature model after the mesh/asset workflow is reviewed and approved.
 - [ ] Save the reviewed implementation to the Roblox place after confirming the current Studio changes are correct. Do not publish.
@@ -95,9 +98,10 @@ Claude reported:
 - Fifteen offline unit checks reportedly passed.
 - A Play session verified spawn prompts, spawn height, remotes, PlayerGui HUD, and server startup.
 - The actual ProximityPrompt capture was not triggered; success, reward, respawn, and toast remain unverified.
-- A server test-harness read did not find an inventory for the joined player. The reason remains unresolved.
+- A prior server test-harness read did not find an inventory for the joined player. Claude suspects the harness loaded a separate Lua module state; this explanation is plausible but not proven.
 - Only a single-player test session was used.
 - Claude reported that it did not save or publish the place. Confirm the current Studio changes are still present and save after review; do not publish.
+- Latest pass added RequestInventory (client-to-server) with a 0.5-second per-player accepted-request interval; server only returns existing inventory. Client connects the InventoryUpdated listener before firing the request. Play startup had no console errors and a five-request burst caused no errors, but the reply and throttle behavior are not yet observably proven.
 
 ## Handoff rule
 
