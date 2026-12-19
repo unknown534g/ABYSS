@@ -4,118 +4,112 @@
 **Repository:** https://github.com/unknown534g/ABYSS  
 **Roblox place:** 133167205383260  
 **Primary implementer:** Claude (Roblox Studio + Blender MCP)  
-**ChatGPT role:** maintain this repository's shared project state, planning, and review.
+**ChatGPT role:** maintain shared GitHub state, plans, review, and technical handoffs.
 
-## Immediate status
+## Immediate checkpoint
 
-Claude's user interface reported: **over 90% of the five-hour usage allowance used; resets at 5:20 AM**. The owner shared this message on 2026-12-20. Treat this as a temporary Claude usage limit, not a software error. The exact remaining allowance is unknown.
+Claude's five-hour usage limit has now run out. An earlier notice said it resets at 5:20 AM. Check the current Claude interface for the actual reset/availability. Do not assume it has reset.
 
-Do not waste remaining allowance on lengthy planning or unrelated systems. First preserve a safe checkpoint. Use the remaining capacity for a small amount of high-impact refinement only if it can be saved cleanly. After the limit resets, resume from this document and continue the art refinement. Do not promise background work; continue when the user starts/resumes the next session.
+**Most recent local work:** Claude reports it created ArtKit_v2 in Blender, saved ArtKit_v2.blend, and exported ten FBX files. It was about to render each mesh from front, side, and three-quarter views and create a full-kit contact sheet when its usage limit ran out. Render completion is unconfirmed.
 
-## Owner's current goal
+**Do not rebuild ArtKit_v2.** Resume by verifying the existing .blend and FBX files, finish the pending renders, and show the visual results to the owner.
 
-Build the **complete ABYSS game** at polished Roblox quality, with stylized cartoon low-poly art, custom Blender meshes, a beautiful hub, six distinct underwater zones, high-quality responsive UI, capture/collection/progression systems, saving, multiplayer, quests, trading, audio, and mobile support.
+## Owner's full-game goal
 
-The owner has explicitly rejected the current lobby, Shallows map, and basic HUD as poor quality. Existing map/world/UI are prototypes, not final approved art. Preserve the existing place and backups. New v2 environment prototypes must be built alongside the old content and reviewed before any replacement.
+Build the complete ABYSS Roblox game at polished quality:
+- Stylized cartoon low-poly art direction, not realistic.
+- Beautiful hub and six distinct underwater zones.
+- At least 24 distinctive creatures as an initial target.
+- Active capture tools and skills: Harpoon, Capture Net, Abyss Trap, Sonar, Shockwave, and late-game Abyssal Core concept.
+- Inventory, collection book, coins, rewards, equipment, upgrades, zone unlocks, quests, daily rewards, trading, multiplayer, onboarding, persistence, audio, mobile support, and polished UI.
+- Server-authoritative game state, validation, and saving.
 
-## Current tool state
+The owner rejected the current lobby, Shallows map, and basic HUD as poor quality. They are prototypes, not final approved art. Preserve existing map, backups, scripts, and assets. Build side-by-side v2 prototypes and obtain owner review before replacing old content.
 
-- Blender 5.3 is open.
-- Add-on "MCP Server Addons for LLM Interaction" is enabled.
-- Blender MCP server is running and Claude confirmed connection to `localhost:9876`.
+## Tool and environment state
+
+- Blender 5.3 is open; MCP add-on is enabled; Blender MCP server responded on `localhost:9876`.
 - Roblox Studio MCP was previously connected to place `133167205383260`.
-- Only one agent should modify Roblox Studio at a time.
+- Only one AI should write to Roblox Studio at a time.
+- The private GitHub repository is the shared record; it does not automatically sync Claude's local MCP session or the Roblox cloud place.
 
-## Blender source recovery and first kit
+## Recovered original coral assets
 
-The old Blender scene was not saved as a .blend. The current session initially showed the default Cube, Camera, and Light. Earlier CoralRock objects were missing from that open scene.
-
-Claude checked `C:\Users\selim\ABYSS_Assets\` and reported both FBX files exist. The split export was imported into a new collection:
-- Collection: `Recovered_CoralAssets`
-- Contents: 8 objects
-- Total: 360 triangles
+- No old saved .blend file was found.
+- Both original FBX files were found in `C:\Users\selim\ABYSS_Assets\`.
+- `ABYSS_CoralRocks_Split.fbx` was imported into a Blender collection `Recovered_CoralAssets`, with 8 objects and 360 triangles reported.
 - Original FBX files were left untouched.
-- No old .blend file was found.
+- Default Cube, Camera, and Light were not to be deleted.
 
-The first new kit was generated locally:
-- Main folder: `C:\Users\selim\ABYSS_Assets\ArtKit_v1\`
-- Blender source: `ArtKit_v1.blend`, saved as a copy.
+## ArtKit_v1 (preserve)
+
+Folder: `C:\Users\selim\ABYSS_Assets\ArtKit_v1\`
+
+Reported contents:
+- `ArtKit_v1.blend`.
 - Ten individual FBX files named `ART_*.fbx`.
-- Three contact sheets under `renders\`: front, three-quarter, top.
-- No Roblox upload.
-- Existing Cube, Camera, Light, recovered coral assets, and original FBX files were reportedly preserved.
+- Three contact sheets under `renders\`.
+- Total reported 2,342 triangles.
+- Meshes and first-pass counts: branching coral 288; plate coral 320; brain coral 320; tube coral 192; heavy arch 260; slender arch 260; cave entrance 342; three kelp forms 120 each.
+- Materials include orange `#FF9650`, yellow `#FFD75A`, purple `#A06EE6`, pink `#FF78A0`, teal rock `#2D5F69`, sand rock `#C9B48A`, cave shadow `#1E3A46`, green kelp `#3FA66A`, light green kelp `#7ED67A`; unused cyan `#5AE1E6`.
+- Claude judged this first pass too procedural/basic for final art. Preserve it as the original version.
 
-### First-pass mesh statistics
+## ArtKit_v2 (latest checkpoint)
 
-| Mesh | Triangles | Material |
-|---|---:|---|
-| ART_Coral_Branching_01 | 288 | Coral_Orange #FF9650 |
-| ART_Coral_Plate_01 | 320 | Coral_Yellow #FFD75A |
-| ART_Coral_Brain_01 | 320 | Coral_Purple #A06EE6 |
-| ART_Coral_Tube_01 | 192 | Coral_Pink #FF78A0 |
-| ART_Rock_Arch_Heavy_01 | 260 | Rock_Teal #2D5F69 |
-| ART_Rock_Arch_Slender_01 | 260 | Rock_Sand #C9B48A |
-| ART_Cave_Entrance_01 | 342 | Cave_Shadow #1E3A46 |
-| ART_Kelp_Curve_01 | 120 | Kelp_Green #3FA66A |
-| ART_Kelp_Curve_02 | 120 | Kelp_Green #3FA66A |
-| ART_Kelp_Curve_03 | 120 | Kelp_Light #7ED67A |
+Claude reports:
+- Created a separate collection called `ArtKit_v2`.
+- Refined nine of the meshes.
+- The tube coral was not included in the refinement list; it was carried over unchanged from v1 to complete the ten-mesh set.
+- Saved `ArtKit_v2.blend`.
+- Saved ten FBX exports.
+- The next operation was to render each mesh individually from front, side, and three-quarter views, then create a contact sheet of the complete kit.
+- Usage limit ran out during this rendering stage. It is not confirmed whether any renders were completed.
+- No Roblox upload was reported.
 
-Total reported: 2,342 triangles. Coral_Cyan #5AE1E6 is defined but unused. Plate, brain, cave are slightly above the approximate 300-triangle target.
+**Exact output folder for v2 was not included in the latest report.** Ask Claude to verify the exact file path on disk rather than assuming it. Do not overwrite any v1/v2 files.
 
-### Honest quality assessment
+## Exact next actions after Claude becomes available
 
-Claude said the first pass has distinct colors and silhouettes but is still too procedural/basic in several places:
-- Brain coral is a noisy sphere without recognizable ridged folds.
-- Branching/tube coral are cylinder-based and need more organic variation.
-- Plate coral needs more irregular layered edges.
-- Rock arches are smooth loops and need more sculpted asymmetry.
-- Kelp are bent tapered ribbons and need distinct multi-blade shapes.
-- Cave entrance is an arch plus flat disc and lacks convincing thickness/interior depth.
-- The contact sheets were framed too far away to judge details.
-- No new Shallows layout has been created.
+1. Reopen or inspect the existing `ArtKit_v2.blend`. Do not rebuild the models.
+2. Confirm `Recovered_CoralAssets` remains present and the v1 artifacts remain unchanged.
+3. List the exact v2 folder path and the ten FBX filenames; confirm each file exists and has nonzero size.
+4. Finish the pending renders: each mesh from front, side, and three-quarter views, close-framed so the geometry is clearly visible. Also make a readable full-kit contact sheet.
+5. Save renders into a dedicated v2 renders folder without replacing v1 contact sheets.
+6. Report per-mesh triangle counts and palette hex values, clearly distinguishing the nine refined meshes from the unchanged tube coral.
+7. Show the renders and a Blender scene screenshot to the owner for visual review.
+8. Stop for owner review before Roblox asset upload.
+9. After review and explicit upload approval, plan a side-by-side `Prototype_Shallows_v2` using the accepted meshes; preserve current `Prototype_Shallows`, Lobby, CoralAssets, and backups.
+10. Continue with new lobby and polished UI prototypes, then gameplay completion and remaining full-game systems according to TASKS.md.
 
-Treat ArtKit_v1 as a first pass, not approved final art.
+## Current Roblox implementation context
 
-## Exact next actions
+- Place ID: `133167205383260`.
+- Workspace previously included Lobby, Prototype_Shallows, CoralAssets, Terrain, and Camera.
+- Prototype_Shallows had 32 BLOCKOUT_Kelp cylinders.
+- Lobby had 161 parts and was rejected by the owner as poor quality.
+- MainHUD contains only starter CoinLabel and ToastLabel, not finished UI.
+- Starter capture system and RequestInventory event exist according to Claude reports, but real capture/reward/respawn and observable snapshot round-trip have not been verified by the owner.
+- Existing lobby and lighting backups must be preserved.
+- No Roblox upload or publish has been approved.
 
-### Before Claude's usage limit resets
+## Approval boundaries
 
-1. Save a clean checkpoint in a **new version**; do not overwrite `ArtKit_v1.blend` or its FBX files.
-2. If usage allows, refine the highest-impact items first: brain coral ridges, cave thickness/interior, and more organic rock-arch silhouettes.
-3. Save a checkpoint note with exact file paths and which meshes were actually changed.
-4. Do not upload assets, modify Roblox Studio, delete anything, or begin a huge Shallows build.
+Routine Blender modeling, local exports/renders, creating side-by-side prototypes, and ordinary script implementation may proceed without asking for approval at each minor step.
 
-### After Claude's limit resets
+Explicit approval is required before:
+- Uploading any new assets to Roblox.
+- Deleting backups or existing map/assets.
+- Replacing the current lobby or Shallows with new versions.
+- Publishing the experience.
+- Spending Robux or creating/configuring paid products.
+- Making irreversible player-data/economy changes or changing repository access.
 
-1. Reopen the latest checkpointed .blend file. Confirm `Recovered_CoralAssets` remains present.
-2. Complete one bounded refinement pass for all ten meshes:
-   - Brain coral: recognizable ridges and deep grooves.
-   - Branching coral: varied branch thickness and irregular natural branching.
-   - Plate coral: layered uneven plates with organic edges.
-   - Rock arches: asymmetrical sculpted forms with visible low-poly facets.
-   - Cave: thickness and visible interior depth, not a flat disk.
-   - Kelp: multiple curved blades with varied shapes, not simple ribbons.
-3. Save as a new version, e.g. `ArtKit_v1_Refined.blend`, with exports and renders in separate `Refined` subfolders. Preserve all first-pass files.
-4. Render each mesh individually from front, side, and three-quarter angles with close framing. Also create one attractive contact sheet showing the whole kit.
-5. Report final triangle counts for every mesh, exact palette hex values, filenames, and the Blender source path.
-6. Show the actual renders and a Blender screenshot to the owner.
-7. Stop for owner visual review before any Roblox upload.
-8. After visual review and asset approval, build a side-by-side `Prototype_Shallows_v2` and later `Prototype_Lobby_v2`, leaving the current place content untouched until accepted.
+Never claim an asset is in Roblox if it exists only in Blender/local files. Distinguish built, saved, exported, rendered, uploaded, imported, and Play-tested states.
 
-## Hard boundaries
+## What ChatGPT should do when the owner returns
 
-- Never overwrite the first ArtKit_v1 source or exports.
-- Never delete the default Cube, Camera, Light, recovered assets, old coral exports, Roblox map, or backups without explicit approval.
-- Do not upload any Roblox assets before the owner explicitly approves the actual previews.
-- Do not publish, spend Robux, or configure paid products without explicit approval.
-- Do not claim assets are in Roblox if they only exist locally in Blender.
-- Distinguish files created, exports written, screenshots rendered, assets imported, and in-game tested.
-- Claude may continue ordinary implementation steps without asking for approval at every small action, but must stop before any approval-gated operation above.
-
-## What ChatGPT should do next
-
-When the owner returns with Claude's next report or screenshots:
-1. Read this file plus the latest `TASKS.md` and `PROJECT_STATE.md`.
-2. Review the actual visual results and compare them against the quality bar in `GAME_DESIGN.md`.
-3. Update GitHub to reflect only evidence-backed progress.
-4. Help prepare the next Claude task. Do not claim to control Claude's usage quota or local Blender/Studio tools.
+1. Read CURRENT_HANDOFF.md, TASKS.md, and PROJECT_STATE.md.
+2. Ask the owner for Claude's next report or visual renders when available.
+3. Review the visual quality against GAME_DESIGN.md.
+4. Update GitHub only with evidence actually reported or inspected.
+5. Prepare the next Claude task without pretending to control Claude's usage limits or local machine.
