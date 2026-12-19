@@ -34,7 +34,15 @@ Claude performed a read-only inspection of the current Blender scene. Camera and
 
 Previously reported local exports include `C:\\Users\\selim\\ABYSS_Assets\\ABYSS_CoralRocks_Split.fbx`. The existence of that file, any original FBX, or a saved `.blend` must be checked on the actual machine before assuming it remains available. Check the `ABYSS_Assets` folder first. If the split FBX exists, import it into a new collection without overwriting or deleting anything. If no prior source/export exists, continue creating ArtKit_v1 independently. Do not delete the default Cube, Camera, or Light.
 
-Planned local deliverables, not yet created:
+First local kit pass is now reported as created and exported. Existing scene objects and recovered assets were reportedly preserved. No Roblox upload was performed.
+
+Output folder: `C:\\Users\\selim\\ABYSS_Assets\\ArtKit_v1\\` with `ArtKit_v1.blend`, ten `ART_*.fbx` exports, and three contact sheets under `renders\\`.
+
+Reported meshes and triangle counts: branching coral 288; plate coral 320; brain coral 320; tube coral 192; heavy rock arch 260; slender rock arch 260; cave entrance 342; three kelp forms 120 each. Total reported: 2,342 triangles. Materials/colors: orange `#FF9650`, yellow `#FFD75A`, purple `#A06EE6`, pink `#FF78A0`, teal rock `#2D5F69`, sand rock `#C9B48A`, cave shadow `#1E3A46`, green kelp `#3FA66A`, light green kelp `#7ED67A`; unused cyan `#5AE1E6`. Plate, brain, cave are slightly above the approximate 300-triangle target.
+
+Claude's own visual assessment: the kit reads with distinct colors and silhouettes but some shapes remain too procedural/basic. Arches are smooth loops, kelp are bent ribbons, brain coral lacks ridged folds, and the cave lacks convincing interior depth. The contact sheets were reportedly framed too far away to judge details. This kit is a first pass, not approved final art. Perform one bounded refinement pass and produce well-framed close-up multi-angle renders before layout or asset upload.
+
+Planned local deliverables, now partially superseded by the first-pass kit:
 - Four coral forms: branching, plate, brain, and tube, with palette material/color variants.
 - Two rock arches.
 - One cave entrance.
@@ -42,7 +50,7 @@ Planned local deliverables, not yet created:
 - Target approximately 300 triangles or fewer per mesh where practical.
 - Multi-angle renders, Blender source project, FBX exports, per-mesh triangle counts, and palette hex values.
 
-All work is to remain local until the owner reviews previews and explicitly approves Roblox asset upload. No upload is currently authorized or completed.
+All work is to remain local until the owner reviews previews and explicitly approves Roblox asset upload. No upload is currently authorized or completed. The next step is a single focused refinement pass, followed by a well-framed preview review. Only then should a side-by-side Shallows layout be built using the accepted meshes.
 
 ## Roblox experience
 
