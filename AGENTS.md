@@ -4,7 +4,7 @@ These instructions apply to Claude, ChatGPT, Gemini, coding agents, and human co
 
 ## Before working
 
-1. Read README.md, GAME_DESIGN.md, PROJECT_STATE.md, TASKS.md, and AI_WORKFLOW.md.
+1. Read README.md, STYLE_GUIDE.md, GAME_DESIGN.md, PROJECT_STATE.md, TASKS.md, AI_WORKFLOW.md, and CURRENT_HANDOFF.md.
 2. Check the latest project state and confirm the correct Roblox place.
 3. Identify whether the task is documentation-only, local source-code work, Blender work, or a Roblox Studio change.
 4. Inspect existing objects and scripts before editing. If tools are unavailable, say so plainly.
