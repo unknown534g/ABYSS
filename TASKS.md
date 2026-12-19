@@ -22,7 +22,7 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 
 - [ ] Produce the ABYSS visual bible: palette, materials, lighting, shape language, scale, creature proportions, iconography, typography, and UI components.
 - [ ] Study quality references for Roblox environments and UI. Analyze composition, readability, and navigation; do not copy assets or layouts.
-- [~] Begin the Blender modular low-poly Shallows kit: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms. Claude's plan is to keep each mesh around or below 300 triangles and show rendered previews before any Roblox upload.
+- [?] Blender modular low-poly Shallows kit is blocked: Claude reports its Blender MCP connection to localhost:9876 was refused. No Blender objects, renders, exports, or local folders were changed. Resume when Blender 5.3 is open with the MCP add-on enabled and its server listening. Planned deliverables: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms, targeting approximately 300 triangles or fewer per mesh.
 - [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
 - [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
@@ -105,7 +105,7 @@ Claude completed a read-only inspection and reported no changes:
 - MainHUD still contains only the two starter labels; it is not the final UI.
 - No changes were made during this inspection.
 
-Next active task: create the Blender Shallows asset kit locally, render previews, report per-mesh triangle counts and show the source project. Do not upload Roblox assets or replace the old map before owner review/approval.
+Next active task: restore the Blender MCP connection, then create the Blender Shallows asset kit locally, render previews, report per-mesh triangle counts and show the source project. Current blocker: Claude reports connection refused at localhost:9876; no Blender changes were made. Do not upload Roblox assets or replace the old map before owner review/approval.
 
 ## Current blockers and rules
 
