@@ -11,12 +11,12 @@ The game must feel like the player is actively exploring and making decisions. I
 ## 2. Core gameplay loop
 
 1. Spawn at the central underwater hub.
-2. Check missions, equipment, skills, and available dive zones.
-3. Choose an unlocked zone and begin a dive.
+2. Check missions, equipment, skills, hoverboard, and available worlds.
+3. Choose an unlocked zone through a portal/gate and travel there.
 4. Explore connected paths, landmarks, hidden pockets, and points of interest.
 5. Find creatures using observation and skills such as Sonar.
 6. Use a capture tool at the right moment. Different creatures may need different approaches.
-7. Manage dive constraints such as oxygen, depth, hazards, tool cooldowns, and carrying capacity where appropriate.
+7. Navigate walkable routes, jumps, paths, optional traversal challenges, tool cooldowns, and carrying capacity. No oxygen or swimming system.
 8. Return to the hub.
 9. Add discoveries to the collection, receive currency/rewards, complete quests, and upgrade.
 10. Unlock deeper regions and discover new creatures, mechanics, and secrets.
@@ -116,20 +116,20 @@ Skills should unlock through meaningful play. Optional paid access may offer ear
 ## 7. Equipment and progression
 
 Equipment categories:
-- Diving suit and depth rating.
+- Walk/run movement upgrades and hoverboard tiers, handling, and boost.
 - Movement speed, hoverboard handling/boost, storage capacity, and capture-tool effectiveness.
-- Fins/propulsion and movement handling.
+- Hoverboard styles, trails, acceleration, steering, braking, and boost.
 - Capture tool capacity/effectiveness.
 - Storage/carry capacity.
 - Utility upgrades related to sonar or exploration.
 
-Progression should have visible goals, understandable costs, and meaningful choices. Tune stats and prices through playtests, not arbitrary permanent assumptions. Deeper zones may require gear, but avoid artificial paywalls.
+Progression should have visible goals, understandable costs, and meaningful choices. Tune stats and prices through playtests, not arbitrary permanent assumptions. Later zones may require earned progression or suitable equipment, but avoid artificial paywalls.
 
 ## 8. Hub and social spaces
 
 The hub should become a memorable, polished environment with a strong focal point and clear navigation. Planned areas:
 - Central Plaza and spawn.
-- Diving Gates for the six regions.
+- Zone Gates / World Portals for the six regions.
 - Trading Hub.
 - Creature Gallery / display area.
 - Skill Shop.
