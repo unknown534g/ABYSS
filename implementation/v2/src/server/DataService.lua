@@ -27,6 +27,8 @@ type PlayerData = {
 local DataService = {}
 local profiles: {[number]: PlayerData} = {}
 local dirty: {[number]: boolean} = {}
+local generations: {[number]: number} = {}
+local saving: {[number]: boolean} = {}
 
 local function newProfile(): PlayerData
     return {
@@ -120,6 +122,7 @@ function DataService:Load(player: Player): boolean
 
     profiles[player.UserId] = sanitize(loaded)
     dirty[player.UserId] = false
+    generations[player.UserId] = 0
     return true
 end
 
@@ -147,17 +150,28 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
     })
     profile.Coins += math.max(0, math.floor(coins))
     dirty[player.UserId] = true
+    generations[player.UserId] = (generations[player.UserId] or 0) + 1
     return true
 end
 
 function DataService:Save(player: Player): boolean
-    local profile = profiles[player.UserId]
+    local userId = player.UserId
+    local profile = profiles[userId]
     if not profile then
         return true
     end
 
+    -- Serialize saves for this player. Capture generation prevents a save
+    -- completing over a newer capture and incorrectly clearing the dirty flag.
+    while saving[userId] do
+        task.wait(0.1)
+    end
+    saving[userId] = true
+
     local snapshot = cloneProfile(profile)
-    local key = "Player_" .. tostring(player.UserId)
+    local generationAtStart = generations[userId] or 0
+    local key = "Player_" .. tostring(userId)
+    local saved = false
 
     for attempt = 1, Config.Saving.RetryCount do
         local ok, err = pcall(function()
@@ -166,15 +180,19 @@ function DataService:Save(player: Player): boolean
             end)
         end)
         if ok then
-            dirty[player.UserId] = false
-            return true
+            saved = true
+            break
         end
         warn(("[ABYSS] Data save failed for %s (attempt %d): %s")
             :format(player.Name, attempt, tostring(err)))
         task.wait(Config.Saving.RetryDelay * attempt)
     end
 
-    return false
+    if saved and (generations[userId] or 0) == generationAtStart then
+        dirty[userId] = false
+    end
+    saving[userId] = nil
+    return saved
 end
 
 function DataService:IsDirty(player: Player): boolean
@@ -184,6 +202,7 @@ end
 function DataService:Release(player: Player)
     profiles[player.UserId] = nil
     dirty[player.UserId] = nil
+    generations[player.UserId] = nil
 end
 
 return DataService
