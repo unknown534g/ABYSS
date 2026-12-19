@@ -55,3 +55,8 @@ The private GitHub repository is the shared written record. It does not automati
 ## Resume point
 
 The latest checkpoint is [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Read it first when resuming work after an interrupted session or an AI usage-limit reset.
+
+
+## Visual style contract
+
+See [STYLE_GUIDE.md](STYLE_GUIDE.md) for the non-negotiable colorful cartoon art direction and visual acceptance gates. All assets, environments, creatures, and UI must be judged using actual renders and in-game screenshots, not descriptions alone.
