@@ -4,7 +4,7 @@
 
 ## 1. Product vision
 
-ABYSS is a multiplayer underwater exploration and creature-collection adventure. The player is an explorer who prepares at a central hub, dives into visually distinct regions, searches for marine life and discoveries, uses active tools and skills to capture creatures, returns with rewards, improves equipment, and unlocks increasingly mysterious depths.
+ABYSS is a multiplayer, cartoon underwater-themed exploration and creature-collection simulator/adventure. Players walk and run normally on walkable seabed paths and fantasy underwater islands; they do NOT swim or use underwater-swimming movement. They explore colorful regions, discover creatures, use capture tools, collect rewards, ride hoverboards for faster traversal, buy/unlock upgrades and gamepasses, and open new zones from a cheerful central hub.
 
 The game must feel like the player is actively exploring and making decisions. It must not become a passive simulator or a menu-only collection game.
 
@@ -117,7 +117,7 @@ Skills should unlock through meaningful play. Optional paid access may offer ear
 
 Equipment categories:
 - Diving suit and depth rating.
-- Oxygen capacity or dive duration.
+- Movement speed, hoverboard handling/boost, storage capacity, and capture-tool effectiveness.
 - Fins/propulsion and movement handling.
 - Capture tool capacity/effectiveness.
 - Storage/carry capacity.
@@ -142,7 +142,7 @@ Each area needs its own visual identity and readable signage. Use custom meshes,
 ## 9. Interface and onboarding
 
 Planned:
-- Main HUD, currency, oxygen/dive status, tool/skill state, interaction prompts.
+- Main HUD, currency, active tool/skill, hoverboard boost/state, zone progress, and interaction prompts.
 - Inventory.
 - Creature Collection Book/Gallery.
 - Skills.
@@ -208,3 +208,51 @@ A feature is not done because code was written. It is done only when:
 ## 15. Non-negotiable visual target
 
 The visual source of truth is [STYLE_GUIDE.md](STYLE_GUIDE.md). ABYSS must remain a bright, playful, colorful, stylized cartoon underwater adventure with handcrafted low-poly worlds, expressive creatures, and friendly polished UI. Photorealism, generic primitive Part builds, dull placeholder maps, and unstyled UI are not acceptable final quality. Each visual milestone must be shown at real Roblox player scale and reviewed before expansion.
+
+
+## 15. Owner's clarified core movement and simulator-style UX (overrides older swimming/dive wording)
+
+The owner clarified that the game must **not use underwater swimming for player movement**. ABYSS keeps its underwater cartoon theme, but the world is built from walkable seabed paths, platforms, terraces, caves, ruins, fantasy islands, and other solid routes. The player uses normal Roblox-style walking and running. There is no swimming locomotion, no realistic underwater physics, and no oxygen/dive-timer system as a core mechanic. Creatures may swim/float as environmental NPCs; that does not mean players swim.
+
+### Walking and exploration
+- The default movement mode is walking/running on solid walkable ground.
+- Zone gates/portals transport players between regions; avoid presenting this as a diving simulation.
+- Design routes, ramps, bridges, platforms, caves, plazas, and landmarks for foot traversal.
+- Keep jumps and traversal readable and fair. Do not create large empty flat floors.
+- The underwater aesthetic comes from the scenery, palette, creatures, bubbles, light, coral, kelp, water/glass set dressing, and stylized atmosphere, not from making the avatar swim.
+
+### Hoverboards
+- Hoverboards are a major traversal and progression feature.
+- Players can unlock, equip, customize, and ride hoverboards across walkable zones.
+- Design clear handling, acceleration, braking, boost, turning, and dismount behavior. Keep the board slightly above ground and avoid underwater-swimming controls.
+- Hoverboards can have different visual styles, trails, effects, and balanced performance tiers.
+- Some boards may be earned with in-game currency/progression; optional premium boards can be offered as gamepass rewards only after the economy is balanced.
+- Server validates ownership/unlocks. The client handles responsive riding presentation and effects.
+
+### Simulator-style left navigation and shop UI
+The interface should use a polished simulator-style vertical navigation rail on the **left side** of the screen, with colorful icon buttons and clear labels/tooltips. It is an original ABYSS design, not a copy of another game's UI.
+
+Suggested left-side entries:
+- Shop
+- Gamepasses
+- Hoverboards
+- Inventory
+- Collection
+- Skills
+- Zones/Worlds
+- Quests
+- Settings
+
+Clicking a button opens a well-designed panel. The main gameplay view remains visible and uncluttered. On mobile, the rail should collapse into a compact, thumb-friendly expandable menu. Do not cover movement controls or the player's view.
+
+### Gamepasses and purchases
+- Include a dedicated Gamepasses panel reachable from the left navigation.
+- Show each pass with a clear name, illustration/icon, exact benefits, and Roblox purchase prompt.
+- Candidate pass concepts may include VIP cosmetics/title, coin multiplier, extra storage/equip slots, or an exclusive hoverboard skin/board. Balance all advantages so free players can still enjoy the full game.
+- Do not invent GamePass IDs or prices. Configure real IDs only after owner approval.
+- Verify pass ownership server-side before granting benefits. Never trust a client claim of ownership.
+- Use platform purchase prompts and handle success/cancel/failure correctly. Do not use deceptive timers or pressure tactics.
+- Treat Developer Products for consumables separately from Gamepasses; do not confuse the two.
+
+### Design acceptance
+The first visual slice must show a character walking on the seabed, then mounting/riding a hoverboard, entering a zone portal, and using the left-side menu. A screenshot or test of swimming is not an acceptance requirement. The owner must see the actual in-game behavior before the movement system and UI are considered approved.
