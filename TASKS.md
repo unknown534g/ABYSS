@@ -192,3 +192,12 @@ Required visual acceptance for this direction: show an avatar walking, mounting/
 - [ ] Implement the left-side simulator UI and all panels according to SIMULATOR_UI_SPEC.md.
 - [ ] Implement the Gamepasses panel with transparent benefits and official Roblox purchase prompts after real IDs are approved.
 - [ ] Demonstrate ground walking, hoverboard riding, portal travel, and the left-side menu in a Play test.
+
+
+## New specs and current collaboration setup (2026-12-20)
+
+- [x] Add HOVERBOARD_SPEC.md covering walking-compatible board movement, mount/ride/boost/dismount, progression, server validation, UI, and tests. This is a specification only; the system is not implemented.
+- [x] Add SIMULATOR_UI_SPEC.md covering the left-side navigation rail, Gamepasses, Hoverboards, Shop, Inventory, Collection, Skills, Zones, Quests, Settings, responsive behavior, and visual acceptance. This is a specification only; the UI is not implemented.
+- [x] Create GitHub issue #1 to resume ArtKit_v2 verification and finish its renders: https://github.com/unknown534g/ABYSS/issues/1
+- [x] Verify GitHub integration has admin/maintain/push access to the private ABYSS repository.
+- [ ] Connect Figma, Context7, and Superpowers if the owner chooses to use them. Suggestions have been offered; connections are not yet confirmed.
