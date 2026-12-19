@@ -26,6 +26,20 @@ Claude reported a fresh inspection in Edit mode, place ID 133167205383260, and m
 
 The next planned work is a local Blender asset kit for the Shallows: four coral base forms with color/material variants, two rock arches, one cave mouth, and three curved/tapered kelp forms. Claude proposed a target of approximately 300 triangles or fewer per mesh. Previews and mesh statistics must be shown before any Roblox asset upload. No upload or replacement is authorized yet.
 
+## Blender asset-work status (2026-12-20)
+
+Claude attempted to start the Shallows Blender asset kit but could not connect to the local Blender MCP server; connection to `localhost:9876` was refused. Claude reports that no Blender objects, renders, exports, or local folders were changed. The Blender 5.3 MCP add-on/server must be started on the owner's machine before Blender asset creation can resume.
+
+Planned local deliverables, not yet created:
+- Four coral forms: branching, plate, brain, and tube, with palette material/color variants.
+- Two rock arches.
+- One cave entrance.
+- Three curved/tapered kelp forms.
+- Target approximately 300 triangles or fewer per mesh where practical.
+- Multi-angle renders, Blender source project, FBX exports, per-mesh triangle counts, and palette hex values.
+
+All work is to remain local until the owner reviews previews and explicitly approves Roblox asset upload. No upload is currently authorized or completed.
+
 ## Roblox experience
 
 - Experience/place name: ABYSS
