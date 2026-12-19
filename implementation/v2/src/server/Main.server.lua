@@ -88,7 +88,11 @@ snapshotRemote.OnServerEvent:Connect(function(player)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
-    DataService:Save(player)
+    local saved = DataService:Save(player)
+    if not saved then
+        warn(("[ABYSS] CRITICAL: final data save failed for %s (%d). Profile will be released from this server."):format(player.Name, player.UserId))
+    end
+    CaptureService:ForgetPlayer(player)
     DataService:Release(player)
     loading[player.UserId] = nil
     snapshotRequestAt[player.UserId] = nil
