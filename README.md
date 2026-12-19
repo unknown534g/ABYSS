@@ -33,9 +33,13 @@ The capture code is early groundwork only. Its end-to-end success path has not y
 Read these before making a change:
 1. `AGENTS.md` - contributor rules and quality bar.
 2. `GAME_DESIGN.md` - full product and art direction.
-3. `PROJECT_STATE.md` - recorded Roblox Studio state and evidence.
-4. `TASKS.md` - full-game roadmap and current priorities.
-5. `AI_WORKFLOW.md` - Claude/ChatGPT/Gemini handoff process.
+3. `STYLE_GUIDE.md` - visual identity and asset acceptance.
+4. `HOVERBOARD_SPEC.md` - hoverboard movement and progression contract.
+5. `SIMULATOR_UI_SPEC.md` - simulator rail, Gamepasses, and UI panels.
+6. `PROJECT_STATE.md` - recorded Roblox Studio state and evidence.
+7. `TASKS.md` - full-game roadmap and current priorities.
+8. `AI_WORKFLOW.md` - collaboration and handoff process.
+9. `CURRENT_HANDOFF.md` - latest resume point.
 
 ## Development principles
 
