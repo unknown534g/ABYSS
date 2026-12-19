@@ -12,6 +12,8 @@ Updated: 2026-12-20
 - Added a temporary functional HUD for coins, collection count, and capture feedback.
 - Added Studio integration, testing, and independent review briefs.
 - Throttled snapshot requests and made the bootstrap handle players already present when it starts.
+- Added capture locking, serialized saves with generation tracking, and parallel shutdown saves.
+- Uses an isolated prototype DataStore name; session locking is still a launch blocker.
 
 ## Not completed / not verified
 
