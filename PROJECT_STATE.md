@@ -256,3 +256,15 @@ These are experimental values, not final approved settings. Confirm current chil
 - Inspect scripts and test the actual interaction before claiming the gameplay loop works.
 - Confirm the current Studio session still contains the edits and save after review; do not publish without explicit approval.
 - Update this file after every meaningful verified implementation change. Record what was actually tested.
+
+
+## Owner clarification: walkable cartoon world and simulator UI (2026-12-20)
+
+The owner clarified the intended core game mechanics:
+- Keep the underwater cartoon theme, but players must walk/run on solid walkable ground. Do not use underwater swimming locomotion.
+- Do not add player oxygen meters, realistic underwater physics, or dive timers as core mechanics.
+- Hoverboards are a major traversal/progression feature.
+- UI should follow a polished simulator-style layout with a vertical menu on the left and dedicated Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, and Settings panels.
+- Gamepasses are part of the planned left-side UI. Exact IDs/prices are not specified; ownership must be verified server-side and benefits clearly described.
+- This is a new design clarification, not an implemented feature. Current map, UI, movement code, and systems have not yet been changed to implement it.
+- Earlier documents/messages referring to swimming, dives, oxygen, or dive timers are superseded by GAME_DESIGN.md and STYLE_GUIDE.md as updated on 2026-12-20.
