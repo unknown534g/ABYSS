@@ -115,8 +115,9 @@ game:BindToClose(function()
     end
 
     for _, player in ipairs(players) do
+        local targetPlayer = player
         task.spawn(function()
-            DataService:Save(player)
+            DataService:Save(targetPlayer)
             remaining -= 1
         end)
     end
