@@ -65,3 +65,9 @@ See [STYLE_GUIDE.md](STYLE_GUIDE.md) for the non-negotiable colorful cartoon art
 ## Core movement and UI clarification
 
 Players walk/run on solid walkable terrain; there is no underwater swimming or oxygen/dive-timer gameplay. Hoverboards are a major traversal and progression feature. The UI uses a polished left-side simulator navigation rail with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings. See GAME_DESIGN.md and STYLE_GUIDE.md for full requirements.
+
+
+## New implementation specifications
+
+- [HOVERBOARD_SPEC.md](HOVERBOARD_SPEC.md) - board movement, progression, UI, validation, and tests.
+- [SIMULATOR_UI_SPEC.md](SIMULATOR_UI_SPEC.md) - left-side navigation rail, Gamepasses, Hoverboards, and all simulator panels.
