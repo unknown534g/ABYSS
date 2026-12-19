@@ -158,3 +158,12 @@ The owner clarified that ABYSS is an underwater-themed **walkable simulator/adve
 - Add a dedicated Gamepasses panel with clear benefits and official Roblox purchase prompts. Never invent GamePass IDs or prices; verify ownership server-side. Maintain meaningful free progression.
 - New Shallows and hub prototypes must be designed for foot movement and hoverboard paths, not swimming.
 - Screenshots for owner review must show walking, hoverboard use, zone portals, left menu, and Gamepasses panel.
+
+
+## New detailed specs for implementation
+
+Before the first hoverboard or simulator UI implementation, read:
+- HOVERBOARD_SPEC.md
+- SIMULATOR_UI_SPEC.md
+
+These define walking/hoverboard traversal and the left-side menu/Gamepasses/Hoverboards UI at a level suitable for implementation and testing. They override any older references to swimming, oxygen, or dive timers.
