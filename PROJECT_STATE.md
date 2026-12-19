@@ -12,6 +12,20 @@ Latest implementation report: 2026-12-20. Claude reports that starter-creature c
 
 Evidence note: distinguish objects/scripts confirmed in Edit mode from runtime objects created during Play mode. Any unsaved Studio changes may be lost if the session closes. Claude reported no save or publish was performed in its latest implementation pass.
 
+## Latest read-only Studio inspection (2026-12-20)
+
+Claude reported a fresh inspection in Edit mode, place ID 133167205383260, and made no changes:
+- Lobby exists and contains 161 parts; it remains the older visual baseline rejected by the owner.
+- Prototype_Shallows exists and contains 91 parts, including 32 BLOCKOUT_Kelp cylinders.
+- CoralAssets is present and was reported as 12 parts total, including the split and original sets. The precise child-level breakdown was not included in this latest report; earlier inspection recorded the split asset as eight MeshParts and an older coral set.
+- CaptureSpawns is absent in Edit mode, expected because the server creates it at runtime in Play mode.
+- Main, Services, Shared.Config, Shared.Creatures, and three RemoteEvents are present.
+- LobbyBackups and LightingBackup_v1 remain intact.
+- MainHUD still contains only the two starter labels and is not the polished UI.
+- No changes were made during this inspection.
+
+The next planned work is a local Blender asset kit for the Shallows: four coral base forms with color/material variants, two rock arches, one cave mouth, and three curved/tapered kelp forms. Claude proposed a target of approximately 300 triangles or fewer per mesh. Previews and mesh statistics must be shown before any Roblox asset upload. No upload or replacement is authorized yet.
+
 ## Roblox experience
 
 - Experience/place name: ABYSS
