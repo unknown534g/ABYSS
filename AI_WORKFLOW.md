@@ -115,3 +115,8 @@ The owner clarified that the game is an underwater-themed cartoon simulator/adve
 ## Shared ABYSS system specs
 
 For hoverboard implementation, read HOVERBOARD_SPEC.md. For all simulator menu, Gamepasses, and UI implementation, read SIMULATOR_UI_SPEC.md. ChatGPT has created these files as the shared implementation contracts. Claude remains the primary live Studio operator; other models may draft/review independently.
+
+
+## Current external access status
+
+The connected GitHub integration has been verified with admin/maintain/push permissions on the private ABYSS repository. No direct Claude or Gemini model orchestration integration, Roblox Studio MCP, or Blender MCP is available in this ChatGPT session. Claude is the current local Blender/Studio implementer. Optional Figma, Context7, and Superpowers connections have been suggested but are not yet confirmed; do not assume they are active until their connection state is verified.
