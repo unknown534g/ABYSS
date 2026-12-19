@@ -50,3 +50,12 @@ All visual work must follow [STYLE_GUIDE.md](STYLE_GUIDE.md). The target is a co
 ## Multi-agent contract
 
 Any model may contribute scoped plans, docs, scripts, code reviews, or visual critiques when it has access to the relevant files/tools. Do not assume one model can control another model's local MCP session. Only one designated agent may write to Roblox Studio at a time; currently Claude is the Studio/Blender operator. Use versioned files and separate branches/patches for parallel contributions, then review before integration.
+
+
+## Owner's movement and interface clarification
+
+- Players walk/run on solid ground in the underwater-themed world. Do not implement player swimming, oxygen meters, or dive timers as core gameplay.
+- Hoverboards are a major traversal/progression feature; design mount/dismount, steering, boost, braking, skins/trails, unlocks, and server-validated ownership.
+- Add a polished simulator-style left navigation rail with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings.
+- Gamepass benefits must be clearly displayed, Roblox purchase prompts used, ownership verified server-side, and no invented IDs/prices. Maintain meaningful free progression.
+- Make the world walkable and playful; underwater is the visual theme, not a swimming control scheme.
