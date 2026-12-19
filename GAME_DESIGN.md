@@ -203,3 +203,8 @@ A feature is not done because code was written. It is done only when:
 3. Server/client responsibilities and edge cases are checked.
 4. Desktop and mobile implications are reviewed.
 5. The tested result, limitations, and changed objects are recorded in PROJECT_STATE.md and TASKS.md.
+
+
+## 15. Non-negotiable visual target
+
+The visual source of truth is [STYLE_GUIDE.md](STYLE_GUIDE.md). ABYSS must remain a bright, playful, colorful, stylized cartoon underwater adventure with handcrafted low-poly worlds, expressive creatures, and friendly polished UI. Photorealism, generic primitive Part builds, dull placeholder maps, and unstyled UI are not acceptable final quality. Each visual milestone must be shown at real Roblox player scale and reviewed before expansion.
