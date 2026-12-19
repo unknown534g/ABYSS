@@ -1,0 +1,124 @@
+# ABYSS - Visual Style Guide and Acceptance Standard
+
+This document is the visual source of truth for every AI contributor, artist, and developer. It defines the desired direction and the checks required before a visual milestone is accepted.
+
+## 1. The target in one sentence
+
+**A bright, playful, colorful, polished cartoon underwater adventure with handcrafted low-poly worlds, expressive creatures, and friendly game UI.**
+
+It must feel like a finished, inviting Roblox adventure. It must not look realistic, gloomy, generic, empty, unfinished, or like a pile of primitive Parts.
+
+## 2. World and environment style
+
+### Shape language
+- Use readable, expressive silhouettes and deliberately exaggerated proportions.
+- Favor rounded, sculpted, chunky forms with tasteful low-poly facets.
+- Create layered compositions with foreground, midground, and distant landmarks.
+- Use custom Blender meshes for visible hero props, coral, kelp, rocks, architecture, portals, and other repeated art assets.
+- Keep meshes efficient, but never destroy the silhouette just to hit an arbitrary triangle number.
+- Avoid identical repeated props, perfect symmetry, uniform spacing, and obvious procedural repetition.
+
+### Color and lighting
+- The world should be colorful and bright, with turquoise/cyan underwater atmosphere, clear depth separation, saturated coral accents, and readable environments.
+- Use coordinated coral colors such as coral pink, orange, yellow, purple, and cyan; greens for kelp; teal and warm sand tones for rock/architecture where appropriate.
+- Use soft, appealing lighting and subtle atmospheric effects. Glow, bloom, particles, and rays should be controlled and never wash out the scene.
+- Keep paths, interactables, creatures, and landmarks easy to see.
+- Each zone needs its own recognizable palette variation while retaining the shared ABYSS identity.
+
+### Environmental composition
+- Every play space needs a strong focal landmark, interesting routes, visual rhythm, and useful points of interest.
+- Avoid large empty floors, repetitive decoration scatter, random clutter, and flat terrain with only recolored props.
+- Use arches, caves, coral shelves, kelp corridors, ruins, depth changes, and framed vistas to make exploration interesting.
+- Make the route understandable without turning the screen into arrows and markers.
+- Important navigation cues should be visible at normal player camera distance.
+
+## 3. Creature style
+
+- Creatures must be expressive, cute or intriguing, and immediately recognizable by silhouette.
+- Use stylized proportions, clear eyes/features where appropriate, appealing color blocking, and simple readable animation.
+- Each creature needs a distinct identity. Do not recolor the same base mesh twenty-four times and call them unique.
+- Animation should communicate swimming, idle behavior, alertness, escape, and capture feedback where appropriate.
+- Match creature scale and colors to its habitat.
+
+## 4. UI style
+
+The existing CoinLabel and ToastLabel are placeholders, not the final UI direction.
+
+The finished UI should be:
+- Colorful, friendly, polished, consistent, and easy to understand.
+- Built from a reusable design system: typography, spacing, rounded corners, borders, shadows, icons, color roles, button states, panel behavior, and transitions.
+- Clear at a glance, without covering too much of the world.
+- Responsive for desktop and mobile, with touch-friendly hit targets.
+- Consistent with the world art, not a generic grey admin dashboard.
+- Equipped with clear feedback for success, failure, cooldowns, locked content, rewards, and progression.
+
+Required screen designs include the main HUD, inventory, collection book, skills, equipment/upgrades, zone selection, quests/daily rewards, shop, trading, settings, and tutorial/onboarding.
+
+## 5. Playability is part of the visual style
+
+A beautiful static map is not enough. Each environment and UI milestone must support actual player behavior.
+
+- The player should understand where to go and what can be interacted with.
+- Important objects need readable affordances and responsive feedback.
+- Exploration should reward curiosity with routes, hidden pockets, creatures, and discoveries.
+- Movement and capture should feel responsive, with appropriate animations, sound/visual feedback, and cooldown communication.
+- The world must work at normal gameplay camera distances, not only in a close-up Blender render.
+
+## 6. Visual acceptance gates
+
+Do not call a visual milestone complete until the owner can inspect evidence.
+
+### Blender asset-kit gate
+Provide:
+- Blender scene screenshot.
+- Individual close-up previews from multiple angles.
+- Full-kit presentation render.
+- Actual triangle counts and material/palette hex codes.
+- Exact .blend and export paths.
+- Confirmation that the original kit and recovered assets remain intact.
+
+### Roblox environment gate
+Provide:
+- In-game screenshots from the actual player camera at normal gameplay distance.
+- A wide overview and several ground-level/route views.
+- Evidence of focal landmarks, route readability, prop scale, and creature scale.
+- Performance/part/mesh summary and any known limitations.
+- Confirmation the new prototype is side-by-side with old content and did not overwrite it.
+
+### UI gate
+Provide:
+- Screenshots of every important screen.
+- Desktop and mobile-sized layouts.
+- Examples of open, closed, selected, disabled, locked, success, and error states.
+- A short Play-mode demonstration of the key interactions.
+- Confirmation that UI scales properly and does not obstruct gameplay.
+
+### Owner review
+- The owner reviews the actual images/video and gameplay, not just a description.
+- If the visual result does not clearly meet this guide, revise it before expanding content.
+- Never interpret silence as approval to upload assets or replace the old map.
+- Approval of a Blender render is not automatically approval to upload the asset to Roblox; obtain explicit upload approval.
+
+## 7. Red flags that require revision
+
+- Realistic/photorealistic art direction.
+- Plain cube clusters or default Parts used as final visible assets.
+- Generic, overly procedural or repeated shapes.
+- Dull, muddy, or overly dark colors without a clear zone purpose.
+- Excessive bloom/glow or particles that obscure the scene.
+- Flat, empty environments with no memorable landmark or routes.
+- Creatures that are simple recolors with no distinctive silhouette.
+- UI that resembles an unstyled admin panel or obscures the game.
+- Assets that look good only in a close render but are unreadable at player scale.
+- Claims that an asset is in Roblox when it only exists in a local Blender file.
+
+## 8. Required workflow
+
+1. Build a small number of high-quality representative assets.
+2. Review their silhouettes and materials at close and gameplay scale.
+3. Build one playable environment slice and a cohesive UI sample.
+4. Review the actual Roblox Play-mode result.
+5. Refine the art direction before scaling to six zones and 24+ creatures.
+6. Reuse the accepted style system consistently across the complete game.
+
+The quality bar applies to the complete game, not just the first zone.
