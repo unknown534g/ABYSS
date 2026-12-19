@@ -105,3 +105,8 @@ Suggested capability split:
 7. Every handoff includes the commit/hash, exact changed files, test evidence, and next task.
 
 Do not promise that "all models are connected" until each model's actual repository and tool access has been tested. The collaboration is shared work through versioned files, not a live group chat between models.
+
+
+## Updated product mechanics
+
+The owner clarified that the game is an underwater-themed cartoon simulator/adventure with **ground-based walking/running**, not underwater swimming. Hoverboards are a key traversal/progression system. The UI includes a left-side simulator navigation rail, with a dedicated Gamepasses panel and Hoverboards panel. These requirements are documented in GAME_DESIGN.md and STYLE_GUIDE.md and override older swimming/dive wording. Every model should read the updated docs before implementation.
