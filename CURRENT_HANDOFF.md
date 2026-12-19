@@ -144,3 +144,17 @@ This is a core design change and overrides all earlier swimming/dive language in
 3. Build side-by-side Prototype_Shallows_v2 around walkable ground routes, landmarks, capture areas, hoverboard paths, and no swim mechanics.
 4. Design and test the left-side simulator navigation and Gamepasses/Hoverboards panels early in the vertical slice.
 5. Build the new hub and remaining zones to this same ground-based cartoon design.
+
+
+## Explicit mechanics override for next Claude session
+
+The owner clarified that ABYSS is an underwater-themed **walkable simulator/adventure**, not an underwater-swimming game. This overrides earlier "dive", "swim", "oxygen", and "depth rating" descriptions:
+
+- Players walk/run normally on solid seabed paths, platforms, terraces, caves, ruins, and fantasy islands.
+- No player swimming mechanics, swimming controls, oxygen meters, realistic underwater physics, or dive timers.
+- Creatures may swim/float as ambient NPCs.
+- Hoverboards are a key progression and traversal feature. Players unlock, equip, ride, customize, boost, brake, and dismount them on walkable paths.
+- Add a colorful simulator-style vertical navigation menu on the LEFT with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, and Settings.
+- Add a dedicated Gamepasses panel with clear benefits and official Roblox purchase prompts. Never invent GamePass IDs or prices; verify ownership server-side. Maintain meaningful free progression.
+- New Shallows and hub prototypes must be designed for foot movement and hoverboard paths, not swimming.
+- Screenshots for owner review must show walking, hoverboard use, zone portals, left menu, and Gamepasses panel.
