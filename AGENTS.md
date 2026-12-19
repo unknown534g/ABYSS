@@ -41,3 +41,12 @@ At the end of every task:
 5. Update GAME_DESIGN.md only when the agreed design changes.
 6. Save reviewed place changes where appropriate, but do not publish without owner approval.
 7. Distinguish implemented, saved, tested, and verified. Never claim completion merely because code was drafted.
+
+
+## Visual acceptance contract
+
+All visual work must follow [STYLE_GUIDE.md](STYLE_GUIDE.md). The target is a colorful, playful, polished cartoon underwater adventure, not realism. Existing map and HUD are rejected prototypes. Create side-by-side replacements, show in-game evidence at player scale, and obtain owner review before replacing old content. A Blender render alone does not prove the asset works in Roblox. A model is not a finished game feature until its Play-mode behavior is tested.
+
+## Multi-agent contract
+
+Any model may contribute scoped plans, docs, scripts, code reviews, or visual critiques when it has access to the relevant files/tools. Do not assume one model can control another model's local MCP session. Only one designated agent may write to Roblox Studio at a time; currently Claude is the Studio/Blender operator. Use versioned files and separate branches/patches for parallel contributions, then review before integration.
