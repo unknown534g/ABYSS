@@ -1,108 +1,106 @@
-# ABYSS - Task Board
+# ABYSS - Full Game Roadmap
 
-Status labels: [ ] not started or unverified; [~] in progress or not fully tested; [x] implemented and tested for the stated scope; [?] blocked or requires verification.
+ABYSS is intended to become a complete, polished multiplayer underwater exploration and creature-collection game. This roadmap is the execution order. Keep the existing prototypes and backups safe while building replacements alongside them.
 
-## Priority 0: establish a safe working baseline
+Status: [ ] not started; [~] in progress or not fully verified; [x] implemented and tested for the stated scope; [?] blocked.
 
-- [x] Confirm the correct ABYSS place in Studio: place ID 133167205383260 (2026-12-20).
+## Phase 0: stabilize the working project
+
+- [x] Confirm the correct Roblox place (133167205383260).
 - [x] Confirm Roblox Studio MCP can inspect the live place.
-- [x] Viewport issue: user confirmed it was working normally on 2026-12-20. Claude's earlier captures had been black, so this is user-confirmed rather than independently re-tested.
-- [x] Inspect Workspace hierarchy and compare it with PROJECT_STATE.md.
-- [x] Confirm lobby and lighting backups are present. Preserve them.
-- [x] Inspect ServerStorage.Templates: empty, 0 children and 0 descendants.
-- [x] Inspect ServerScriptService.Services: empty before gameplay implementation.
-- [x] Inspect initial ServerScriptService.Main bootstrap stub.
-- [x] Inspect StarterPlayerScripts.Main, ReplicatedStorage.Shared.Config, ReplicatedStorage.Remotes, and StarterGui.MainHUD before implementation.
-- [x] Inspect remaining client/config/remote/HUD contents before gameplay implementation.
-- [ ] Assign one active Studio-writing agent. Do not let multiple assistants edit Studio simultaneously.
+- [x] Record existing lobby, Shallows prototype, coral assets, and backups.
+- [x] Inspect the initial client/config/remote/HUD contents before the first gameplay implementation.
+- [~] Verify that the current gameplay scripts and latest RequestInventory fix remain present and are saved.
+- [ ] Verify a real capture interaction end to end.
+- [ ] Verify inventory snapshot round-trip with an observable non-default value or server/client test signal.
+- [ ] Confirm the current code baseline and record exact script sources.
+- [ ] Establish a reliable local source/Git workflow after confirming Roblox export/sync method.
 
-## Priority 1: build a polished visual slice
+## Phase 1: art direction and visual rebuild (highest priority)
 
-- [ ] Review the existing Shallows prototype visually in Studio.
-- [ ] Plan and approve replacement assets for the 32 temporary BLOCKOUT_Kelp parts.
-- [ ] Replace temporary blockout kelp with optimized stylized meshes after approval of the asset workflow.
-- [ ] Improve Shallows layout, navigation, silhouettes, landmarks, and color composition.
-- [ ] Create a polished cartoon-low-poly lobby prototype with readable portals and shop identities.
-- [ ] Check lighting, water readability, visual effects, and performance.
-- [ ] Playtest the environment at normal camera distances and on a mobile-sized screen.
+The owner says the current map/design/UI are poor. Do not keep adding content to a visual foundation that has been rejected.
 
-## Priority 2: make the first complete gameplay loop
+- [ ] Produce the ABYSS visual bible: palette, materials, lighting, shape language, scale, creature proportions, iconography, typography, and UI components.
+- [ ] Study quality references for Roblox environments and UI. Analyze composition, readability, and navigation; do not copy assets or layouts.
+- [ ] Use Blender to create a polished modular low-poly underwater asset kit: rocks, coral clusters, kelp, plants, arches, portal structures, decorative props, and hero landmarks.
+- [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
+- [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations.
+- [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
+- [ ] Build a complete UI visual prototype: main HUD, inventory, collection book, skills, equipment, zone selection, quests, shop, trading, settings, toast/feedback components.
+- [ ] Ensure the UI design is consistent, polished, readable, and works at mobile aspect ratios.
+- [ ] Provide in-game screenshots at normal camera distance and an asset/triangle/performance summary.
+- [ ] Get owner review of the side-by-side prototypes before replacing the current Lobby or Prototype_Shallows.
+- [ ] After approval, migrate the accepted visual prototypes into the production hierarchy while preserving old backups.
 
-- [x] Define one starter creature: sunny_guppy / Sunny Guppy, Common, Shallows, configured with a 60% catch chance.
-- [~] Implement server-side capture interaction and reward path. Code reportedly checks proximity, cooldown, caught state, and catch roll; a real successful capture has not yet been triggered and verified.
-- [~] Implement player inventory and reward currency. In-memory Inventory service and coin validation are present, but live capture-to-inventory reward is unverified. Data is not persistent.
-- [~] Implement inventory snapshot request. RequestInventory RemoteEvent, client listener-before-request ordering, server read-only response, and 0.5-second per-player throttle are implemented; an unmistakable snapshot round-trip is not yet verified.
-- [ ] Implement collection-book UI and visible creature ownership.
-- [ ] Implement returning to the lobby and spending rewards on one upgrade.
-- [~] Add basic interaction feedback. ProximityPrompts and a client toast are implemented, but the success toast has not been verified through a real capture.
-- [ ] Test the complete loop with more than one player.
-- [ ] Verify a real capture from prompt trigger through creature grant, +25 coin reward, client update/toast, and 45-second respawn.
-- [ ] Verify RequestInventory returns the existing snapshot to the client and rapid repeated requests do not change inventory or grant rewards.
-- [ ] Verify server inventory state for an actual joined player during Play mode.
-- [ ] Add a stylized creature model after the mesh/asset workflow is reviewed and approved.
-- [ ] Save the reviewed implementation to the Roblox place after confirming the current Studio changes are correct. Do not publish.
+## Phase 2: complete the first polished playable vertical slice
 
-Current milestone status: partially implemented, not complete. A new player cannot yet be confirmed to complete the full explore, capture, return, collection, and upgrade loop.
+- [~] Define the first creature, Sunny Guppy, and basic capture data.
+- [~] Implement starter capture/in-memory inventory groundwork.
+- [~] Implement RequestInventory snapshot request and client listener ordering; actual round-trip still needs visible verification.
+- [ ] Verify actual capture, creature grant, coin reward, HUD update, toast, prompt disable, and respawn.
+- [ ] Add a stylized Sunny Guppy model and simple distinctive movement/idle behavior after local asset preview and approval for Roblox upload.
+- [ ] Build the collection book and inventory views.
+- [ ] Build the first equipment/skill upgrade interaction and coin sink.
+- [ ] Add return-to-hub flow and clear dive completion/reward feedback.
+- [ ] Add beginner tutorial prompts.
+- [ ] Test the complete loop in a real Play session with at least two players.
+- [ ] Polish the vertical slice so the hub, Shallows, UI, creature, and gameplay all feel like one finished game.
 
-## Priority 3: reusable gameplay foundations
+Acceptance: a new player can spawn at the hub, understand the UI, enter the Shallows, explore, find and capture a creature, receive correct server-granted rewards, see the discovery in the collection, return to the hub, purchase a meaningful upgrade, and repeat.
 
-- [ ] Create data-driven definitions for all zones, creatures, rarities, skills, equipment, and rewards.
-- [~] Build shared remote-event handling with validation and rate limits. Current capture remotes are server-to-client notifications only; general request validation and rate limiting remain needed as client requests are added.
-- [~] Implement server-authoritative inventory and economy services. Current Inventory is in-memory only; persistence and broader economy functionality remain outstanding.
-- [ ] Implement zone unlocks and dive constraints.
-- [ ] Implement skill cooldowns and server-side effect validation.
-- [ ] Implement safe persistence, autosave, retry behavior, and session-conflict handling.
-- [ ] Test reconnects, failed saves, and duplicate requests.
+## Phase 3: production systems and persistence
 
-## Priority 4: content expansion
+- [ ] Organize robust server services for player data, inventory, currency, capture, zones, skills, equipment, quests, shops, and trading as the systems are needed.
+- [ ] Implement DataStore loading/saving, autosave, retries, safe shutdown handling, and session-conflict protection.
+- [ ] Validate all client-to-server remotes and rate-limit requests.
+- [ ] Add idempotency/duplicate protection for reward and purchase flows.
+- [ ] Implement server-authoritative equipment upgrades, skill unlocks, and zone access.
+- [ ] Add inventory capacity, duplicate rules, and collection metadata.
+- [ ] Test reconnects, multiple players, failed saves, spam requests, and edge cases.
 
-- [ ] Add Coral Gardens with unique geometry, landmarks, and creatures.
-- [ ] Add Kelp Forest with search routes and sonar use.
-- [ ] Add Sunken Ruins with exploration puzzles and treasure.
-- [ ] Add The Deep with more challenging encounters.
-- [ ] Add Abyssal Trench as the advanced endgame region.
-- [ ] Build and optimize creature models, animations, and behaviors.
-- [ ] Expand collection variants and rarity progression after the basic loop is balanced.
+## Phase 4: all six zones and creature content
 
-## Priority 5: progression, UI, and social features
+- [ ] Complete The Shallows.
+- [ ] Build Coral Gardens with unique landmarks/routes and at least four creatures.
+- [ ] Build Kelp Forest with unique landmarks/routes, hidden paths, sonar gameplay, and at least four creatures.
+- [ ] Build Sunken Ruins with puzzles/treasure and at least four creatures.
+- [ ] Build The Deep with unique depth challenges and at least four creatures.
+- [ ] Build Abyssal Trench as a distinct endgame region with at least four creatures.
+- [ ] Create at least 24 unique, optimized creature models with animations and habitat behavior.
+- [ ] Add rarity, discovery, size/variant, and mutation systems only after core balance is stable.
+- [ ] Give every zone distinct audio, environment storytelling, and a memorable focal landmark.
 
-- [~] Add initial HUD coin label and capture-toast label. Their real capture update path still needs an end-to-end test.
-- [ ] Build inventory, collection, skill, equipment, zone, quest, and shop panels.
-- [ ] Add daily quests and rewards.
-- [ ] Add equipment upgrades and skill unlock progression.
-- [ ] Add trading with atomic server-side validation and confirmation.
-- [ ] Add social features and creature display options.
-- [ ] Ensure all essential screens and controls work on touch devices.
+## Phase 5: complete progression, UI, and social features
 
-## Priority 6: polish and release readiness
+- [ ] Finish all UI panels and mobile interaction states.
+- [ ] Add all planned skills: Harpoon, Capture Net, Abyss Trap, Sonar, Shockwave, and the late-game Abyssal Core concept.
+- [ ] Add equipment progression for depth, oxygen/dive duration, movement, capture tools, and storage.
+- [ ] Add daily quests, zone objectives, collection milestones, and rewards.
+- [ ] Add trading with atomic server ownership checks and confirmation from both players.
+- [ ] Add social hub, parties/co-op where useful, and creature display/gallery features.
+- [ ] Add tutorial, settings, accessibility, and reconnect/error messaging.
 
-- [ ] Add verified, properly licensed ambience and zone music.
-- [ ] Polish particles, bubbles, light rays, and underwater visual effects.
-- [ ] Optimize meshes, textures, scripts, streaming, and memory use.
-- [ ] Test multiplayer edge cases and exploit-resistant server validation.
-- [ ] Test on desktop and mobile devices.
-- [ ] Fix Output errors and known gameplay bugs.
-- [ ] Review monetization only after the free progression loop is fun and complete.
-- [ ] Obtain explicit owner approval before creating paid products or publishing.
+## Phase 6: audio, optimization, balance, and release readiness
 
-## Latest implementation report (2026-12-20)
+- [ ] Add verified, properly licensed/original ambience, zone music, creature sounds, and interaction audio.
+- [ ] Polish bubbles, particles, rays, water readability, and zone transitions.
+- [ ] Optimize meshes, textures, scripts, streaming, mobile memory, and load times.
+- [ ] Balance catch chances, reward values, cooldowns, gear costs, and progression through testing.
+- [ ] Test desktop, mobile, touch, controller where practical, and multiplayer.
+- [ ] Fix Output errors and serious bugs.
+- [ ] Review optional cosmetics/convenience/early unlock monetization only after the free game is satisfying.
+- [ ] Obtain explicit owner approval before uploads, paid product configuration, Robux spending, or publishing.
+- [ ] Final owner review, then publish only after explicit approval.
 
-Claude reported:
-- Config version bumped to 0.1.1 with CaptureRange 14, CaptureCooldown 2 seconds, RespawnTime 45 seconds, and CoinsPerCapture 25.
-- Added Shared.Creatures with Sunny Guppy.
-- Added CaptureResult and InventoryUpdated RemoteEvents (server-to-client).
-- Added Services.Inventory and Services.CaptureService.
-- Updated server and client Main scripts.
-- Added CoinLabel and ToastLabel under MainHUD.
-- Created three runtime capture spawns in Workspace.CaptureSpawns during Play mode, each with a ProximityPrompt.
-- Fifteen offline unit checks reportedly passed.
-- A Play session verified spawn prompts, spawn height, remotes, PlayerGui HUD, and server startup.
-- The actual ProximityPrompt capture was not triggered; success, reward, respawn, and toast remain unverified.
-- A prior server test-harness read did not find an inventory for the joined player. Claude suspects the harness loaded a separate Lua module state; this explanation is plausible but not proven.
-- Only a single-player test session was used.
-- Claude reported that it did not save or publish the place. Confirm the current Studio changes are still present and save after review; do not publish.
-- Latest pass added RequestInventory (client-to-server) with a 0.5-second per-player accepted-request interval; server only returns existing inventory. Client connects the InventoryUpdated listener before firing the request. Play startup had no console errors and a five-request burst caused no errors, but the reply and throttle behavior are not yet observably proven.
+## Current blockers and rules
+
+- The current map and UI have been explicitly rejected by the owner as poor quality. Visual rebuild is the immediate priority.
+- The current capture/reward path is not yet verified end to end.
+- The existing map, lobby, old coral assets, and backups must remain intact while v2 prototypes are built.
+- Only one agent may write to Roblox Studio at a time.
+- Claude is the primary Studio/Blender implementer; ChatGPT maintains the shared docs and reviews.
+- The repository does not automatically sync with the live place or Claude's private MCP integration.
 
 ## Handoff rule
 
-After each task, report exact changes and test evidence. Update PROJECT_STATE.md and this file. Never mark a task [x] merely because code was written or a plan was discussed.
+At the end of each implementation step, report exact changed instances/files/assets, screenshots when visual work is involved, tests performed and not performed, save/publish state, blockers, and the next roadmap task. Update PROJECT_STATE.md and TASKS.md. Never claim completion merely because code was drafted.
