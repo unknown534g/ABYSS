@@ -70,6 +70,10 @@ local function bindModel(instance: Instance)
     end
 
     bound[model] = true
+    model.Destroying:Connect(function()
+        bound[model] = nil
+        creatureBusy[model] = nil
+    end)
     prompt.Triggered:Connect(function(player: Player)
         if creatureBusy[model] or not prompt.Enabled then
             return
@@ -136,6 +140,10 @@ local function bindModel(instance: Instance)
             creatureBusy[model] = nil
         end)
     end)
+end
+
+function CaptureService:ForgetPlayer(player: Player)
+    lastCaptureAt[player.UserId] = nil
 end
 
 function CaptureService:Start(service: any)
