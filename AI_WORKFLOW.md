@@ -83,3 +83,24 @@ GitHub, Blender, and MCP integrations do not increase an AI service's usage allo
 ## Honest reporting
 
 Always distinguish planned, drafted, locally created, applied in Studio, saved, tested, and verified. Never claim a feature or asset is complete without evidence.
+
+
+## Multi-model collaboration rules
+
+Multiple AI models may contribute to ABYSS, but they do not automatically share tools, local files, or live sessions. Give every model the latest project documents and a clearly scoped task.
+
+Suggested capability split:
+- **Claude:** current primary operator for the local Blender MCP and Roblox Studio MCP connections. Builds local meshes, imports approved assets, edits the live Studio place, and runs implementation tests.
+- **ChatGPT:** can work directly with the connected private GitHub repository for project documentation, design specifications, task tracking, code drafting, and code review. ChatGPT does not currently have direct access to the owner's local Blender/Roblox Studio MCP connection in this workflow.
+- **Gemini or another model:** can contribute independent visual critique, design alternatives, architecture reviews, test plans, and code review if given repository access or the relevant files. Direct Studio/Blender editing requires its own compatible local tool integration and explicit setup.
+
+### Safe collaboration model
+1. The repository is the shared source of truth for plans, scripts deliberately committed to GitHub, and verified project status.
+2. Assign separate tasks to models. Avoid two models editing the same file or Blender project at once.
+3. Use separate Git branches/patches for parallel code contributions, then review and merge into the default branch.
+4. Only one designated integration operator may write to the live Roblox Studio place at a time. Currently that is Claude.
+5. Other models can review code, prepare scripts, write documentation, critique screenshots, and produce implementation plans without touching the live Studio place.
+6. A repository update does not automatically sync scripts into the Roblox cloud place. Establish and test a deliberate source sync/export workflow before relying on live multi-agent code integration.
+7. Every handoff includes the commit/hash, exact changed files, test evidence, and next task.
+
+Do not promise that "all models are connected" until each model's actual repository and tool access has been tested. The collaboration is shared work through versioned files, not a live group chat between models.
