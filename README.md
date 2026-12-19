@@ -1,8 +1,8 @@
 # ABYSS
 
-ABYSS is a multiplayer underwater exploration, creature-discovery, and collection adventure for Roblox.
+ABYSS is a multiplayer, colorful cartoon underwater-themed exploration and creature-collection simulator/adventure for Roblox. Players walk on the seabed, ride hoverboards, explore walkable zones, discover and capture creatures, and progress through simulator-style menus and upgrades.
 
-The target is a **complete, polished Roblox game**, not a technical demo. Players prepare in a memorable hub, dive into distinct underwater regions, explore, use active tools and skills to discover and capture creatures, collect rewards, upgrade equipment, unlock deeper zones, and play socially.
+The target is a **complete, polished Roblox game**, not a technical demo. Players prepare in a memorable hub, walk through distinct underwater-themed regions, ride hoverboards, discover and capture creatures, collect rewards, upgrade tools and boards, unlock zones, and play socially. Players do not swim underwater.
 
 ## Non-negotiable creative direction
 
@@ -60,3 +60,8 @@ The latest checkpoint is [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Read it first
 ## Visual style contract
 
 See [STYLE_GUIDE.md](STYLE_GUIDE.md) for the non-negotiable colorful cartoon art direction and visual acceptance gates. All assets, environments, creatures, and UI must be judged using actual renders and in-game screenshots, not descriptions alone.
+
+
+## Core movement and UI clarification
+
+Players walk/run on solid walkable terrain; there is no underwater swimming or oxygen/dive-timer gameplay. Hoverboards are a major traversal and progression feature. The UI uses a polished left-side simulator navigation rail with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings. See GAME_DESIGN.md and STYLE_GUIDE.md for full requirements.
