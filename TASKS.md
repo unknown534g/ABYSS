@@ -12,11 +12,13 @@ Status labels:
 
 - [x] Connect to the correct ABYSS place in Roblox Studio and confirm live place ID `133167205383260` (read-only inspection, 2026-12-20).
 - [x] Confirm Roblox Studio MCP can inspect the live place (read-only inspection succeeded; no test write was performed).
-- [ ] Resolve the previously reported black viewport/tool-availability issue. Next step: read-only viewport and screen-capture diagnosis.
-- [x] Inspect the top-level Workspace hierarchy and compare it with `PROJECT_STATE.md` (2026-12-20). Script contents remain uninspected.
+- [x] Resolve the previously reported black viewport/tool-availability issue. The user confirmed the viewport is now working normally on 2026-12-20. Claude's earlier captures had been black, so this is user-confirmed rather than independently re-tested in the latest inspection.
+- [x] Inspect the top-level Workspace hierarchy and compare it with `PROJECT_STATE.md` (2026-12-20).
 - [x] Confirm the lobby and lighting backups are present (2026-12-20). Preserve them; do not restore or modify them.
-- [ ] Inspect `ServerStorage.Templates` and determine its purpose before making any change.
-- [ ] Inspect the contents of `ServerScriptService.Services`, `ServerScriptService.Main`, `StarterPlayerScripts.Main`, `ReplicatedStorage.Shared.Config`, `ReplicatedStorage.Remotes`, and `StarterGui.MainHUD`.
+- [x] Inspect `ServerStorage.Templates`: empty (0 children and 0 descendants); no contents to preserve or migrate.
+- [x] Inspect `ServerScriptService.Services`: empty (0 children).
+- [x] Inspect `ServerScriptService.Main`: enabled Script; currently only requires `ReplicatedStorage.Shared.Config` and prints the configured game name and version.
+- [ ] Inspect the contents of `StarterPlayerScripts.Main`, `ReplicatedStorage.Shared.Config`, `ReplicatedStorage.Remotes`, and `StarterGui.MainHUD`.
 - [ ] Assign one active Studio-writing agent. Do not let multiple assistants edit Studio simultaneously.
 
 ## Priority 1: build a polished visual slice
@@ -40,6 +42,8 @@ Status labels:
 - [ ] Test the loop with more than one player.
 
 **Milestone:** a new player can enter the Shallows, explore, capture a creature, return, see the collection update, and buy an upgrade.
+
+**Next development focus:** start with the smallest server-side starter-creature/capture foundation after inspecting the remaining client, config, remote, and HUD contents. Keep the scope to the first playable loop; do not build a large unused framework.
 
 ## Priority 3: reusable gameplay foundations
 
