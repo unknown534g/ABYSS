@@ -173,7 +173,7 @@ These define walking/hoverboard traversal and the left-side menu/Gamepasses/Hove
 
 - Verified private GitHub repository access. The connected integration has admin, maintain, pull, push, and triage permissions on unknown534g/ABYSS.
 - Checked available tool connections. No direct Roblox Studio MCP, Blender MCP, Claude API, or Gemini API tool is available in this ChatGPT session. Claude remains the local Studio/Blender builder.
-- Discovered and suggested optional Figma, Context7, and Superpowers integrations. They require the owner's explicit connection action and are not yet confirmed connected.
+- Context7 and Superpowers connections were confirmed by the owner on 2026-12-20. Context7 was used to check current Roblox Creator Hub security and Gamepass documentation. Figma remains optional and is not connected.
 - Created HOVERBOARD_SPEC.md with movement states, controls, board progression, server validation, UI requirements, feedback, and test acceptance.
 - Created SIMULATOR_UI_SPEC.md with the left-side simulator rail, Gamepasses panel, Hoverboards panel, other UI screens, mobile behavior, and visual acceptance.
 - Tightened the Game Design and task roadmap to remove older diving/suit/oxygen assumptions and align with the owner's walkable-world/hoverboard/gamepass direction.
