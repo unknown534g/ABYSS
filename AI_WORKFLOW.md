@@ -8,11 +8,12 @@ Coordinate Claude, ChatGPT, Gemini, and the owner around one full-game plan, wit
 
 Before working, read:
 1. README.md
-2. AGENTS.md
-3. GAME_DESIGN.md
-4. PROJECT_STATE.md
-5. TASKS.md
-6. CURRENT_HANDOFF.md
+2. STYLE_GUIDE.md
+3. AGENTS.md
+4. GAME_DESIGN.md
+5. PROJECT_STATE.md
+6. TASKS.md
+7. CURRENT_HANDOFF.md
 
 The private repository may not be readable through every assistant's fetch integration. If Claude cannot access it, the owner can paste CURRENT_HANDOFF.md or ChatGPT can provide the latest project notes. Never ask for a personal access token in chat. CURRENT_HANDOFF.md is the definitive resume point after usage limits or interrupted sessions.
 
