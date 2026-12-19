@@ -2,7 +2,13 @@
 
 Purpose: record what is known to exist, separate from planned work.
 
-Latest implementation report: 2026-12-20. Claude reports that starter-creature capture groundwork has been added and partially exercised in a Roblox Studio Play session. This is a user-provided report and has not been independently re-tested by ChatGPT. The end-to-end capture/reward interaction remains unverified.
+## Owner direction and current quality assessment (2026-12-20)
+
+The owner has explicitly said the current map, overall design, and UI quality are poor and wants ABYSS developed into the full game described in GAME_DESIGN.md. Treat the current Lobby, Prototype_Shallows, basic HUD, and starter gameplay as prototypes, not acceptable final quality. The immediate production priority is a visual rebuild: establish a consistent stylized cartoon low-poly art direction, create new side-by-side hub and Shallows prototypes using custom Blender assets where appropriate, and build a polished responsive UI. Preserve the existing map, scripts, assets, and backups while creating v2 prototypes. Do not replace/delete old content until the owner reviews and approves the new versions.
+
+The owner wants Claude to act as the primary Roblox Studio/Blender implementer, with ChatGPT maintaining GitHub documentation and reviewing plans/results. Routine implementation should proceed through the roadmap without asking permission at every small step. Explicit approval is still required before publishing, spending Robux, configuring paid products, uploading Roblox assets, deleting backups, changing repository access, or making irreversible data/economy changes.
+
+Latest implementation report: 2026-12-20. Claude reports that starter-creature capture groundwork and the RequestInventory snapshot request have been added and partially exercised in a Roblox Studio Play session. This is a user-provided report and has not been independently re-tested by ChatGPT. The end-to-end capture/reward interaction and an observable inventory snapshot round-trip remain unverified.
 
 Evidence note: distinguish objects/scripts confirmed in Edit mode from runtime objects created during Play mode. Any unsaved Studio changes may be lost if the session closes. Claude reported no save or publish was performed in its latest implementation pass.
 
@@ -170,6 +176,13 @@ Previously confirmed experimental settings:
 - SoundService was previously empty.
 
 These are experimental values, not final approved settings. Confirm current children and exact properties before modifying lighting.
+
+## Latest owner interaction and visual feedback (2026-12-20)
+
+- The owner successfully changed the character HumanoidRootPart Position through the Studio Properties panel to move toward the Sunny Guppy spawn area during Play mode.
+- The owner has not yet reported a confirmed successful Sunny Guppy capture, a +25 coin reward, a success toast, or a respawn cycle. Do not mark the capture loop complete based only on the character-position edit.
+- The owner explicitly described the current map, design, and UI as poor quality and requested the complete ABYSS game, including the previously discussed systems and polished cartoon art direction.
+- The current lobby and Shallows must be treated as prototypes. Build side-by-side replacements first and preserve the original hierarchy and backups until the owner accepts the new versions.
 
 ## Current implementation status
 
