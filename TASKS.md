@@ -26,7 +26,7 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [x] Inspect the currently open Blender scene read-only: Camera and Light are present; default Cube is active; prior CoralRock meshes are absent; scene contains 3 objects and 1 mesh datablock. No changes were made.
 - [x] Check ABYSS_Assets for prior exports. Both FBX files exist; no previous .blend was found. Imported ABYSS_CoralRocks_Split.fbx into Recovered_CoralAssets as 8 objects (360 triangles total), leaving original FBX files untouched.
 - [x] Create first local ArtKit_v1 pass: ten individual FBX files, ArtKit_v1.blend, and three contact sheets. Total reported 2,342 triangles. First pass is a blockout-quality foundation and has not been approved as final art.
-- [~] Refine ArtKit in a separate version without overwriting ArtKit_v1. Focus on brain-coral ridges, organic coral variation, asymmetrical arches, cave thickness/interior depth, and varied curved kelp blades. Produce close-framed per-mesh views from front, side, and three-quarter angles plus one readable kit overview.
+- [~] Create ArtKit_v2 as a separate version. Claude reports nine refined meshes plus the original v1 tube coral carried over unchanged, ten FBX exports, and ArtKit_v2.blend saved. Close-up individual renders and the full contact sheet were still pending when Claude's usage limit ran out. Verify files, finish renders, then present for owner review.
 - [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
 - [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations, after the refined kit is visually reviewed. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
@@ -109,7 +109,7 @@ Claude completed a read-only inspection and reported no changes:
 - MainHUD still contains only the two starter labels; it is not the final UI.
 - No changes were made during this inspection.
 
-Next active task: Claude's reported five-hour usage window is over 90% used and its UI says the limit resets at 5:20 AM. Use remaining allowance only for a safe checkpoint and highest-impact refinement work if possible. Do not start a large Shallows build with almost no remaining quota. After reset, reopen the checkpointed project, finish one bounded refinement pass, render clear close-up previews, and present them for owner review. No Roblox upload or old-map replacement is approved.
+Next active task: after Claude's usage limit resets, resume from ArtKit_v2.blend. First verify the saved project and ten FBX exports, then finish the pending close-up front/side/three-quarter renders and a clear full-kit contact sheet. Show the actual renders and a Blender screenshot for owner review. Do not rebuild ArtKit_v1/v2, start the Shallows layout before visual review, upload Roblox assets, or replace the old map.
 
 ## Blender kit first-pass report (2026-12-20)
 
@@ -146,7 +146,7 @@ Next action: do one focused refinement pass, especially brain coral surface fold
 
 ## Current session handoff (2026-12-20)
 
-Claude reports that over 90% of its five-hour usage allowance has been consumed and its interface says the limit resets at 5:20 AM. This is a usage-capacity constraint, not a Blender or project blocker. Before the limit, Claude should save any partial progress to a separate version and write an exact checkpoint. After reset, resume from CURRENT_HANDOFF.md. Do not begin a large environment build until the refined kit can be completed and reviewed.
+Claude's five-hour usage limit ran out after it created the ArtKit_v2 Blender project and ten FBX exports. The latest report says close-up renders and the contact sheet were the next actions, but does not confirm they were completed. Resume from CURRENT_HANDOFF.md after Claude's interface allows usage again. Do not rebuild existing assets or start a large Shallows layout before renders are reviewed.
 
 ## Current blockers and rules
 
@@ -160,3 +160,16 @@ Claude reports that over 90% of its five-hour usage allowance has been consumed 
 ## Handoff rule
 
 At the end of each implementation step, report exact changed instances/files/assets, screenshots when visual work is involved, tests performed and not performed, save/publish state, blockers, and the next roadmap task. Update PROJECT_STATE.md and TASKS.md. Never claim completion merely because code was drafted.
+
+
+## Latest ArtKit_v2 checkpoint (2026-12-20)
+
+Claude reports:
+- Created a separate Blender collection named ArtKit_v2.
+- Built nine refined meshes; tube coral was not included in the refinement work and was carried over unchanged from v1 to complete the ten-mesh set.
+- Saved ten FBX exports and an ArtKit_v2.blend project.
+- Next action was rendering each mesh individually from front, side, and three-quarter views, plus a full-kit contact sheet.
+- Claude's usage limit ran out at this point. Render completion is not confirmed.
+- No Roblox upload was reported.
+
+After usage resets, verify ArtKit_v2.blend and all ten FBX files exist, resume rendering only (do not rebuild), then show the results for owner review.
