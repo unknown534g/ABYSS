@@ -16,6 +16,7 @@ local CaptureService = {}
 local dataService: any = nil
 local lastCaptureAt: {[number]: number} = {}
 local bound: {[Instance]: boolean} = {}
+local creatureBusy: {[Instance]: boolean} = {}
 local random = Random.new()
 
 local function getCreaturePart(model: Model): BasePart?
@@ -70,10 +71,14 @@ local function bindModel(instance: Instance)
 
     bound[model] = true
     prompt.Triggered:Connect(function(player: Player)
+        if creatureBusy[model] or not prompt.Enabled then
+            return
+        end
         if not player:IsDescendantOf(Players) or not model:IsDescendantOf(workspace) then
             return
         end
 
+        creatureBusy[model] = true
         local now = os.clock()
         local previous = lastCaptureAt[player.UserId] or 0
         if now - previous < Config.Capture.PlayerCooldown then
@@ -84,9 +89,11 @@ local function bindModel(instance: Instance)
         local rootPart = getRootPart(player)
         local creaturePart = getCreaturePart(model)
         if not rootPart or not creaturePart then
+            creatureBusy[model] = nil
             return
         end
         if (rootPart.Position - creaturePart.Position).Magnitude > Config.Capture.MaxDistance + 3 then
+            creatureBusy[model] = nil
             return
         end
 
@@ -97,6 +104,7 @@ local function bindModel(instance: Instance)
                 Success = false,
                 Message = "It escaped! Try again.",
             })
+            creatureBusy[model] = nil
             return
         end
 
@@ -106,6 +114,7 @@ local function bindModel(instance: Instance)
                 Success = false,
                 Message = reason or "Capture failed.",
             })
+            creatureBusy[model] = nil
             return
         end
 
@@ -123,6 +132,7 @@ local function bindModel(instance: Instance)
             if prompt.Parent and model.Parent then
                 prompt.Enabled = true
             end
+            creatureBusy[model] = nil
         end)
     end)
 end
