@@ -62,7 +62,7 @@ Study polished Roblox worlds and interfaces for quality standards: clear navigat
 The current basic coin/toast HUD is a prototype, not the finished UI.
 
 Create a consistent cartoon UI system with:
-- A compact main HUD for currency, oxygen/dive status, active tool/skill, and interaction hints.
+- A compact main HUD for currency, active tool/skill, hoverboard boost/state, zone progress, and interaction hints.
 - Inventory and collection book with clear creature cards, rarity treatment, discovery status, and useful sorting/filtering.
 - Skills and equipment panels with stats, unlock requirements, and upgrade feedback.
 - Zone selection with unlock requirements and clear zone identity.
