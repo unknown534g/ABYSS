@@ -68,7 +68,7 @@ Acceptance: a new player can spawn at the hub, understand the UI, enter the Shal
 - [ ] Build Coral Gardens with unique landmarks/routes and at least four creatures.
 - [ ] Build Kelp Forest with unique landmarks/routes, hidden paths, sonar gameplay, and at least four creatures.
 - [ ] Build Sunken Ruins with puzzles/treasure and at least four creatures.
-- [ ] Build The Deep with unique depth challenges and at least four creatures.
+- [ ] Build The Deep with distinctive ground-based routes, traversal challenges, and capture encounters, plus at least four creatures.
 - [ ] Build Abyssal Trench as a distinct endgame region with at least four creatures.
 - [ ] Create at least 24 unique, optimized creature models with animations and habitat behavior.
 - [ ] Add rarity, discovery, size/variant, and mutation systems only after core balance is stable.
@@ -200,4 +200,5 @@ Required visual acceptance for this direction: show an avatar walking, mounting/
 - [x] Add SIMULATOR_UI_SPEC.md covering the left-side navigation rail, Gamepasses, Hoverboards, Shop, Inventory, Collection, Skills, Zones, Quests, Settings, responsive behavior, and visual acceptance. This is a specification only; the UI is not implemented.
 - [x] Create GitHub issue #1 to resume ArtKit_v2 verification and finish its renders: https://github.com/unknown534g/ABYSS/issues/1
 - [x] Verify GitHub integration has admin/maintain/push access to the private ABYSS repository.
-- [ ] Connect Figma, Context7, and Superpowers if the owner chooses to use them. Suggestions have been offered; connections are not yet confirmed.
+- [x] Confirm Context7 and Superpowers connections (2026-12-20). Context7 is available for current Roblox Creator documentation; use Superpowers for structured implementation and verification where its workflow is exposed.
+- [ ] Connect Figma if the owner wants a dedicated visual-design workspace.
