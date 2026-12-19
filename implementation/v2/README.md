@@ -35,7 +35,7 @@ Each model must have a BasePart (normally its PrimaryPart). The server creates a
 ## Important boundaries
 
 - This pack does not create final map art, creature meshes, hoverboard physics, Gamepasses, or the finished simulator UI.
-- DataStore persistence needs testing in a published test place with API access enabled. Never test persistence against production player data.
+- DataStore persistence needs testing in a separate test place with API access enabled. The prototype uses the isolated store name `ABYSS_V2_TEST_PlayerData`; do not rename it to a production store until session locking and migration are implemented and reviewed. Never test persistence against production player data.
 - No GamePass IDs or Robux prices are defined.
 - Keep this pack side-by-side until Claude integrates and tests it in Studio.
 - Do not publish, upload assets, delete backups, or replace the current map as part of this integration.
