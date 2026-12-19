@@ -82,6 +82,7 @@ local function bindModel(instance: Instance)
         local now = os.clock()
         local previous = lastCaptureAt[player.UserId] or 0
         if now - previous < Config.Capture.PlayerCooldown then
+            creatureBusy[model] = nil
             return
         end
         lastCaptureAt[player.UserId] = now
