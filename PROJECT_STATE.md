@@ -2,9 +2,9 @@
 
 **Purpose:** record what is known to exist, separate from planned work.
 
-**Latest verification:** 2026-12-20. The following live-place findings were reported by Claude after a read-only Roblox Studio MCP inspection. Place ID was confirmed as `133167205383260`, in Edit mode. Claude reported making no changes during this inspection.
+**Latest verification:** 2026-12-20. The following live-place findings were reported by Claude after read-only Roblox Studio MCP inspections. Place ID `133167205383260` was confirmed in Edit mode. No changes were made during these inspections.
 
-**Evidence note:** the live hierarchy and high-level properties below were checked in the latest inspection. Some script contents and the contents of `ServerStorage.Templates` were not inspected. Verify those before editing or relying on their contents.
+**Evidence note:** the live hierarchy and the specific properties/code described below were checked or reported in the latest inspections. The contents of `StarterPlayerScripts.Main`, `ReplicatedStorage.Shared.Config`, `ReplicatedStorage.Remotes`, and `StarterGui.MainHUD` have not yet been inspected. Verify those before editing or relying on their contents.
 
 ## Roblox experience
 
@@ -12,10 +12,10 @@
 - Place ID: `133167205383260`
 - Game ID: `10790568813`
 - Roblox Studio and Claude Desktop are installed.
-- Roblox Studio MCP is connected and was able to perform a read-only inspection of the live place.
+- Roblox Studio MCP is connected and was able to perform read-only inspections of the live place.
 - The user confirmed the Team Create account `faridanour` is their own account.
-- Latest inspection was in Edit mode.
-- No changes were made during the latest inspection.
+- Latest inspections were in Edit mode.
+- No changes were made during the inspections.
 
 ## Verified live Workspace structure (2026-12-20)
 
@@ -86,9 +86,9 @@ The latest inspection confirmed:
   - `LightingProperties`
   - `TerrainWater`
   - `TerrainMaterialColors`
-- `ServerStorage.Templates` exists, but its contents have **not** been inspected. Its purpose and whether it is used are unknown.
+- `ServerStorage.Templates` exists and is empty (0 children and 0 descendants), according to Claude's read-only inspection on 2026-12-20. It is currently an empty scaffold; no templates exist in it.
 
-Preserve all backups. Inspect `Templates` and any dependencies before making decisions about it.
+Preserve all backups. Do not delete `Templates` unless its use and dependencies have been checked again and the owner explicitly approves deletion.
 
 ## Scripts, services, remotes, and UI
 
@@ -100,11 +100,20 @@ The latest inspection confirmed these instances exist:
 - `ReplicatedStorage.Remotes`
 - `StarterGui.MainHUD`
 
-The **contents** of `ServerScriptService.Services`, `ServerScriptService.Main`, `StarterPlayerScripts.Main`, `Shared.Config`, `Remotes`, and `MainHUD` were not inspected in this pass. Do not assume what code or functionality they contain.
-- No `GameData` folder or gameplay modules were found/reported in the inspection.
-- No `Prototype_Lobby` exists.
+Further read-only inspection on 2026-12-20 reported:
+- `ServerScriptService.Services` is empty (0 children).
+- `ServerScriptService.Main` is an enabled Script. Its full reported source is:
 
-Earlier project notes described a server script named `Main`, a client script named `Main`, and `Shared.Config`; the latest inspection confirms the corresponding locations above.
+```lua
+local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
+print(Config.GameName .. " server started, v" .. Config.Version)
+```
+
+This server script currently only requires the shared configuration and prints a startup message. It does not start services or handle players, remotes, or saving.
+
+The contents of `StarterPlayerScripts.Main`, `ReplicatedStorage.Shared.Config`, `ReplicatedStorage.Remotes`, and `StarterGui.MainHUD` have not yet been inspected. Do not assume what code or functionality they contain.
+
+No `GameData` folder or gameplay modules were found/reported in the inspection. No `Prototype_Lobby` exists.
 
 ## Lighting and audio
 
@@ -119,20 +128,22 @@ The latest inspection confirmed:
 
 These are experimental values, not final approved settings. Earlier notes mentioned Sky, SunRays, Bloom, DepthOfField, ColorCorrection, and Atmosphere; confirm current children and exact properties before modifying lighting.
 
+## Viewport status
+
+On 2026-12-20, the user reported that the Studio viewport was working normally and there were no current problems. Claude's earlier captures had been black, and the latest report did not include a new screenshot-based retest. Treat the current issue as user-confirmed resolved, while retaining the distinction that Claude has not independently reproduced or re-tested it.
+
 ## Latest implementation status
 
-- Latest Studio inspection was read-only.
-- Claude reported no changes to Roblox Studio during that inspection.
-- No scripts, objects, or assets were created or modified in that inspection.
+- Latest Studio inspections were read-only.
+- Claude reported no changes to Roblox Studio during those inspections.
+- No scripts, objects, or assets were created or modified in those inspections.
 - No save or publish was performed.
 - The existing Shallows prototype and backups remain the recorded baseline.
-- The black viewport/tool-availability issue has **not yet been diagnosed**.
 - The full capture-and-return gameplay loop and production game systems are not yet verified as implemented.
 
 ## Confirmed gaps in the recorded snapshot
 
 The following have not been reported as finished:
-- Diagnosis and resolution of the previously reported black viewport issue.
 - A polished final lobby prototype.
 - Replacement of the 32 temporary blockout kelp parts.
 - A complete capture-and-return gameplay loop.
@@ -146,7 +157,7 @@ The following have not been reported as finished:
 ## Safety and change control
 
 - Preserve `Lobby_Backup_v1` and `LightingBackup_v1`.
-- Do not delete `ServerStorage.Templates` or either coral asset until their contents and dependencies are understood.
+- Do not delete `ServerStorage.Templates` or either coral asset without checking dependencies and obtaining approval.
 - Inspect the place and current backups before modifying or replacing anything.
 - Never publish the experience, delete backups, or upload additional assets without explicit approval.
 - Update this file after every meaningful verified implementation change. Record what was actually tested.
