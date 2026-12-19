@@ -24,7 +24,9 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [ ] Study quality references for Roblox environments and UI. Analyze composition, readability, and navigation; do not copy assets or layouts.
 - [x] Restore Blender MCP connection: Blender 5.3 responds on localhost:9876 after the owner opened Blender, enabled the add-on, and started the server.
 - [x] Inspect the currently open Blender scene read-only: Camera and Light are present; default Cube is active; prior CoralRock meshes are absent; scene contains 3 objects and 1 mesh datablock. No changes were made.
-- [~] Check the known ABYSS_Assets folder for the previous .blend/FBX exports. If the split FBX exists, import it into a new collection without deleting or overwriting anything. If it does not, leave the prior coral work aside and proceed with ArtKit_v1 independently. Planned deliverables: four coral base shapes with material/color variants, two rock arches, one cave mouth, and three bent/tapered kelp forms, targeting approximately 300 triangles or fewer per mesh.
+- [x] Check ABYSS_Assets for prior exports. Both FBX files exist; no previous .blend was found. Imported ABYSS_CoralRocks_Split.fbx into Recovered_CoralAssets as 8 objects (360 triangles total), leaving original FBX files untouched.
+- [x] Create first local ArtKit_v1 pass: ten individual FBX files, ArtKit_v1.blend, and three contact sheets. Total reported 2,342 triangles. First pass is a blockout-quality foundation and has not been approved as final art.
+- [~] Refine ArtKit in a separate version without overwriting ArtKit_v1. Focus on brain-coral ridges, organic coral variation, asymmetrical arches, cave thickness/interior depth, and varied curved kelp blades. Produce close-framed per-mesh views from front, side, and three-quarter angles plus one readable kit overview.
 - [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear paths, distinct shop areas, and six readable dive gates.
 - [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable layout, varied elevation, caverns/arches, routes, points of interest, and distinct coral/rock formations, after the refined kit is visually reviewed. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
@@ -107,7 +109,7 @@ Claude completed a read-only inspection and reported no changes:
 - MainHUD still contains only the two starter labels; it is not the final UI.
 - No changes were made during this inspection.
 
-Next active task: perform one bounded quality refinement pass on ArtKit_v1, render close-up multi-angle previews that can be judged clearly, correct the overly procedural shapes, then present the updated kit for owner review. Only after review should the Shallows layout proceed. Do not upload Roblox assets or replace the old map before owner review/approval.
+Next active task: Claude's reported five-hour usage window is over 90% used and its UI says the limit resets at 5:20 AM. Use remaining allowance only for a safe checkpoint and highest-impact refinement work if possible. Do not start a large Shallows build with almost no remaining quota. After reset, reopen the checkpointed project, finish one bounded refinement pass, render clear close-up previews, and present them for owner review. No Roblox upload or old-map replacement is approved.
 
 ## Blender kit first-pass report (2026-12-20)
 
@@ -141,6 +143,10 @@ Total reported: 2,342 triangles. Coral_Cyan #5AE1E6 is defined but unused. Plate
 Quality assessment from Claude: the silhouettes and details still look procedural/basic; arches are smooth loops, kelp are bent tapered ribbons, branch/tube corals are cylinder unions, brain coral lacks readable ridged folds, and cave is an arch plus flat disc without convincing interior depth. Current contact sheets were too distant to inspect fine detail. Treat this as a first blockout kit, not final approved art.
 
 Next action: do one focused refinement pass, especially brain coral surface folds, more organic coral branching/plate variation, more sculpted asymmetrical arches, a cave with visible interior depth/thickness, and kelp with multiple shaped blades. Re-render close-up views with useful framing and show per-mesh triangle counts. Keep all work local. No upload or replacement is approved.
+
+## Current session handoff (2026-12-20)
+
+Claude reports that over 90% of its five-hour usage allowance has been consumed and its interface says the limit resets at 5:20 AM. This is a usage-capacity constraint, not a Blender or project blocker. Before the limit, Claude should save any partial progress to a separate version and write an exact checkpoint. After reset, resume from CURRENT_HANDOFF.md. Do not begin a large environment build until the refined kit can be completed and reviewed.
 
 ## Current blockers and rules
 
