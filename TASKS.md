@@ -10,17 +10,20 @@ Status labels:
 
 ## Priority 0: establish a safe working baseline
 
-- [ ] Connect to the correct ABYSS place in Roblox Studio and confirm the live place ID.
-- [ ] Confirm Roblox Studio MCP can inspect the live place and make a harmless test change only when appropriate.
-- [ ] Resolve the previously reported black viewport/tool-availability issue.
-- [ ] Inspect the current Explorer hierarchy and compare it with `PROJECT_STATE.md`.
-- [ ] Confirm the lobby and lighting backups still exist and are intact.
+- [x] Connect to the correct ABYSS place in Roblox Studio and confirm live place ID `133167205383260` (read-only inspection, 2026-12-20).
+- [x] Confirm Roblox Studio MCP can inspect the live place (read-only inspection succeeded; no test write was performed).
+- [ ] Resolve the previously reported black viewport/tool-availability issue. Next step: read-only viewport and screen-capture diagnosis.
+- [x] Inspect the top-level Workspace hierarchy and compare it with `PROJECT_STATE.md` (2026-12-20). Script contents remain uninspected.
+- [x] Confirm the lobby and lighting backups are present (2026-12-20). Preserve them; do not restore or modify them.
+- [ ] Inspect `ServerStorage.Templates` and determine its purpose before making any change.
+- [ ] Inspect the contents of `ServerScriptService.Services`, `ServerScriptService.Main`, `StarterPlayerScripts.Main`, `ReplicatedStorage.Shared.Config`, `ReplicatedStorage.Remotes`, and `StarterGui.MainHUD`.
 - [ ] Assign one active Studio-writing agent. Do not let multiple assistants edit Studio simultaneously.
 
 ## Priority 1: build a polished visual slice
 
-- [ ] Review the existing Shallows prototype in Studio.
-- [ ] Replace temporary blockout kelp with optimized stylized meshes.
+- [ ] Review the existing Shallows prototype visually in Studio.
+- [ ] Plan and approve replacement assets for the 32 temporary `BLOCKOUT_Kelp` parts.
+- [ ] Replace temporary blockout kelp with optimized stylized meshes after approval of the asset workflow.
 - [ ] Improve the Shallows layout, navigation, silhouettes, landmarks, and color composition.
 - [ ] Create a polished cartoon-low-poly lobby prototype with readable portals and shop identities.
 - [ ] Check lighting, water readability, visual effects, and performance.
