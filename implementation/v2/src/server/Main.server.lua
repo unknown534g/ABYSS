@@ -108,7 +108,24 @@ task.spawn(function()
 end)
 
 game:BindToClose(function()
-    for _, player in ipairs(Players:GetPlayers()) do
-        DataService:Save(player)
+    local players = Players:GetPlayers()
+    local remaining = #players
+    if remaining == 0 then
+        return
+    end
+
+    for _, player in ipairs(players) do
+        task.spawn(function()
+            DataService:Save(player)
+            remaining -= 1
+        end)
+    end
+
+    local deadline = os.clock() + 25
+    while remaining > 0 and os.clock() < deadline do
+        task.wait(0.1)
+    end
+    if remaining > 0 then
+        warn(("[ABYSS] Shutdown save deadline reached with %d player saves unfinished."):format(remaining))
     end
 end)
