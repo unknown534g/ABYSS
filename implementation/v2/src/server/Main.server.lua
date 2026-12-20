@@ -44,6 +44,7 @@ ensureRemote("CaptureFeedback")
 
 local services = script.Parent:WaitForChild("Services")
 local DataService = require(services:WaitForChild("DataService"))
+local CreatureSpawnService = require(services:WaitForChild("CreatureSpawnService"))
 local CaptureService = require(services:WaitForChild("CaptureService"))
 
 local loading: {[number]: Player} = {}
@@ -133,4 +134,5 @@ Players.PlayerRemoving:Connect(function(player)
     snapshotRequestAt[player.UserId] = nil
 end)
 
+CreatureSpawnService:Start()
 CaptureService:Start(DataService)
