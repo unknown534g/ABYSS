@@ -17,6 +17,7 @@ These are source files, not proof of a live Studio installation. Map them into R
 - `src/shared/Config.lua` -> `ReplicatedStorage/ABYSS_V2/Shared/Config`
 - `src/shared/CreatureCatalog.lua` -> `ReplicatedStorage/ABYSS_V2/Shared/CreatureCatalog`
 - `src/server/DataService.lua` -> `ServerScriptService/ABYSS_V2/Services/DataService`
+- `vendor/ProfileStore.luau` -> `ServerScriptService/ABYSS_V2/Vendor/ProfileStore`
 - `src/server/CaptureService.lua` -> `ServerScriptService/ABYSS_V2/Services/CaptureService`
 - `src/server/Main.server.lua` -> `ServerScriptService/ABYSS_V2/Main.server.lua`
 - `src/client/Main.client.lua` -> `StarterPlayer/StarterPlayerScripts/ABYSS_V2/Main.client.lua`
@@ -35,9 +36,9 @@ Each model must have a BasePart (normally its PrimaryPart). The server creates a
 ## Important boundaries
 
 - This pack does not create final map art, creature meshes, hoverboard physics, Gamepasses, or the finished simulator UI.
-- DataStore persistence needs testing in a separate test place with API access enabled. The prototype uses the isolated store name `ABYSS_V2_TEST_PlayerData`; do not rename it to a production store until session locking and migration are implemented and reviewed. Never test persistence against production player data.
+- Persistence uses the pinned ProfileStore dependency for session locking, autosaving, and shutdown handling. The isolated store is `ABYSS_V2_PROFILESTORE_TEST_PlayerData`. Studio uses ProfileStore.Mock by default (`UseMockDataStoreInStudio = true`), so ordinary Studio runs do not touch DataStores. For persistence tests only, set that flag to false in a separate test place and enable API access there. Never enable Studio DataStore access for the production place or use production player data.
 - No GamePass IDs or Robux prices are defined.
-- Keep this pack side-by-side until Claude integrates and tests it in Studio.
+- Keep this pack side-by-side until Claude integrates and tests it in Studio. The ProfileStore source is pinned in `vendor/README.md` and its Apache 2.0 license is included.
 - Do not publish, upload assets, delete backups, or replace the current map as part of this integration.
 
 ## Test checklist
