@@ -133,7 +133,7 @@ class CaptureSecurityTests(unittest.TestCase):
     def test_server_ignores_snapshot_requests_until_profile_is_ready(self) -> None:
         source = read("implementation/v2/src/server/Main.server.lua")
         self.assertIn("not DataService:IsLoaded(player)", source)
-        self.assertIn("not DataService:IsClosing(player)", source)
+        self.assertIn("or DataService:IsClosing(player)", source)
         self.assertIn("not DataService:HasLostSession(player)", source)
 
 
