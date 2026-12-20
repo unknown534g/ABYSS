@@ -83,3 +83,14 @@ The source checks passing does not mean the Roblox game is integrated or launch-
 4. Build the new Shallows and remaining five stages to the quality/acceptance rules in `WORLD_REBUILD_SPEC.md`.
 5. Connect portals, stage progression, spawn/return behavior, and hoverboard-friendly routes; test all six stages in Play mode.
 6. Only clean up legacy map content or publish after explicit owner approval.
+
+
+## Additional implementation since the initial v2 slice (2026-12-20)
+
+- Added `src/server/CreatureSpawnService.lua` and mapped it only into the isolated v2 Services folder.
+- Added weighted zone spawn metadata for the four starter catalog entries.
+- Spawn points use `ABYSS_CreatureSpawnPoint` plus a `Zone` attribute; template Models are held server-side under `ServerStorage/ABYSS_V2/Creatures`.
+- Successful capture destroys the spawned instance; the spawn point schedules a fresh weighted selection after its respawn delay.
+- Capture feedback now handles a client disconnect without aborting capture cleanup.
+- ProfileStore.Mock remains default in all environments; explicit exact non-production test PlaceId allowlisting is required for real persistence.
+- Current CI must be checked on the latest branch head before claiming static checks pass. No Studio runtime test has been performed.
