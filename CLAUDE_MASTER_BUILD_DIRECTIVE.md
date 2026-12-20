@@ -40,6 +40,9 @@ Read the current versions from the repository before editing:
 - `LOADING_SCREEN_SPEC.md`
 - `WORLD_REBUILD_SPEC.md`
 - `MONETIZATION_SPEC.md`
+- `DEVELOPMENT_TOOLCHAIN.md`
+- `default.project.json`
+- `rokit.toml`
 - `implementation/v2/README.md`
 - `implementation/v2/STATUS.md`
 - `implementation/v2/TEST_PLAN.md`
@@ -49,6 +52,41 @@ Repository: https://github.com/unknown534g/ABYSS
 Roblox place ID: `133167205383260`  
 Current isolated source branch: `feature/v2-vertical-slice`  
 Current draft PR: https://github.com/unknown534g/ABYSS/pull/2
+
+
+## Development toolchain, Studio connection, and safe source sync
+
+Read `DEVELOPMENT_TOOLCHAIN.md` before installing or connecting tools. The repository now contains a place-scoped, v2-only Rojo mapping and pinned tool versions.
+
+### Local tool setup
+
+- From the ABYSS repository root, verify/install the pinned Rokit-managed tools with `rokit install`.
+- Verify `rojo --version` is 7.8.1 and `stylua --version` is 2.7.0.
+- Install the Rojo Studio plugin with `rojo plugin install` if it is not already present.
+- Open the repository root in VS Code and verify the recommended Rojo and Luau LSP extensions.
+- Use Luau LSP with the generated Rojo sourcemap and Roblox type definitions. Run the repository tests, StyLua verification, Rojo build, and Luau analysis before integration.
+
+### Roblox Studio MCP
+
+- Prefer Roblox Studio's official built-in MCP server for new connections.
+- In Studio, open Assistant, find Manage MCP Servers, enable Studio as an MCP server, and use Studio's Quick Connect for Claude Desktop where available.
+- Do not remove or overwrite the existing working local Studio MCP configuration until the built-in connection is confirmed from Claude.
+- Confirm that Claude can enumerate the open Studio place and read its PlaceId before making edits.
+- Blender MCP remains a separate connection and must also be verified when Blender work is needed.
+- Claude remains the only agent allowed to write to the live Studio session.
+
+### Rojo safeguards
+
+- `default.project.json` is intentionally limited to the first isolated `ABYSS_V2` script hierarchy in the exact place ID above.
+- **Every mapped container must keep `"$ignoreUnknownInstances": true`.** In Rojo, `false` means unknown instances may be deleted. Never change these flags to false.
+- Do not add Workspace, Terrain, Lighting, StarterGui, the legacy Lobby, or Prototype_Shallows to this source mapping.
+- The v2 server and client bootstrap scripts are deliberately `Disabled = true` until their hierarchy and dependencies are inspected.
+- Before first sync, save a local backup of the place and verify the Studio PlaceId is exactly `133167205383260`.
+- Run `rojo serve default.project.json` from the repository root and connect using the Rojo Studio plugin.
+- Inspect Explorer immediately after connecting. Confirm that only the intended v2 scripts/folders are added or updated; the legacy map, scripts, remotes, and backups must remain untouched.
+- Stop immediately if the connected place is wrong, a mapped path is unexpected, or any unrelated instance is removed or changed.
+- Keep both v2 bootstrap scripts disabled until the source is present, paths are confirmed, and a deliberate isolated Play-mode test is ready.
+- A Rojo source-only build is only a validation artifact. It is not a full game place and must never be published.
 
 ## Known project facts to verify, not blindly assume
 
