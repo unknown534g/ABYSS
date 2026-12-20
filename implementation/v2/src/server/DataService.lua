@@ -190,12 +190,21 @@ function DataService:Load(player: Player): boolean
         return profileOwners[userId] == player
     end
 
-    local profile = playerStore:StartSessionAsync("Player_" .. tostring(userId), {
-        Cancel = function()
-            return player.Parent ~= Players
-        end,
-    })
+    local loaded, profileOrError = pcall(function()
+        return playerStore:StartSessionAsync("Player_" .. tostring(userId), {
+            Cancel = function()
+                return player.Parent ~= Players
+            end,
+        })
+    end)
 
+    if not loaded then
+        warn(("[ABYSS] Profile session load threw for %s (%d): %s")
+            :format(player.Name, userId, tostring(profileOrError)))
+        return false
+    end
+
+    local profile = profileOrError
     if not profile then
         return false
     end
