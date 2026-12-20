@@ -95,6 +95,10 @@ Acceptance: a new player can spawn at the hub, understand the UI, enter the Shal
 - [ ] Add trading with atomic server ownership checks and confirmation from both players.
 - [ ] Add social hub, parties/co-op where useful, and creature display/gallery features.
 - [ ] Add tutorial, settings, accessibility, and reconnect/error messaging.
+- [ ] Build the Shop UI in placeholder mode using `MONETIZATION_SPEC.md`: clear cards with actual benefits/prices, item previews, ownership states, and purchase confirmation flow.
+- [ ] Add contextual offer cards that appear only at relevant moments (for example, while viewing a hoverboard or upgrade), with a clear dismiss control, sensible frequency caps, and no interruption to active gameplay.
+- [ ] Prototype a 2× Coins Boost offer (15 minutes active play, proposed 9 Robux) with exact effect disclosure; also make equivalent boosts earnable through selected quests/milestones.
+- [ ] Keep all product IDs unset and actual paid prompts disabled until the owner approves Creator Dashboard product setup; implement server-side receipt processing and idempotent reward grants before any real Developer Product is sold.
 
 ## Phase 6: audio, optimization, balance, and release readiness
 
