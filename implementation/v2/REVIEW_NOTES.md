@@ -2,72 +2,71 @@
 
 Reviewer: ChatGPT source review
 Date: 2026-12-20
-Scope: static source inspection plus GitHub CI logs where available. No Roblox Studio runtime, Luau type analyzer, or confirmed Gemini review.
+Scope: static source inspection plus GitHub CI logs where available. No Roblox Studio runtime or Luau strict type analysis.
 
 ## Changes made during the latest pass
 
-- Added an atomic UpdateAsync lease on profile load.
-- Added lease-token ownership checks on every save and atomic save/release.
-- Added periodic lease refresh for loaded profiles, including clean profiles.
-- Added local stale-lease detection and fail-closed reward handling.
-- Added player-instance ownership checks to prevent a second Player instance from using or releasing another instance's profile.
-- Added rapid-rejoin/load-in-progress guards and snapshot guards.
-- Added bounded final-save retries, profile-closing state, and shutdown saves within a bounded BindToClose window.
-- Added validation for finite numeric values, balance/upgrade limits, catalog IDs, timestamps, duplicate UIDs, and schema versions.
+- Replaced custom hand-written DataStore session locking with the pinned ProfileStore library.
+- Added the upstream ProfileStore ModuleScript at a fixed commit and included its Apache 2.0 license.
+- Configured ProfileStore autosave at 120 seconds and delegated session locking, conflict handling, retry behavior, and shutdown saving to the library.
+- Made ProfileStore.Mock the default for Studio sessions so ordinary local testing cannot accidentally write to a live DataStore.
+- Kept a separate `ABYSS_V2_PROFILESTORE_TEST_PlayerData` namespace for isolated persistence tests.
+- Added profile schema checks, numeric bounds, known creature IDs, duplicate UID handling, and safe profile cloning.
+- Added profile ownership/session-active checks, session-end cleanup, and a kick when ProfileStore reports that a live player's session has ended externally.
 - Added capture range, line-of-sight, living-character, tag, per-player cooldown, per-creature lock, and prompt/model cleanup checks.
 - Improved the temporary HUD's viewport scaling and toast timer behavior.
 - Added Python source-contract tests and a GitHub Actions workflow for source checks.
-- Added a Gemini PR review workflow on main. Its execution still needs verification.
+- Added a Gemini PR review workflow on main. The latest workflow completed successfully but skipped the Gemini review step because `GEMINI_API_KEY` is missing.
 
 ## Current findings and release gates
 
-### High: custom session lease has not passed multi-server testing
+### High: ABYSS integration has not been runtime-tested
 
-Files: src/server/DataService.lua, src/server/Main.server.lua
+Files: `src/server/DataService.lua`, `src/server/Main.server.lua`, `vendor/ProfileStore.luau`
 
-The source now has token-based UpdateAsync acquisition, heartbeat refresh, ownership-checked writes, and final lease release. That reduces stale concurrent writes but does not prove correctness under real Roblox DataStore retries, server clock skew, forced shutdown, rapid teleport/rejoin, or throttling. This is custom session-lock code, not a vetted ProfileStore/ProfileService implementation.
+The adapter now delegates core profile-session behavior to ProfileStore instead of maintaining a custom lock algorithm. This is a more established boundary, but does not prove ABYSS's adapter works correctly under actual Roblox scheduling, MessagingService, DataStore throttling, rapid rejoin, or server shutdown.
 
-**Required before launch:** run two-server contention tests, forced server crash recovery, rapid rejoin during final save, throttled DataStore requests, and shutdown tests in a separate test place. Prefer a mature maintained profile/session library unless the custom implementation is independently approved after those tests.
+**Required before launch:** test in a separate unpublished test place with `UseMockDataStoreInStudio = false`, run two-server contention and rejoin tests, force shutdown, and observe ProfileStore error/session-end signals. Keep Studio mock mode enabled for ordinary tests.
 
 ### Medium: schema migration coverage is intentionally narrow
 
-File: src/server/DataService.lua
+File: `src/server/DataService.lua`
 
-Schema 0 and unversioned legacy records are accepted only in the original field shape. Unsupported intermediate and future versions fail closed. No generalized migration registry exists.
+The adapter accepts current schema, schema 0, and unversioned data after reconciliation. Unsupported intermediate and future schema versions fail closed. There is no generalized migration registry.
 
 **Required before a data-shape change:** add a version-by-version migration path and test fixtures for every prior schema.
 
 ### Medium: tagged model construction order remains a contract
 
-File: src/server/CaptureService.lua
+File: `src/server/CaptureService.lua`
 
-A model must have its catalog CreatureId and BasePart before the ABYSS_CaptureCreature tag is added. Invalid models are warned and skipped; later attribute/part changes are not automatically rebound.
+A model must have its catalog CreatureId and BasePart before the `ABYSS_CaptureCreature` tag is added. Invalid models are warned and skipped; later attribute/part changes are not automatically rebound.
 
 **Required before production spawning:** make the spawn manager construct, position, configure, then tag models, and test tag removal/re-addition.
 
 ### Medium: capture success re-enables the same model
 
-File: src/server/CaptureService.lua
+File: `src/server/CaptureService.lua`
 
 The prototype disables the prompt and re-enables it after a delay. This proves an interaction loop but is not a production creature population system and could allow repeat farming from a static test model.
 
-**Required before economy launch:** replace this with a server-owned spawn/population service that despawns captured NPCs, schedules controlled respawns, and validates spawn caps.
+**Required before economy launch:** replace this with a server-owned spawn/population system that owns spawn caps, despawn behavior, and respawn scheduling.
 
 ### Low: temporary HUD is not the final simulator UI
 
-File: src/client/Main.client.lua
+File: `src/client/Main.client.lua`
 
 It is viewport-scaled and protects against stale toast timers, but it does not implement the approved left-side navigation rail or the required responsive panels. It remains a functional placeholder.
 
 ## Verification record
 
-- Python source-contract CI: first observed run failed on an incorrect test expectation. That expectation has been fixed. A passing rerun is not yet confirmed.
-- StyLua Luau parser/format verification: not yet confirmed to complete.
+- Python source-contract CI: passed on the prior custom-lock revision; a fresh run is pending for the ProfileStore refactor.
+- StyLua Luau parse/format verification: passed on the prior source revision; a fresh run is pending.
 - Luau strict type analysis: not run.
 - Roblox Studio Play test: not run.
 - DataStore test place / multi-server tests: not run.
-- Gemini independent review: workflow configured, no completed review observed yet.
+- Gemini independent review: not completed. The GitHub workflow ran but skipped its review step because the repository secret is absent.
 
 ## Decision
 
-Keep PR #2 in draft. Do not merge this persistence implementation into main, install it in the production place, use production player data, or launch it until source CI is green, independent review findings are resolved, and the Roblox Studio/DataStore acceptance tests pass.
+Keep PR #2 in draft. Do not merge this slice into main, install it in the production place, use production player data, or launch it until current CI is green, independent review findings are reconciled, and the Roblox Studio/DataStore acceptance tests pass.
