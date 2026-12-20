@@ -23,7 +23,7 @@ Tool versions are pinned in `rokit.toml` and the GitHub Actions workflow. Update
 
 The server and client bootstrap scripts are deliberately created with `Disabled = true`. Claude must inspect and test the v2 hierarchy before enabling them.
 
-Every mapped service/folder has `$ignoreUnknownInstances: false`. This is a critical safety setting: Rojo should preserve unrelated existing instances rather than treating this source-only project as the owner of the entire game. The project is restricted to place ID `133167205383260` through both `placeId` and `servePlaceIds`.
+Every mapped level has `$ignoreUnknownInstances: true`. This is a critical safety setting: Rojo must preserve all unmapped existing Studio instances rather than treating this source-only project as the owner of the entire game. The default is `false` when `$path` is specified, and that can delete unknown instances. Never change these flags to `false` for this project. The project is restricted to place ID `133167205383260` through both `placeId` and `servePlaceIds`.
 
 **Do not change this into a full-place Rojo project without a separate migration plan. Do not add Workspace, Terrain, Lobby, Lighting, StarterGui, or legacy objects to this mapping unless intentionally scoped and reviewed.**
 
