@@ -5,16 +5,16 @@
   "servePlaceIds": [133167205383260],
   "tree": {
     "$className": "DataModel",
-    "$ignoreUnknownInstances": false,
+    "$ignoreUnknownInstances": true,
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
-      "$ignoreUnknownInstances": false,
+      "$ignoreUnknownInstances": true,
       "ABYSS_V2": {
         "$className": "Folder",
-        "$ignoreUnknownInstances": false,
+        "$ignoreUnknownInstances": true,
         "Shared": {
           "$className": "Folder",
-          "$ignoreUnknownInstances": false,
+          "$ignoreUnknownInstances": true,
           "Config": {
             "$path": "implementation/v2/src/shared/Config.lua"
           },
@@ -26,20 +26,20 @@
     },
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "$ignoreUnknownInstances": false,
+      "$ignoreUnknownInstances": true,
       "ABYSS_V2": {
         "$className": "Folder",
-        "$ignoreUnknownInstances": false,
+        "$ignoreUnknownInstances": true,
         "Vendor": {
           "$className": "Folder",
-          "$ignoreUnknownInstances": false,
+          "$ignoreUnknownInstances": true,
           "ProfileStore": {
             "$path": "implementation/v2/vendor/ProfileStore.luau"
           }
         },
         "Services": {
           "$className": "Folder",
-          "$ignoreUnknownInstances": false,
+          "$ignoreUnknownInstances": true,
           "DataService": {
             "$path": "implementation/v2/src/server/DataService.lua"
           },
@@ -57,13 +57,13 @@
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
-      "$ignoreUnknownInstances": false,
+      "$ignoreUnknownInstances": true,
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
-        "$ignoreUnknownInstances": false,
+        "$ignoreUnknownInstances": true,
         "ABYSS_V2": {
           "$className": "Folder",
-          "$ignoreUnknownInstances": false,
+          "$ignoreUnknownInstances": true,
           "Main": {
             "$path": "implementation/v2/src/client/Main.client.lua",
             "$properties": {
