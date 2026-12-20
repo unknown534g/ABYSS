@@ -99,7 +99,7 @@ class CreatureCatalogTests(unittest.TestCase):
         source = read("implementation/v2/src/shared/CreatureCatalog.lua")
         roster = read("CREATURE_ROSTER.md")
         entries = re.findall(
-            r"^ {4}([a-z0-9_]+)\\s*=\\s*\\{(.*?)^ {4}\\},",
+            r"^ {4}([a-z0-9_]+)\s*=\s*\\{(.*?)^ {4}\\},",
             source,
             flags=re.MULTILINE | re.DOTALL,
         )
@@ -119,16 +119,16 @@ class CreatureCatalogTests(unittest.TestCase):
             self.assertNotIn(key, ids, f"Duplicate creature key: {key}")
             ids.add(key)
             self.assertIn(f"`{key}`", roster)
-            self.assertRegex(body, rf'Id\\s*=\\s*"{re.escape(key)}"')
-            self.assertRegex(body, r'Name\\s*=\\s*"[^"]+"')
-            zone = re.search(r'Zone\\s*=\\s*"([^"]+)"', body)
+            self.assertRegex(body, rf'Id\s*=\s*"{re.escape(key)}"')
+            self.assertRegex(body, r'Name\s*=\s*"[^"]+"')
+            zone = re.search(r'Zone\s*=\s*"([^"]+)"', body)
             rarity = re.search(
-                r'Rarity\\s*=\\s*"(Common|Uncommon|Rare|Epic|Legendary|Mythic)"',
+                r'Rarity\s*=\s*"(Common|Uncommon|Rare|Epic|Legendary|Mythic)"',
                 body,
             )
-            chance = re.search(r"CatchChance\\s*=\\s*([0-9.]+)", body)
-            coins = re.search(r"Coins\\s*=\\s*(\\d+)", body)
-            spawn_weight = re.search(r"SpawnWeight\\s*=\\s*([0-9.]+)", body)
+            chance = re.search(r"CatchChance\s*=\s*([0-9.]+)", body)
+            coins = re.search(r"Coins\s*=\s*(\d+)", body)
+            spawn_weight = re.search(r"SpawnWeight\s*=\s*([0-9.]+)", body)
             self.assertIsNotNone(zone, key)
             self.assertIsNotNone(rarity, key)
             self.assertIsNotNone(chance, key)
