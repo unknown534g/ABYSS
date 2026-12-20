@@ -13,8 +13,8 @@ These instructions apply to Claude, ChatGPT, Gemini, coding agents, and human co
 
 - ABYSS is intended to become a complete, polished multiplayer underwater exploration and creature-collection game.
 - The target visual style is stylized cartoon low-poly, colorful and handcrafted, never photorealistic.
-- The owner has rejected the current map/design/UI quality as insufficient. Existing map and HUD are prototypes, not final approved art.
-- Build a new polished visual prototype alongside the existing world before proposing any destructive replacement.
+- The owner has explicitly rejected the current Lobby and Prototype_Shallows as the final map. They are deprecated legacy prototypes, not the design foundation. Do not copy their layout, geometry, composition, or visual language.
+- Build a completely new Hub/Lobby and all six stages in `Workspace.ABYSS_V2_World` (or a documented equivalent), following `WORLD_REBUILD_SPEC.md`. The new Hub is the intended v2 default spawn destination after basic Play testing. Preserve the old world unchanged as rollback/reference material; do not spend time polishing it.
 - Use Blender for important custom meshes where practical. Plain cubes/default Parts are not acceptable as final visible environment or creature art.
 - Each zone needs unique geometry, landmarks, palette, flora, creatures, and gameplay identity.
 - UI must be coherent, polished, readable, responsive, and designed for mobile as well as desktop.
@@ -26,7 +26,7 @@ These instructions apply to Claude, ChatGPT, Gemini, coding agents, and human co
 - Make coherent, reviewable changes and test each milestone.
 - Preserve backups and existing assets. Do not delete, overwrite, publish, or upload without explicit approval.
 - The owner does not need to approve every normal implementation step. Continue through routine phases in TASKS.md.
-- Stop and ask before publishing, spending Robux, configuring paid products, uploading Roblox assets, deleting backups, changing repository access, or making irreversible economy/data changes.
+- Stop and ask before publishing, spending Robux, configuring paid products, deleting backups/legacy map content, changing repository access, or making irreversible economy/data changes. The owner has explicitly authorized building the replacement world; do not pause ordinary map/lobby/stage construction for approval. Follow the established asset-upload boundary and report if an upload step itself requires separate permission.
 - Keep server-side validation for captures, inventory, currency, trading, unlocks, and purchases.
 - Never trust client-provided prices, rewards, ownership, or progression.
 - Do not add credentials or private tokens to source files or logs.
@@ -45,7 +45,7 @@ At the end of every task:
 
 ## Visual acceptance contract
 
-All visual work must follow [STYLE_GUIDE.md](STYLE_GUIDE.md). The target is a colorful, playful, polished cartoon underwater adventure, not realism. Existing map and HUD are rejected prototypes. Create side-by-side replacements, show in-game evidence at player scale, and obtain owner review before replacing old content. A Blender render alone does not prove the asset works in Roblox. A model is not a finished game feature until its Play-mode behavior is tested.
+All visual work must follow [STYLE_GUIDE.md](STYLE_GUIDE.md). The target is a colorful, playful, polished cartoon underwater adventure, not realism. Existing Lobby and Shallows are rejected legacy prototypes and are NOT the final target. Build the new Hub and all six stages as the intended v2 world under `ABYSS_V2_World`, show in-game evidence at player scale, and preserve the legacy map untouched. Owner review is required before deleting old content or publishing, not before starting or completing the new world. A Blender render alone does not prove the asset works in Roblox. A model is not a finished game feature until its Play-mode behavior is tested.
 
 ## Multi-agent contract
 
@@ -64,3 +64,16 @@ Any model may contribute scoped plans, docs, scripts, code reviews, or visual cr
 ## Detailed system specifications
 
 Before implementing hoverboards or the simulator UI, read HOVERBOARD_SPEC.md and SIMULATOR_UI_SPEC.md. These are acceptance contracts, not optional suggestions. Players walk on ground; hoverboards are major traversal progression; the left-side menu includes Gamepasses and Hoverboards. Do not implement player swimming or oxygen/dive meters.
+
+
+## Owner override: complete new world
+
+The owner explicitly stated: the current map is not the map ABYSS will use. This overrides older references to merely creating a prototype while waiting for approval before beginning the actual maps.
+
+- Read and follow `WORLD_REBUILD_SPEC.md`.
+- Build a brand-new Hub/Lobby and all six fully designed stages from scratch.
+- The six stages are The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench.
+- Do not reskin, rename, or reuse the rejected old Lobby/Shallows layout.
+- Make the new Hub the v2 spawn destination and the loading screen destination after testing.
+- Keep old map/backups untouched. No deletion or publication without permission.
+- Continue autonomously through normal design/build/test steps. Do not stop after the loading screen, a lobby sketch, or one zone.
