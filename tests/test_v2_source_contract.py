@@ -24,7 +24,7 @@ class ConfigurationTests(unittest.TestCase):
         autosave = int(re.search(r"AutosaveInterval\s*=\s*(\d+)", config).group(1))
         timeout = int(re.search(r"SessionLockTimeout\s*=\s*(\d+)", config).group(1))
         self.assertGreaterEqual(timeout, autosave * 3)
-        margin = int(re.search(r"SessionLockSafetyMargin\\s*=\\s*(\\d+)", config).group(1))
+        margin = int(re.search(r"SessionLockSafetyMargin\s*=\s*(\d+)", config).group(1))
         self.assertGreater(margin, 0)
         self.assertLess(margin, timeout)
 
@@ -73,7 +73,8 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertIn("profileOwners[userId] == player", source)
         self.assertIn("profileOwners[userId] ~= player", source)
         self.assertIn("function DataService:IsClosing", source)
-        self.assertIn("existing.SessionLock.LastHeartbeat = now", source)
+        self.assertIn("existing.SessionLock.LastHeartbeat = os.time()", source)
+        self.assertIn("confirmedHeartbeatAt = result.SessionLock.LastHeartbeat", source)
         self.assertNotIn("store:GetAsync", source)
 
     def test_future_schema_fails_closed_and_bad_values_are_sanitized(self) -> None:
