@@ -98,5 +98,5 @@ jobs:
       - name: Analyze Luau with Roblox definitions and Rojo sourcemap
         if: hashFiles('default.project.json') != ''
         run: |
-          luau-lsp analyze --platform roblox --sourcemap="$RUNNER_TEMP/abyss-v2-sourcemap.json" --definitions="$RUNNER_TEMP/globalTypes.None.d.luau" implementation/v2/src
+          luau-lsp analyze --platform roblox --sourcemap="$RUNNER_TEMP/abyss-v2-sourcemap.json" --definitions="$RUNNER_TEMP/globalTypes.None.d.luau" --ignore="implementation/v2/vendor/**" implementation/v2/src
 
