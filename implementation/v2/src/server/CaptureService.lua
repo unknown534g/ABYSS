@@ -23,6 +23,16 @@ local promptConnections: {[Model]: RBXScriptConnection} = {}
 local createdPrompts: {[Model]: ProximityPrompt} = {}
 local random = Random.new()
 
+local function sendFeedback(player: Player, payload: {[string]: any})
+    local ok, err = pcall(function()
+        captureFeedback:FireClient(player, payload)
+    end)
+    if not ok then
+        warn(("[ABYSS] Could not send capture feedback to %s (%d): %s")
+            :format(player.Name, player.UserId, tostring(err)))
+    end
+end
+
 local function getCreaturePart(model: Model): BasePart?
     if model.PrimaryPart then
         return model.PrimaryPart
@@ -169,7 +179,7 @@ local function bindModel(instance: Instance)
 
         local chance = math.clamp(definition.CatchChance, 0.05, 0.95)
         if random:NextNumber() > chance then
-            captureFeedback:FireClient(player, {
+            sendFeedback(player, {
                 Success = false,
                 Message = "It escaped! Try again.",
             })
@@ -179,7 +189,7 @@ local function bindModel(instance: Instance)
 
         local granted, reason = dataService:GrantCapture(player, creatureId, definition.Coins)
         if not granted then
-            captureFeedback:FireClient(player, {
+            sendFeedback(player, {
                 Success = false,
                 Message = reason or "Capture failed.",
             })
@@ -190,7 +200,7 @@ local function bindModel(instance: Instance)
         activePrompt.Enabled = false
 
         local snapshot = dataService:GetSnapshot(player)
-        captureFeedback:FireClient(player, {
+        sendFeedback(player, {
             Success = true,
             CreatureId = creatureId,
             CreatureName = definition.Name,
