@@ -31,6 +31,7 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable walkable layout, varied elevation, caverns/arches, hoverboard routes, creature areas, points of interest, and distinct coral/rock formations, after the refined kit is visually reviewed. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
 - [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
 - [ ] Build a complete simulator-style UI prototype: main HUD plus a colorful left-side navigation rail for Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings; include polished panels, icons, toasts, and responsive states.
+- [ ] Build an original premium ABYSS join/loading screen using ReplicatedFirst: colorful cartoon scene, ABYSS logo, subtle animation, genuine essential-asset progress, short gameplay tips, and smooth transition into the hub; follow `LOADING_SCREEN_SPEC.md` and test cold/warm joins plus mobile layouts.
 - [ ] Ensure the UI design is consistent, polished, readable, and works at mobile aspect ratios.
 - [ ] Provide in-game screenshots at normal camera distance and an asset/triangle/performance summary.
 - [ ] Get owner review of the side-by-side prototypes before replacing the current Lobby or Prototype_Shallows.
