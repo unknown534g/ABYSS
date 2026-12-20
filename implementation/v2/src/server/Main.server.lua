@@ -116,7 +116,12 @@ task.spawn(function()
         for _, player in ipairs(Players:GetPlayers()) do
             if DataService:IsLoaded(player) then
                 -- Save also renews the session lease for players with no new progress.
-                DataService:Save(player)
+                local saved = DataService:Save(player)
+                if not saved and DataService:HasLostSession(player) then
+                    warn(("[ABYSS] Kicking %s (%d) after losing its profile lease.")
+                        :format(player.Name, player.UserId))
+                    player:Kick("Your data session moved to another server. Please rejoin.")
+                end
             end
         end
     end
