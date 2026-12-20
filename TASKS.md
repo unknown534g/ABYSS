@@ -19,6 +19,7 @@ Status: [ ] not started; [~] in progress or not fully verified; [x] implemented 
 - [ ] Establish a reliable local source/Git workflow after confirming Roblox export/sync method.
 - [x] Add a place-scoped Rojo 7.8.1 manifest for the v2 source slice, restricted to PlaceId 133167205383260.
 - [x] Make every mapped Rojo container preserve unknown Studio instances; add automated guard tests and keep v2 bootstraps disabled by default.
+- [x] Default ProfileStore.Mock in every environment; require an exact non-production test PlaceId allowlist before real DataStore access.
 - [x] Pin Rojo 7.8.1 and StyLua 2.7.0 with Rokit; add VS Code Rojo/Luau LSP workspace recommendations.
 - [x] Add CI validation for Python contracts, StyLua, Rojo build/sourcemap, and Luau LSP analysis; latest run 50643388441 passed.
 - [ ] Install Rokit on the owner's Windows PC, run `rokit install`, install the Rojo Studio plugin, and install the recommended VS Code extensions.
@@ -223,3 +224,12 @@ Required visual acceptance for this direction: show an avatar walking, mounting/
 - [x] Verify GitHub integration has admin/maintain/push access to the private ABYSS repository.
 - [x] Confirm Context7 and Superpowers connections (2026-12-20). Context7 is available for current Roblox Creator documentation; use Superpowers for structured implementation and verification where its workflow is exposed.
 - [ ] Connect Figma if the owner wants a dedicated visual-design workspace.
+
+
+## Additional v2 source work (2026-12-20)
+
+- [x] Fail closed on live DataStore access in all environments unless a specific unpublished non-production test PlaceId is explicitly allowlisted.
+- [x] Add a server-owned creature spawn manager with weighted zone pools and fresh-instance respawn.
+- [x] Wire the manager into the isolated v2 Rojo mapping and server bootstrap.
+- [ ] Create final optimized creature Models under ServerStorage.ABYSS_V2.Creatures and tag spawn markers in the new Hub/zones.
+- [ ] Run Roblox Studio Play tests for population caps, captures, fresh respawns, tag removal, multiplayer, and performance.
