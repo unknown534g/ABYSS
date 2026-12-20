@@ -68,11 +68,26 @@ In Roblox Studio:
 
 Keep the existing Blender MCP configuration separate. Do not delete the old MCP entry until the built-in Studio MCP connection is proven working in Claude.
 
+## Roblox Studio Playtest Agent (optional Beta)
+
+If the installed Studio build exposes **Playtest Agent** under **File → Beta Features**, enable it and use it as a separate gameplay smoke tester. Roblox describes this as a dedicated playtest subagent that can carry out tasks such as traversing the experience and interacting with gameplay; its work is separate from the connected coding model's token/context budget. It is a Beta feature and may not be available to every account/build.
+
+Use it for repeatable, bounded checks such as:
+- Spawn at the intended Hub spawn.
+- Walk the main route and find each world gate.
+- Approach a creature and attempt a capture.
+- Ride/dismount a hoverboard once that system exists.
+- Return to the Hub and report stuck points or broken interactions.
+
+The Playtest Agent is a tester, not a second project writer. Do not let it edit scripts, alter map geometry, upload assets, change monetization, or publish. Keep Claude as the only agent making live Studio edits. Capture its exact test steps/results and verify important failures using Studio Output and screenshots. It does not replace multiplayer, mobile, persistence, or human visual acceptance testing.
+
+Official announcement: https://devforum.roblox.com/t/studio-beta-studio-assistant-mcp-playtest-agent/4566767
+
 ## VS Code Luau Language Server
 
 The workspace settings in `.vscode/settings.json` point the Luau LSP at this Rojo project. Open the repository root, not a subfolder, so `default.project.json` and the sourcemap can be found.
 
-GitHub Actions validates the isolated Rojo build and sourcemap using pinned Rojo 7.8.1, runs StyLua 2.7.0 verification, then runs Luau LSP 1.71.0 analysis with the public Roblox API type definitions and the generated Rojo sourcemap. These are static checks and project-structure validation, not a substitute for Studio Play tests.
+GitHub Actions validates the isolated Rojo build and sourcemap using pinned Rojo 7.8.1, runs StyLua 2.7.0 verification, then runs Luau LSP 1.71.0 analysis with the public Roblox API type definitions and the generated Rojo sourcemap. These are static checks and project-structure validation, not a substitute for Studio Play tests. The optional Studio Playtest Agent can reduce repetitive smoke-test work, but it does not replace acceptance tests.
 
 ## Useful commands
 
