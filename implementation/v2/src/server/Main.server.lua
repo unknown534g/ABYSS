@@ -55,6 +55,12 @@ local loading: {[number]: boolean} = {}
 local snapshotRequestAt: {[number]: number} = {}
 
 local function sendSnapshot(player: Player)
+    if not DataService:IsLoaded(player)
+        or DataService:IsClosing(player)
+        or DataService:HasLostSession(player) then
+        return
+    end
+
     local snapshot = DataService:GetSnapshot(player)
     if snapshot then
         snapshotUpdated:FireClient(player, snapshot)
@@ -62,12 +68,29 @@ local function sendSnapshot(player: Player)
 end
 
 local function loadPlayer(player: Player)
-    if loading[player.UserId] or DataService:GetSnapshot(player) then
+    local userId = player.UserId
+    local activeLoader = loading[userId]
+    if activeLoader then
+        if activeLoader ~= player then
+            player:Kick("Your previous data load is still finishing. Please rejoin.")
+        end
         return
     end
-    loading[player.UserId] = true
+
+    if DataService:IsLoaded(player) then
+        if DataService:IsClosing(player) or DataService:HasLostSession(player) then
+            player:Kick("Your previous data session is still closing. Please rejoin.")
+        else
+            sendSnapshot(player)
+        end
+        return
+    end
+
+    loading[userId] = player
     local loaded = DataService:Load(player)
-    loading[player.UserId] = nil
+    if loading[userId] == player then
+        loading[userId] = nil
+    end
 
     if not player:IsDescendantOf(Players) then
         if loaded then
@@ -89,6 +112,12 @@ for _, player in ipairs(Players:GetPlayers()) do
 end
 
 snapshotRemote.OnServerEvent:Connect(function(player)
+    if not DataService:IsLoaded(player)
+        or DataService:IsClosing(player)
+        or DataService:HasLostSession(player) then
+        return
+    end
+
     local now = os.clock()
     local previous = snapshotRequestAt[player.UserId] or 0
     if now - previous < 1 then
@@ -104,7 +133,6 @@ Players.PlayerRemoving:Connect(function(player)
     if not released then
         warn(("[ABYSS] CRITICAL: final save/session release failed for %s (%d). Local profile retained; its lease will expire after the configured timeout."):format(player.Name, player.UserId))
     end
-    loading[player.UserId] = nil
     snapshotRequestAt[player.UserId] = nil
 end)
 
