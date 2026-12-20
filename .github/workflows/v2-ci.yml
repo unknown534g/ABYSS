@@ -1,0 +1,42 @@
+name: ABYSS v2 source checks
+
+on:
+  pull_request:
+    paths:
+      - "implementation/v2/**"
+      - "tests/**"
+      - ".stylua.toml"
+      - ".github/workflows/v2-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "implementation/v2/**"
+      - "tests/**"
+      - ".stylua.toml"
+      - ".github/workflows/v2-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run source contract tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Parse Luau sources and verify formatter output
+        uses: JohnnyMorganz/stylua-action@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: "2.7.0"
+          args: --verify implementation/v2/src/
