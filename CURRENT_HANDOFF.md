@@ -231,3 +231,20 @@ Latest known source commit at this handoff: `702153d10215a39a22ef167e9d361ee87be
 - Gemini workflow: https://github.com/unknown534g/ABYSS/actions/runs/50645967920 (check whether the review step ran or was skipped; a green workflow with a skipped review is not an independent review).
 - No new code has been integrated into Roblox Studio. No Blender files were edited. No map, assets, old scripts, backups, production data, monetization products, or published game were changed.
 - Runtime acceptance still requires actual creature Model templates, tagged spawn points in the new world, Play-mode capture/respawn, multiplayer, mobile, and isolated test-place persistence checks.
+
+
+## Latest Studio report — Hub blockout and terrain diagnosis (2026-12-20)
+
+Owner relayed Claude's latest report. Treat these as reported observations, not independently verified by ChatGPT:
+
+- New Hub is under `Workspace.ABYSS_V2_World`; earlier Edit-mode inspection reported 22 Models / 22 MeshParts, subsequently unwrapped into 22 anchored mesh children.
+- The Hub's six portal pads/arches and stacked-cylinder placeholder landmark are explicitly rejected by the owner. Do not continue polishing this composition. Replace it with the no-portals modern simulator-town direction in `MODERN_SIMULATOR_VISUAL_SPEC.md`.
+- Claude reported that unanchored inserted mesh parts fell into the void; anchoring them made all 22 survive one Play test.
+- Claude then found the Hub's FillBall sand base (centered around y=-26, radius 84) buried the plaza/terraces and prevented player ground contact. He was about to clear/rebuild terrain within the Hub bounds when the usage limit was reached.
+- The Hub's player spawn is not yet verified; the legacy Lobby spawn was still active in the last report.
+- No reliable final Play test or usable screenshots have been supplied. Shops, hoverboard showroom, creature gallery, upgrade area, quest area, and six finished zones are not complete.
+- The legacy Lobby and Prototype_Shallows remain preserved and must not be deleted.
+
+### Resume instruction
+
+Read `CLAUDE_TASK.md` first. It contains the bounded immediate execution sequence. `MODERN_SIMULATOR_VISUAL_SPEC.md` is the authoritative Hub art direction. Older portal-plaza instructions are superseded. Do not repeat the prior diagnostic loop; fix the reported terrain obstruction, anchor meshes, establish the Hub spawn, and perform bounded verification before continuing visual rebuilding.
