@@ -7,6 +7,12 @@ on:
       - "tests/**"
       - ".stylua.toml"
       - ".github/workflows/v2-ci.yml"
+      - "default.project.json"
+      - "rokit.toml"
+      - ".vscode/**"
+      - "DEVELOPMENT_TOOLCHAIN.md"
+      - "MONETIZATION_SPEC.md"
+      - "CLAUDE_MASTER_BUILD_DIRECTIVE.md"
   push:
     branches: [main]
     paths:
@@ -14,6 +20,12 @@ on:
       - "tests/**"
       - ".stylua.toml"
       - ".github/workflows/v2-ci.yml"
+      - "default.project.json"
+      - "rokit.toml"
+      - ".vscode/**"
+      - "DEVELOPMENT_TOOLCHAIN.md"
+      - "MONETIZATION_SPEC.md"
+      - "CLAUDE_MASTER_BUILD_DIRECTIVE.md"
   workflow_dispatch:
 
 permissions:
