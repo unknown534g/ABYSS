@@ -19,6 +19,7 @@ These are source files, not proof of a live Studio installation. Map them into R
 - `src/server/DataService.lua` -> `ServerScriptService/ABYSS_V2/Services/DataService`
 - `vendor/ProfileStore.luau` -> `ServerScriptService/ABYSS_V2/Vendor/ProfileStore`
 - `src/server/CaptureService.lua` -> `ServerScriptService/ABYSS_V2/Services/CaptureService`
+- `src/server/CreatureSpawnService.lua` -> `ServerScriptService/ABYSS_V2/Services/CreatureSpawnService`
 - `src/server/Main.server.lua` -> `ServerScriptService/ABYSS_V2/Main.server.lua`
 - `src/client/Main.client.lua` -> `StarterPlayer/StarterPlayerScripts/ABYSS_V2/Main.client.lua`
 
@@ -35,6 +36,7 @@ Each model must have a BasePart (normally its PrimaryPart). The server creates a
 
 ## Important boundaries
 
+- The spawn manager is a runtime system, not a substitute for final creature art. It does not create creature meshes. Claude must produce/import actual creature Models before a zone's spawn points can populate.
 - This pack does not create final map art, creature meshes, hoverboard physics, Gamepasses, or the finished simulator UI.
 - Persistence uses the pinned ProfileStore dependency for session locking, autosaving, and shutdown handling. The isolated store is `ABYSS_V2_PROFILESTORE_TEST_PlayerData`. ProfileStore.Mock is the default in **all environments**, so enabling the v2 scripts cannot access a real DataStore accidentally. For a dedicated, unpublished persistence-test place only, explicitly set `AllowLiveDataStore = true` and set `LiveDataStorePlaceId` to that exact test place ID. The adapter refuses live access if the place ID does not match, if it matches the production place ID, or if the store name lacks `TEST`. Never use production player data.
 - No GamePass IDs or Robux prices are defined.
