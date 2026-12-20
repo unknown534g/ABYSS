@@ -31,6 +31,7 @@ Updated: 2026-12-20
 - No independent Gemini review has been completed.
 - The local ArtKit_v2 project, ten FBX exports, and pending renders still need direct on-disk verification by Claude.
 - No final map, approved art, finished simulator navigation rail, full collection UI, hoverboard system, upgrades, quests, trading, Gamepasses, or 24-creature content set has been implemented in this slice.
+- No custom ABYSS join/loading screen has been implemented yet; requirements are documented in `LOADING_SCREEN_SPEC.md`.
 
 ## Not launch-ready
 
