@@ -44,9 +44,11 @@ jobs:
           python-version: "3.x"
 
       - name: Run source contract tests
+        if: hashFiles('tests/test_*.py') != ''
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Parse Luau sources and verify formatter output
+        if: hashFiles('implementation/v2/src/**/*.lua') != ''
         uses: JohnnyMorganz/stylua-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
