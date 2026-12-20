@@ -1,72 +1,73 @@
-# ABYSS v2 first-slice review notes
+# ABYSS v2 source review notes
 
 Reviewer: ChatGPT source review
 Date: 2026-12-20
-Scope: static source inspection only. No Roblox Studio runtime, Luau CLI, or external Gemini execution was available.
+Scope: static source inspection plus GitHub CI logs where available. No Roblox Studio runtime, Luau type analyzer, or confirmed Gemini review.
 
-## Changes made during review
+## Changes made during the latest pass
 
-- Added finite-number and range validation for stored coin balances, upgrade levels, capture timestamps, and capture rewards.
-- Rejects unknown creature IDs while sanitizing saved collection records.
-- Added per-creature capture lock and lock cleanup when models are destroyed.
-- Added per-player capture cooldown cleanup on PlayerRemoving.
-- Added explicit critical logging if the final PlayerRemoving save fails.
-- Kept the isolated test DataStore name.
+- Added an atomic UpdateAsync lease on profile load.
+- Added lease-token ownership checks on every save and atomic save/release.
+- Added periodic lease refresh for loaded profiles, including clean profiles.
+- Added local stale-lease detection and fail-closed reward handling.
+- Added player-instance ownership checks to prevent a second Player instance from using or releasing another instance's profile.
+- Added rapid-rejoin/load-in-progress guards and snapshot guards.
+- Added bounded final-save retries, profile-closing state, and shutdown saves within a bounded BindToClose window.
+- Added validation for finite numeric values, balance/upgrade limits, catalog IDs, timestamps, duplicate UIDs, and schema versions.
+- Added capture range, line-of-sight, living-character, tag, per-player cooldown, per-creature lock, and prompt/model cleanup checks.
+- Improved the temporary HUD's viewport scaling and toast timer behavior.
+- Added Python source-contract tests and a GitHub Actions workflow for source checks.
+- Added a Gemini PR review workflow on main. Its execution still needs verification.
 
-## Findings
+## Current findings and release gates
 
-### Critical: no cross-server session locking
+### High: custom session lease has not passed multi-server testing
 
-Files: `src/server/DataService.lua`
+Files: src/server/DataService.lua, src/server/Main.server.lua
 
-The current Load path uses GetAsync and Save uses UpdateAsync that unconditionally returns this server's snapshot. If the same user has overlapping server sessions, one server can overwrite newer data from another. This can cause lost progress and item/coin rollback or duplication scenarios. The Roblox Creator documentation describes session locking as necessary for this exact class of race.
+The source now has token-based UpdateAsync acquisition, heartbeat refresh, ownership-checked writes, and final lease release. That reduces stale concurrent writes but does not prove correctness under real Roblox DataStore retries, server clock skew, forced shutdown, rapid teleport/rejoin, or throttling. This is custom session-lock code, not a vetted ProfileStore/ProfileService implementation.
 
-**Required before launch:** implement a reviewed session-locking system using atomic UpdateAsync lock acquisition, lease refresh/expiry, ownership verification on every save, and lock release on final save. Prefer a mature, maintained profile/session library over an improvised lock. Test rapid rejoin, teleport, server crash, and expired-lock recovery.
+**Required before launch:** run two-server contention tests, forced server crash recovery, rapid rejoin during final save, throttled DataStore requests, and shutdown tests in a separate test place. Prefer a mature maintained profile/session library unless the custom implementation is independently approved after those tests.
 
-### High: failed final save still releases in-memory profile
+### Medium: schema migration coverage is intentionally narrow
 
-Files: `src/server/Main.server.lua`, `src/server/DataService.lua`
+File: src/server/DataService.lua
 
-PlayerRemoving logs a critical error if Save fails, but then releases the profile. Once released, this server cannot retry from its in-memory copy. This is a known prototype limitation, but should be handled deliberately before launch with a robust session/profile library and clear failure strategy.
+Schema 0 and unversioned legacy records are accepted only in the original field shape. Unsupported intermediate and future versions fail closed. No generalized migration registry exists.
 
-### Medium: schema migration is not implemented
+**Required before a data-shape change:** add a version-by-version migration path and test fixtures for every prior schema.
 
-Files: `src/server/DataService.lua`
+### Medium: tagged model construction order remains a contract
 
-The sanitizer always rewrites SchemaVersion to the current version. It does not branch on older versions or migrate fields. Before changing the stored shape, add explicit versioned migrations and tests with representative old records.
+File: src/server/CaptureService.lua
 
-### Medium: tagged creature setup order matters
+A model must have its catalog CreatureId and BasePart before the ABYSS_CaptureCreature tag is added. Invalid models are warned and skipped; later attribute/part changes are not automatically rebound.
 
-Files: `src/server/CaptureService.lua`
+**Required before production spawning:** make the spawn manager construct, position, configure, then tag models, and test tag removal/re-addition.
 
-A tagged model missing CreatureId or a BasePart is skipped. If attributes/parts are added after the tag event, the current service does not retry binding automatically. Studio integration must create the model, set attributes and parts, then apply the tag; a production spawn manager should bind only after construction is complete.
+### Medium: capture success re-enables the same model
 
-### Medium: remote name/type collisions are not robustly handled
+File: src/server/CaptureService.lua
 
-Files: `src/server/Main.server.lua`
+The prototype disables the prompt and re-enables it after a delay. This proves an interaction loop but is not a production creature population system and could allow repeat farming from a static test model.
 
-ensureRemote creates a new RemoteEvent if a same-named child exists with the wrong class, leaving a duplicate name. The isolated ABYSS_V2 folder should be clean, but the bootstrap should instead fail loudly or explicitly replace only its own known conflicting instance.
+**Required before economy launch:** replace this with a server-owned spawn/population service that despawns captured NPCs, schedules controlled respawns, and validates spawn caps.
 
-### Low: temporary HUD has presentation limitations
+### Low: temporary HUD is not the final simulator UI
 
-Files: `src/client/Main.client.lua`
+File: src/client/Main.client.lua
 
-The HUD uses fixed pixel dimensions and does not adapt to small screens, safe areas, or different aspect ratios. Multiple toast timers can also hide a newer message early. This is acceptable for a placeholder, not final mobile UI.
+It is viewport-scaled and protects against stale toast timers, but it does not implement the approved left-side navigation rail or the required responsive panels. It remains a functional placeholder.
 
-### Low: unused configuration values
+## Verification record
 
-Files: `src/shared/Config.lua`
-
-DefaultCatchChance and CoinsPerCapture are not consumed; individual catalog entries currently define their own catch chance and coin reward. Remove the unused settings or make their fallback behavior explicit.
-
-## Verification status
-
-- Static source review: completed.
-- Luau typecheck/analyzer: not run.
+- Python source-contract CI: first observed run failed on an incorrect test expectation. That expectation has been fixed. A passing rerun is not yet confirmed.
+- StyLua Luau parser/format verification: not yet confirmed to complete.
+- Luau strict type analysis: not run.
 - Roblox Studio Play test: not run.
-- DataStore test in separate test place: not run.
-- Multiplayer test: not run.
+- DataStore test place / multi-server tests: not run.
+- Gemini independent review: workflow configured, no completed review observed yet.
 
 ## Decision
 
-Keep this pull request in draft. Do not merge to main, use production player data, or launch this persistence implementation until the critical session-locking and final-save lifecycle issues are addressed and Studio tests pass.
+Keep PR #2 in draft. Do not merge this persistence implementation into main, install it in the production place, use production player data, or launch it until source CI is green, independent review findings are resolved, and the Roblox Studio/DataStore acceptance tests pass.
