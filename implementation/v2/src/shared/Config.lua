@@ -15,7 +15,6 @@ local Config = {
     Capture = {
         PromptName = "ABYSS_CapturePrompt",
         PromptActionText = "Capture",
-        PromptObjectText = "Creature",
         HoldDuration = 0.35,
         MaxDistance = 14,
         PlayerCooldown = 1.25,
@@ -31,5 +30,15 @@ local Config = {
         ReleaseRetryDelay = 5,
     },
 }
+
+table.freeze(Config.Profile)
+table.freeze(Config.Capture)
+table.freeze(Config.Saving)
+
+assert(Config.Profile.MaxCreatures > 0, "MaxCreatures must be positive")
+assert(Config.Profile.MaxCoins > 0, "MaxCoins must be positive")
+assert(Config.Saving.AutosaveInterval > 0, "AutosaveInterval must be positive")
+assert(Config.Saving.SessionLockTimeout >= Config.Saving.AutosaveInterval * 3,
+    "SessionLockTimeout must be at least three autosave intervals")
 
 return table.freeze(Config)
