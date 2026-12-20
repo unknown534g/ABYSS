@@ -1,16 +1,38 @@
 --!strict
--- Server-owned profiles with per-player DataStore session leases.
--- This is still a prototype: test in a separate place before any production use.
+-- ABYSS player data adapter around the pinned ProfileStore dependency.
+-- ProfileStore owns session locking, autosaving, retry behavior, and shutdown saves.
 
-local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
-local shared = ReplicatedStorage:WaitForChild("ABYSS_V2"):WaitForChild("Shared")
+local root = ReplicatedStorage:WaitForChild("ABYSS_V2")
+local shared = root:WaitForChild("Shared")
 local Config = require(shared:WaitForChild("Config"))
 local CreatureCatalog = require(shared:WaitForChild("CreatureCatalog"))
 
-local store = DataStoreService:GetDataStore(Config.DataStoreName)
+local vendor = script.Parent.Parent:WaitForChild("Vendor")
+local ProfileStore = require(vendor:WaitForChild("ProfileStore"))
+
+ProfileStore.SetConstant("AUTO_SAVE_PERIOD", Config.Saving.AutosaveInterval)
+
+local profileTemplate = {
+    SchemaVersion = Config.DataSchemaVersion,
+    Coins = 0,
+    Creatures = {},
+    Upgrades = {
+        CapturePower = 0,
+        Storage = 0,
+        WalkSpeed = 0,
+        HoverboardHandling = 0,
+    },
+}
+
+local playerStore: any = ProfileStore.New(Config.DataStoreName, profileTemplate)
+if RunService:IsStudio() and Config.UseMockDataStoreInStudio then
+    playerStore = playerStore.Mock
+end
 
 type CreatureRecord = {
     Uid: string,
@@ -25,29 +47,10 @@ type PlayerData = {
     Upgrades: {[string]: number},
 }
 
-type SessionLock = {
-    Token: string,
-    JobId: string,
-    PlaceId: number,
-    LockedAt: number,
-    LastHeartbeat: number,
-}
-
-type StoredProfile = {
-    Data: PlayerData,
-    SessionLock: SessionLock?,
-}
-
 local DataService = {}
-local profiles: {[number]: PlayerData} = {}
+local profiles: {[number]: any} = {}
 local profileOwners: {[number]: Player} = {}
-local dirty: {[number]: boolean} = {}
-local generations: {[number]: number} = {}
-local sessionTokens: {[number]: string} = {}
-local lastHeartbeatAt: {[number]: number} = {}
-local sessionLost: {[number]: boolean} = {}
 local profileClosing: {[number]: boolean} = {}
-local saving: {[number]: boolean} = {}
 
 local function isFiniteNumber(value: any): boolean
     return type(value) == "number"
@@ -87,9 +90,11 @@ local function sanitize(raw: any): PlayerData
                 and type(record.CreatureId) == "string"
                 and CreatureCatalog[record.CreatureId] ~= nil
                 and #clean.Creatures < Config.Profile.MaxCreatures then
-                local uid = if type(record.Uid) == "string" and #record.Uid > 0
-                    then record.Uid
+                local storedUid = record.Uid
+                local uid = if type(storedUid) == "string" and #storedUid > 0 and #storedUid <= 64
+                    then storedUid
                     else HttpService:GenerateGUID(false)
+
                 if seenUids[uid] then
                     uid = HttpService:GenerateGUID(false)
                 end
@@ -121,34 +126,28 @@ local function sanitize(raw: any): PlayerData
     return clean
 end
 
-local function migrate(raw: any): (PlayerData?, string?)
-    if raw == nil then
-        return newProfile(), nil
-    end
+local function validateSchema(raw: any): (boolean, string?)
     if type(raw) ~= "table" then
-        return nil, "Stored player data is not a table."
+        return false, "Stored profile data is not a table."
     end
 
-    if raw.SchemaVersion ~= nil then
-        if not isFiniteNumber(raw.SchemaVersion)
-            or raw.SchemaVersion < 0
-            or raw.SchemaVersion % 1 ~= 0 then
-            return nil, "Stored profile has an invalid schema version."
-        end
-
-        if raw.SchemaVersion > Config.DataSchemaVersion then
-            return nil, ("Stored schema %d is newer than supported schema %d.")
-                :format(raw.SchemaVersion, Config.DataSchemaVersion)
-        end
-        if raw.SchemaVersion < Config.DataSchemaVersion and raw.SchemaVersion ~= 0 then
-            return nil, ("No migration path exists from schema %d to %d.")
-                :format(raw.SchemaVersion, Config.DataSchemaVersion)
-        end
+    local version = raw.SchemaVersion
+    if version == nil then
+        return true, nil
+    end
+    if not isFiniteNumber(version) or version < 0 or version % 1 ~= 0 then
+        return false, "Stored profile has an invalid schema version."
+    end
+    if version > Config.DataSchemaVersion then
+        return false, ("Stored schema %d is newer than supported schema %d.")
+            :format(version, Config.DataSchemaVersion)
+    end
+    if version < Config.DataSchemaVersion and version ~= 0 then
+        return false, ("No migration path exists from schema %d to %d.")
+            :format(version, Config.DataSchemaVersion)
     end
 
-    -- Schema 0 and unversioned legacy profiles share the original field shape.
-    -- Add explicit version-to-version transforms before changing the data shape.
-    return sanitize(raw), nil
+    return true, nil
 end
 
 local function cloneProfile(profile: PlayerData): PlayerData
@@ -167,117 +166,78 @@ local function cloneProfile(profile: PlayerData): PlayerData
     return copy
 end
 
-local function getStoredData(raw: any): (any, string?)
-    if raw == nil then
-        return nil, nil
-    end
-    if type(raw) ~= "table" then
-        return nil, "Stored profile envelope is not a table."
-    end
+ProfileStore.OnError:Connect(function(message: string, storeName: string, profileKey: string)
+    warn(("[ABYSS] ProfileStore error (%s / %s): %s")
+        :format(storeName, profileKey, tostring(message)))
+end)
 
-    -- The presence of either envelope field means this is an envelope, not
-    -- a legacy flat profile. Never silently replace a malformed envelope.
-    if raw.Data ~= nil or raw.SessionLock ~= nil then
-        if type(raw.Data) ~= "table" then
-            return nil, "Stored profile envelope has invalid or missing Data."
-        end
-        if raw.SessionLock ~= nil and type(raw.SessionLock) ~= "table" then
-            return nil, "Stored profile envelope has invalid session metadata."
-        end
-        return raw.Data, nil
-    end
+ProfileStore.OnOverwrite:Connect(function(storeName: string, profileKey: string)
+    warn(("[ABYSS] ProfileStore reported invalid/overwritten data (%s / %s).")
+        :format(storeName, profileKey))
+end)
 
-    return raw, nil
-end
+ProfileStore.OnCriticalToggle:Connect(function(isCritical: boolean)
+    if isCritical then
+        warn("[ABYSS] ProfileStore entered critical DataStore error state.")
+    else
+        warn("[ABYSS] ProfileStore recovered from critical DataStore error state.")
+    end
+end)
 
 function DataService:Load(player: Player): boolean
     local userId = player.UserId
-    if profiles[userId] ~= nil or sessionTokens[userId] ~= nil then
-        return false
-    end
-    local key = "Player_" .. tostring(userId)
-    local token = HttpService:GenerateGUID(false)
-    local loadedRecord: any = nil
-    local sessionConflict = false
-    local migrationError: string? = nil
-
-    for attempt = 1, Config.Saving.RetryCount do
-        local ok, result = pcall(function()
-            return store:UpdateAsync(key, function(existing: any)
-                local now = os.time()
-                local lock = if type(existing) == "table" then existing.SessionLock else nil
-                if type(lock) == "table" and lock.Token ~= token then
-                    local lastHeartbeat = lock.LastHeartbeat
-                    if not isFiniteNumber(lastHeartbeat)
-                        or now - lastHeartbeat < Config.Saving.SessionLockTimeout then
-                        sessionConflict = true
-                        return nil
-                    end
-                end
-
-                local storedData, storedDataError = getStoredData(existing)
-                if storedDataError then
-                    migrationError = storedDataError
-                    return nil
-                end
-
-                local migrated, migrationFailure = migrate(storedData)
-                if not migrated then
-                    migrationError = migrationFailure or "Unknown data migration error."
-                    return nil
-                end
-
-                local newLock: SessionLock = {
-                    Token = token,
-                    JobId = game.JobId,
-                    PlaceId = game.PlaceId,
-                    LockedAt = now,
-                    LastHeartbeat = now,
-                }
-
-                local envelope: StoredProfile = {
-                    Data = migrated,
-                    SessionLock = newLock,
-                }
-                return envelope
-            end)
-        end)
-
-        if ok and type(result) == "table" and type(result.Data) == "table"
-            and type(result.SessionLock) == "table" and result.SessionLock.Token == token then
-            loadedRecord = result
-            break
-        end
-
-        if sessionConflict then
-            warn(("[ABYSS] Refusing overlapping session for %s (%d).")
-                :format(player.Name, userId))
-            return false
-        end
-        if migrationError then
-            warn(("[ABYSS] Data migration blocked for %s (%d): %s")
-                :format(player.Name, userId, migrationError))
-            return false
-        end
-
-        warn(("[ABYSS] Data load/lock failed for %s (attempt %d): %s")
-            :format(player.Name, attempt, tostring(result)))
-        if attempt < Config.Saving.RetryCount then
-            task.wait(Config.Saving.RetryDelay * attempt)
-        end
+    if profiles[userId] ~= nil then
+        return profileOwners[userId] == player
     end
 
-    if not loadedRecord then
+    local profile = playerStore:StartSessionAsync("Player_" .. tostring(userId), {
+        Cancel = function()
+            return player.Parent ~= Players
+        end,
+    })
+
+    if not profile then
         return false
     end
 
-    profiles[userId] = sanitize(loadedRecord.Data)
+    local prepared, preparationError = pcall(function()
+        profile:AddUserId(userId)
+        profile:Reconcile()
+    end)
+    if not prepared then
+        warn(("[ABYSS] Profile preparation failed for %s (%d): %s")
+            :format(player.Name, userId, tostring(preparationError)))
+        profile:EndSession()
+        return false
+    end
+
+    local validSchema, schemaError = validateSchema(profile.Data)
+    if not validSchema then
+        warn(("[ABYSS] Profile schema rejected for %s (%d): %s")
+            :format(player.Name, userId, tostring(schemaError)))
+        profile:EndSession()
+        return false
+    end
+
+    profile.Data = sanitize(profile.Data)
+    profile.OnSessionEnd:Connect(function()
+        if profiles[userId] == profile then
+            profiles[userId] = nil
+            profileOwners[userId] = nil
+            profileClosing[userId] = nil
+            if player:IsDescendantOf(Players) then
+                player:Kick("Your ABYSS data session ended. Please rejoin.")
+            end
+        end
+    end)
+
+    if not profile:IsActive() or player.Parent ~= Players then
+        profile:EndSession()
+        return false
+    end
+
+    profiles[userId] = profile
     profileOwners[userId] = player
-    dirty[userId] = false
-    generations[userId] = 0
-    sessionTokens[userId] = token
-    lastHeartbeatAt[userId] = loadedRecord.SessionLock.LastHeartbeat
-    sessionLost[userId] = nil
     profileClosing[userId] = nil
     return true
 end
@@ -285,10 +245,10 @@ end
 function DataService:GetSnapshot(player: Player): PlayerData?
     local userId = player.UserId
     local profile = profiles[userId]
-    if not profile or profileOwners[userId] ~= player then
+    if not profile or profileOwners[userId] ~= player or not profile:IsActive() then
         return nil
     end
-    return cloneProfile(profile)
+    return cloneProfile(profile.Data)
 end
 
 function DataService:GrantCapture(player: Player, creatureId: string, coins: number): (boolean, string?)
@@ -297,13 +257,13 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
     if not profile or profileOwners[userId] ~= player then
         return false, "Data is still loading."
     end
-    if self:HasLostSession(player) then
-        return false, "Your data session expired. Please rejoin."
-    end
-    if profileClosing[userId] then
+    if ProfileStore.IsClosing or profileClosing[userId] then
         return false, "Your data session is closing. Please rejoin."
     end
-    if #profile.Creatures >= Config.Profile.MaxCreatures then
+    if not profile:IsActive() then
+        return false, "Your data session expired. Please rejoin."
+    end
+    if #profile.Data.Creatures >= Config.Profile.MaxCreatures then
         return false, "Your collection is full."
     end
     if type(creatureId) ~= "string" or CreatureCatalog[creatureId] == nil then
@@ -313,174 +273,55 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
         return false, "Invalid capture reward."
     end
 
-    table.insert(profile.Creatures, {
+    table.insert(profile.Data.Creatures, {
         Uid = HttpService:GenerateGUID(false),
         CreatureId = creatureId,
         CapturedAt = os.time(),
     })
-    profile.Coins = math.clamp(profile.Coins + math.floor(coins), 0, Config.Profile.MaxCoins)
-    dirty[userId] = true
-    generations[userId] = (generations[userId] or 0) + 1
+    profile.Data.Coins = math.clamp(
+        profile.Data.Coins + math.floor(coins),
+        0,
+        Config.Profile.MaxCoins
+    )
     return true
-end
-
-function DataService:Save(player: Player, releaseSession: boolean?): boolean
-    local userId = player.UserId
-    local release = releaseSession == true
-    if profiles[userId] ~= nil and profileOwners[userId] ~= player then
-        return false
-    end
-    if release then
-        profileClosing[userId] = true
-    end
-
-    while saving[userId] do
-        task.wait(0.1)
-    end
-    saving[userId] = true
-
-    local profile = profiles[userId]
-    local token = sessionTokens[userId]
-    if not profile or profileOwners[userId] ~= player or not token then
-        saving[userId] = nil
-        if release and profile == nil then
-            profileClosing[userId] = nil
-        end
-        return profile == nil
-    end
-
-    if sessionLost[userId]
-        or not lastHeartbeatAt[userId]
-        or os.time() - lastHeartbeatAt[userId] >= Config.Saving.SessionLockTimeout - Config.Saving.SessionLockSafetyMargin then
-        sessionLost[userId] = true
-        saving[userId] = nil
-        return false
-    end
-
-    local snapshot = cloneProfile(profile)
-    local generationAtStart = generations[userId] or 0
-    local key = "Player_" .. tostring(userId)
-    local saved = false
-    local confirmedHeartbeatAt: number? = nil
-
-    for attempt = 1, Config.Saving.RetryCount do
-        local ownershipMismatch = false
-        local ok, result = pcall(function()
-            return store:UpdateAsync(key, function(existing: any)
-                if type(existing) ~= "table"
-                    or type(existing.SessionLock) ~= "table"
-                    or existing.SessionLock.Token ~= token then
-                    ownershipMismatch = true
-                    return nil
-                end
-
-                existing.Data = snapshot
-                if release then
-                    existing.SessionLock = nil
-                else
-                    existing.SessionLock.LastHeartbeat = os.time()
-                end
-                return existing
-            end)
-        end)
-
-        local ownsResult = type(result) == "table"
-            and type(result.Data) == "table"
-            and (if release then result.SessionLock == nil
-                else type(result.SessionLock) == "table" and result.SessionLock.Token == token)
-
-        if ok and ownsResult then
-            saved = true
-            if not release and type(result.SessionLock) == "table"
-                and isFiniteNumber(result.SessionLock.LastHeartbeat) then
-                confirmedHeartbeatAt = result.SessionLock.LastHeartbeat
-            end
-            break
-        end
-        if ok and result == nil and ownershipMismatch then
-            sessionLost[userId] = true
-            break
-        end
-
-        warn(("[ABYSS] Data save/lease update failed for %s (attempt %d): %s")
-            :format(player.Name, attempt, tostring(result)))
-        if attempt < Config.Saving.RetryCount then
-            task.wait(Config.Saving.RetryDelay * attempt)
-        end
-    end
-
-    if saved and release then
-        profiles[userId] = nil
-        profileOwners[userId] = nil
-        dirty[userId] = nil
-        generations[userId] = nil
-        sessionTokens[userId] = nil
-        lastHeartbeatAt[userId] = nil
-        sessionLost[userId] = nil
-        profileClosing[userId] = nil
-    elseif saved then
-        lastHeartbeatAt[userId] = confirmedHeartbeatAt or os.time()
-        if (generations[userId] or 0) == generationAtStart then
-            dirty[userId] = false
-        end
-    end
-
-    saving[userId] = nil
-    return saved
-end
-
-function DataService:IsDirty(player: Player): boolean
-    return dirty[player.UserId] == true
 end
 
 function DataService:IsLoaded(player: Player): boolean
     local userId = player.UserId
-    return profiles[userId] ~= nil
-        and sessionTokens[userId] ~= nil
+    local profile = profiles[userId]
+    return profile ~= nil
         and profileOwners[userId] == player
+        and profile:IsActive()
 end
 
 function DataService:IsClosing(player: Player): boolean
-    return profileClosing[player.UserId] == true
+    return ProfileStore.IsClosing == true or profileClosing[player.UserId] == true
 end
 
 function DataService:HasLostSession(player: Player): boolean
     local userId = player.UserId
-    if sessionLost[userId] then
-        return true
-    end
-
-    local lastHeartbeat = lastHeartbeatAt[userId]
-    if not lastHeartbeat or os.time() - lastHeartbeat >= Config.Saving.SessionLockTimeout - Config.Saving.SessionLockSafetyMargin then
-        sessionLost[userId] = true
-        return true
-    end
-
-    return false
+    local profile = profiles[userId]
+    return profile ~= nil
+        and profileOwners[userId] == player
+        and not profile:IsActive()
 end
 
 function DataService:Release(player: Player): boolean
-    -- Only the Player instance that owns the in-memory profile may release it.
-    if profiles[player.UserId] ~= nil and profileOwners[player.UserId] ~= player then
+    local userId = player.UserId
+    local profile = profiles[userId]
+    if not profile then
+        return true
+    end
+    if profileOwners[userId] ~= player then
         return false
     end
 
-    -- Persist the final snapshot and clear the lease atomically. On failure,
-    -- retain the local profile and retry while this server is still alive.
-    local released = self:Save(player, true)
-    if not released and not sessionLost[player.UserId] then
-        task.spawn(function()
-            for attempt = 1, Config.Saving.ReleaseRetryCount do
-                task.wait(Config.Saving.ReleaseRetryDelay * attempt)
-                if self:Save(player, true) then
-                    return
-                end
-            end
-            warn(("[ABYSS] Final save retries exhausted for %s (%d); the session lease will expire naturally.")
-                :format(player.Name, player.UserId))
-        end)
-    end
-    return released
+    profileClosing[userId] = true
+    profiles[userId] = nil
+    profileOwners[userId] = nil
+    profile:EndSession()
+    profileClosing[userId] = nil
+    return true
 end
 
 return DataService
