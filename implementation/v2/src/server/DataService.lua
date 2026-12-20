@@ -288,6 +288,9 @@ end
 function DataService:Save(player: Player, releaseSession: boolean?): boolean
     local userId = player.UserId
     local release = releaseSession == true
+    if profiles[userId] ~= nil and profileOwners[userId] ~= player then
+        return false
+    end
     if release then
         profileClosing[userId] = true
     end
@@ -406,6 +409,11 @@ function DataService:HasLostSession(player: Player): boolean
 end
 
 function DataService:Release(player: Player): boolean
+    -- Only the Player instance that owns the in-memory profile may release it.
+    if profiles[player.UserId] ~= nil and profileOwners[player.UserId] ~= player then
+        return false
+    end
+
     -- Persist the final snapshot and clear the lease atomically. On failure,
     -- retain the local profile and retry while this server is still alive.
     local released = self:Save(player, true)
