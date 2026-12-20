@@ -14,6 +14,7 @@ The target is a colorful, polished **cartoon low-poly exploration and creature-c
 - No player swimming mechanics, swimming controls, oxygen meters, realistic underwater physics, or dive timers. Creatures may swim/float as NPCs.
 - Hoverboards are a major traversal/progression feature.
 - The UI has a vertical navigation rail on the LEFT: Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, Settings.
+- On first join, show an original premium colorful cartoon ABYSS loading screen with a memorable animated scene, logo, real essential-asset progress, gameplay tips, and a clean transition into the hub. Its quality should evoke the playful polish of leading Roblox simulators such as Pet Simulator 99 without copying its exact artwork, logo, layout, characters, or UI.
 - Visual quality must be professional Roblox-game quality: custom silhouettes, thoughtful composition, colorful cohesive palette, landmarks, readable paths, varied elevation, attractive lighting, and meaningful environmental details.
 - Do not use primitive cubes/cylinders, repeated asset spam, empty flat terrain, or generic procedural geometry as finished art. Use Blender for custom optimized meshes where appropriate.
 - Do not copy another game's exact assets, map, logo, or interface.
@@ -30,6 +31,7 @@ Read the current versions from the repository before editing:
 - `STYLE_GUIDE.md`
 - `HOVERBOARD_SPEC.md`
 - `SIMULATOR_UI_SPEC.md`
+- `LOADING_SCREEN_SPEC.md`
 - `implementation/v2/README.md`
 - `implementation/v2/STATUS.md`
 - `implementation/v2/TEST_PLAN.md`
@@ -75,7 +77,12 @@ Current draft PR: https://github.com/unknown534g/ABYSS/pull/2
 - Build side-by-side in isolated v2 collections/folders. Never destroy the old map.
 - Show actual Blender renders and actual in-game Studio screenshots at normal player scale. A Blender-only object is not yet a Roblox-integrated asset.
 
-### 3. Complete and integrate gameplay
+### 3. Complete the opening experience and integrate gameplay
+
+- Implement the custom join loading screen exactly to `LOADING_SCREEN_SPEC.md` using ReplicatedFirst. It must appear before the world is revealed, use original colorful cartoon ABYSS art, and transition smoothly into the hub.
+- Show real preload progress for a deliberately small list of essential loading-screen, starting HUD/menu, and spawn-area assets. Do not fake percentage progress, use RequestQueueSize, or preload the entire Workspace/six worlds.
+- Handle asset failures, delayed character/client readiness, timeouts, respawns, desktop/mobile layouts, and fallback content so players cannot get stuck indefinitely or enter before the essential game state is ready.
+
 
 - Inspect the current v2 source slice and integrate it only into isolated v2 folders, following `CLAUDE_INTEGRATION_BRIEF.md`.
 - Do not sync the whole repository into Studio. Copy only the needed source files and pinned dependency.
