@@ -333,8 +333,10 @@ function DataService:Release(player: Player): boolean
     end
 
     profileClosing[userId] = true
-    local endSession = (profile :: any).EndSession
-    local ok, endError = pcall(endSession, profile)
+    local function endProfileSession(target: any): ()
+        target:EndSession()
+    end
+    local ok, endError = pcall(endProfileSession, profile)
     if not ok then
         profileClosing[userId] = nil
         warn(("[ABYSS] ProfileStore EndSession failed for %s (%d): %s")
