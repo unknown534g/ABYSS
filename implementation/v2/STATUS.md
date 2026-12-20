@@ -31,7 +31,7 @@ Updated: 2026-12-20
 - No independent Gemini review has been completed.
 - The local ArtKit_v2 project, ten FBX exports, and pending renders still need direct on-disk verification by Claude.
 - No final map, approved art, finished simulator navigation rail, full collection UI, hoverboard system, upgrades, quests, trading, Gamepasses, or 24-creature content set has been implemented in this slice.
-- No custom ABYSS join/loading screen has been implemented yet; requirements are documented in `LOADING_SCREEN_SPEC.md`.
+- Claude has reportedly created a custom ABYSS join/loading screen. The owner observed a capture during the fade with the old Lobby visible behind it; the early opaque frame and a correct transition into the NEW Hub are not yet verified.
 
 ## Not launch-ready
 
@@ -45,3 +45,31 @@ The source checks passing does not mean the Roblox game is integrated or launch-
 4. Integrate and Play-test the first capture slice in isolated v2 folders.
 5. Continue through hoverboards, the left-side simulator UI, the remaining zones, creatures, progression, quests, persistence, multiplayer, and mobile support.
 6. Do not upload assets, replace old maps, delete backups, configure paid products, spend Robux, or publish without explicit owner approval.
+
+
+## Owner directive: the old map is rejected; build an entirely new world
+
+- The owner explicitly said the existing Lobby and current map are NOT the map ABYSS will use.
+- They are deprecated legacy reference/rollback only. Do not copy their layout, geometry, composition, or visual style, and do not spend time polishing them.
+- Build a completely new Hub/Lobby and all six stages under `Workspace.ABYSS_V2_World` (or a documented equivalent), following `WORLD_REBUILD_SPEC.md`.
+- The new Hub is the intended v2 default spawn destination. The loading screen must transition into it.
+- The six stages must be complete, distinct playable areas: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Each needs its own layout, landmark, routes, creature habitats, objective point, and return route.
+- Build with the approved colorful cartoon low-poly style and custom Blender hero assets; primitive blockouts are not final art.
+- Preserve the old map and backups. Do not delete them without explicit approval.
+
+## Latest reported Studio work
+
+- Custom loading screen: reportedly created by Claude, but the captured screenshot was mid-fade and does not prove that the early screen is opaque or that the final destination is the new Hub.
+- New replacement Hub: not yet built/verified.
+- New Shallows v2: not yet built/verified.
+- Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, Abyssal Trench: not yet built/verified.
+- Full rebuilt world: not implemented. Do not describe the old Lobby as final.
+
+## Revised next gates
+
+1. Inspect and save the existing loading screen, verify its early frame, and make its destination the new Hub. Do not rebuild it unnecessarily.
+2. Verify ArtKit_v2 on disk and reuse valid existing work.
+3. Build the new Hub/Lobby from scratch and make it the v2 spawn destination after Play-mode spawn checks.
+4. Build the new Shallows and remaining five stages to the quality/acceptance rules in `WORLD_REBUILD_SPEC.md`.
+5. Connect portals, stage progression, spawn/return behavior, and hoverboard-friendly routes; test all six stages in Play mode.
+6. Only clean up legacy map content or publish after explicit owner approval.
