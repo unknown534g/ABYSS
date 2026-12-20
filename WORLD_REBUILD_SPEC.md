@@ -161,3 +161,12 @@ The new world is not accepted as complete until:
 - Old map and backups remain recoverable until explicit owner approval to remove them.
 
 Never describe the legacy Lobby/Prototype_Shallows as the planned final map. Never mark a zone complete from a Studio hierarchy listing alone; inspect the rendered game at player scale and test navigation.
+
+
+## OWNER OVERRIDE — MODERN SIMULATOR HUB (2026-12-20)
+
+The owner has explicitly rejected the portal-plaza / 2019 simulator lobby direction. The current authoritative Hub design is in `MODERN_SIMULATOR_VISUAL_SPEC.md`, and the immediate executable sequence is in `CLAUDE_TASK.md`.
+
+**No portal pads, portal arches, six-portal rings, empty service pads, or primitive blockout architecture.** Build a connected, polished simulator town with custom buildings, a strong landmark, integrated shop, hoverboard showroom and ride loop, creature gallery, upgrades, quests, environmental habitats, and six physical zone routes/transport transitions. Pet Simulator 99 is a broad quality benchmark only; do not copy its distinctive content or layout.
+
+This owner override supersedes conflicting older wording in this document and in `WORLD_REBUILD_SPEC.md`, `STYLE_GUIDE.md`, `GAME_DESIGN.md`, `TASKS.md`, and previous handoffs. Read `CLAUDE_TASK.md` first on resume.
