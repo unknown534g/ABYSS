@@ -9,7 +9,19 @@ local Workspace = game:GetService("Workspace")
 
 local root = game:GetService("ReplicatedStorage"):WaitForChild("ABYSS_V2")
 local Config = require(root:WaitForChild("Shared"):WaitForChild("Config"))
-local Catalog = require(root:WaitForChild("Shared"):WaitForChild("CreatureCatalog"))
+type CreatureDefinition = {
+    Id: string,
+    Name: string,
+    Zone: string,
+    Rarity: string,
+    CatchChance: number,
+    Coins: number,
+    SpawnWeight: number,
+}
+
+local Catalog = require(root:WaitForChild("Shared"):WaitForChild("CreatureCatalog")) :: {
+    [string]: CreatureDefinition,
+}
 
 type PoolEntry = {
     CreatureId: string,
@@ -360,7 +372,7 @@ function CreatureSpawnService:Stop()
         pointRemovedConnection = nil
     end
 
-    local points = {}
+    local points: {BasePart} = {}
     for point in pairs(slotsByPoint) do
         table.insert(points, point)
     end
