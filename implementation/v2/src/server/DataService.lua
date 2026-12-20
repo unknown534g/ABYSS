@@ -299,7 +299,7 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
         0,
         Config.Profile.MaxCoins
     )
-    return true
+    return true, nil
 end
 
 function DataService:IsLoaded(player: Player): boolean
