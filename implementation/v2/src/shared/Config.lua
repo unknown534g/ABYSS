@@ -3,7 +3,8 @@
 -- Balance values are provisional and must be playtested.
 
 local Config = {
-    DataStoreName = "ABYSS_V2_TEST_PlayerData",
+    DataStoreName = "ABYSS_V2_PROFILESTORE_TEST_PlayerData",
+    UseMockDataStoreInStudio = true,
     DataSchemaVersion = 1,
 
     Profile = {
@@ -22,13 +23,8 @@ local Config = {
     },
 
     Saving = {
-        AutosaveInterval = 90,
-        RetryCount = 3,
-        RetryDelay = 2,
-        SessionLockTimeout = 300,
-        SessionLockSafetyMargin = 30,
-        ReleaseRetryCount = 3,
-        ReleaseRetryDelay = 5,
+        -- ProfileStore manages retries, session locking, and shutdown saves.
+        AutosaveInterval = 120,
     },
 }
 
@@ -39,10 +35,7 @@ table.freeze(Config.Saving)
 assert(Config.Profile.MaxCreatures > 0, "MaxCreatures must be positive")
 assert(Config.Profile.MaxCoins > 0, "MaxCoins must be positive")
 assert(Config.Saving.AutosaveInterval > 0, "AutosaveInterval must be positive")
-assert(Config.Saving.SessionLockTimeout >= Config.Saving.AutosaveInterval * 3,
-    "SessionLockTimeout must be at least three autosave intervals")
-assert(Config.Saving.SessionLockSafetyMargin > 0
-    and Config.Saving.SessionLockSafetyMargin < Config.Saving.SessionLockTimeout,
-    "SessionLockSafetyMargin must be positive and smaller than SessionLockTimeout")
+assert(Config.Saving.AutosaveInterval >= 60,
+    "ProfileStore autosave interval should not be set too low")
 
 return table.freeze(Config)
