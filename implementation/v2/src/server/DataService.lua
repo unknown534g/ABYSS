@@ -225,7 +225,7 @@ function DataService:Load(player: Player): boolean
             profiles[userId] = nil
             profileOwners[userId] = nil
             profileClosing[userId] = nil
-            if player:IsDescendantOf(Players) then
+            if player:IsDescendantOf(Players) and not ProfileStore.IsClosing then
                 player:Kick("Your ABYSS data session ended. Please rejoin.")
             end
         end
@@ -317,9 +317,18 @@ function DataService:Release(player: Player): boolean
     end
 
     profileClosing[userId] = true
+    local ok, endError = pcall(function()
+        profile:EndSession()
+    end)
+    if not ok then
+        profileClosing[userId] = nil
+        warn(("[ABYSS] ProfileStore EndSession failed for %s (%d): %s")
+            :format(player.Name, userId, tostring(endError)))
+        return false
+    end
+
     profiles[userId] = nil
     profileOwners[userId] = nil
-    profile:EndSession()
     profileClosing[userId] = nil
     return true
 end
