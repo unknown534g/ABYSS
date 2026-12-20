@@ -40,6 +40,7 @@ type StoredProfile = {
 
 local DataService = {}
 local profiles: {[number]: PlayerData} = {}
+local profileOwners: {[number]: Player} = {}
 local dirty: {[number]: boolean} = {}
 local generations: {[number]: number} = {}
 local sessionTokens: {[number]: string} = {}
@@ -158,6 +159,9 @@ end
 
 function DataService:Load(player: Player): boolean
     local userId = player.UserId
+    if profiles[userId] ~= nil or sessionTokens[userId] ~= nil then
+        return false
+    end
     local key = "Player_" .. tostring(userId)
     local token = HttpService:GenerateGUID(false)
     local loadedRecord: any = nil
@@ -229,6 +233,7 @@ function DataService:Load(player: Player): boolean
     end
 
     profiles[userId] = sanitize(loadedRecord.Data)
+    profileOwners[userId] = player
     dirty[userId] = false
     generations[userId] = 0
     sessionTokens[userId] = token
@@ -239,8 +244,9 @@ function DataService:Load(player: Player): boolean
 end
 
 function DataService:GetSnapshot(player: Player): PlayerData?
-    local profile = profiles[player.UserId]
-    if not profile then
+    local userId = player.UserId
+    local profile = profiles[userId]
+    if not profile or profileOwners[userId] ~= player then
         return nil
     end
     return cloneProfile(profile)
@@ -249,7 +255,7 @@ end
 function DataService:GrantCapture(player: Player, creatureId: string, coins: number): (boolean, string?)
     local userId = player.UserId
     local profile = profiles[userId]
-    if not profile then
+    if not profile or profileOwners[userId] ~= player then
         return false, "Data is still loading."
     end
     if self:HasLostSession(player) then
@@ -293,7 +299,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
 
     local profile = profiles[userId]
     local token = sessionTokens[userId]
-    if not profile or not token then
+    if not profile or profileOwners[userId] ~= player or not token then
         saving[userId] = nil
         if release and profile == nil then
             profileClosing[userId] = nil
@@ -351,6 +357,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
 
     if saved and release then
         profiles[userId] = nil
+        profileOwners[userId] = nil
         dirty[userId] = nil
         generations[userId] = nil
         sessionTokens[userId] = nil
@@ -373,7 +380,10 @@ function DataService:IsDirty(player: Player): boolean
 end
 
 function DataService:IsLoaded(player: Player): boolean
-    return profiles[player.UserId] ~= nil and sessionTokens[player.UserId] ~= nil
+    local userId = player.UserId
+    return profiles[userId] ~= nil
+        and sessionTokens[userId] ~= nil
+        and profileOwners[userId] == player
 end
 
 function DataService:IsClosing(player: Player): boolean
