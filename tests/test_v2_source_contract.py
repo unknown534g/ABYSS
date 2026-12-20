@@ -99,7 +99,7 @@ class CreatureCatalogTests(unittest.TestCase):
         source = read("implementation/v2/src/shared/CreatureCatalog.lua")
         roster = read("CREATURE_ROSTER.md")
         entries = re.findall(
-            r"^ {4}([a-z0-9_]+)\s*=\s*\\{(.*?)^ {4}\\},",
+            r"^ {4}([a-z0-9_]+)\s*=\s*\{(.*?)^ {4}\},",
             source,
             flags=re.MULTILINE | re.DOTALL,
         )
