@@ -74,6 +74,8 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertIn('ProfileStore.New(Config.DataStoreName, profileTemplate)', source)
         self.assertIn("ProfileStore.SetConstant", source)
         self.assertIn("StartSessionAsync", source)
+        self.assertIn('local loaded, profileOrError = pcall(function()', source)
+        self.assertIn("Profile session load threw", source)
         self.assertIn("Cancel = function()", source)
         self.assertIn("profile:AddUserId(userId)", source)
         self.assertIn("profile.OnSessionEnd:Connect", source)
