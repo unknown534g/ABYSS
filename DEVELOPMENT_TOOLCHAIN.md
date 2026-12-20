@@ -71,7 +71,7 @@ Keep the existing Blender MCP configuration separate. Do not delete the old MCP 
 
 The workspace settings in `.vscode/settings.json` point the Luau LSP at this Rojo project. Open the repository root, not a subfolder, so `default.project.json` and the sourcemap can be found.
 
-GitHub Actions now validates the isolated Rojo build and sourcemap using pinned Rojo 7.8.1, then runs Luau LSP 1.71.0 analysis with Roblox platform types. StyLua remains pinned at 2.7.0. This is static analysis and project-structure validation, not a substitute for Studio Play tests.
+GitHub Actions validates the isolated Rojo build and sourcemap using pinned Rojo 7.8.1, runs StyLua 2.7.0 verification, then runs Luau LSP 1.71.0 analysis with the public Roblox API type definitions and the generated Rojo sourcemap. These are static checks and project-structure validation, not a substitute for Studio Play tests.
 
 ## Useful commands
 
