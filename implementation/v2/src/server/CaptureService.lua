@@ -12,7 +12,7 @@ local captureFeedback = remotes:WaitForChild("CaptureFeedback") :: RemoteEvent
 local Config = require(root:WaitForChild("Shared"):WaitForChild("Config"))
 local Catalog = require(root:WaitForChild("Shared"):WaitForChild("CreatureCatalog"))
 
-local TAG_NAME = "ABYSS_CaptureCreature"
+local TAG_NAME = Config.Capture.CreatureTag
 
 local CaptureService = {}
 local dataService: any = nil
@@ -188,12 +188,6 @@ local function bindModel(instance: Instance)
         end
 
         activePrompt.Enabled = false
-        task.delay(Config.Capture.CreatureRespawnDelay, function()
-            if activePrompt.Parent and model.Parent and CollectionService:HasTag(model, TAG_NAME) then
-                activePrompt.Enabled = true
-            end
-            creatureBusy[model] = nil
-        end)
 
         local snapshot = dataService:GetSnapshot(player)
         captureFeedback:FireClient(player, {
@@ -204,6 +198,10 @@ local function bindModel(instance: Instance)
             Message = ("Discovered %s! +%d coins"):format(definition.Name, definition.Coins),
             Snapshot = snapshot,
         })
+
+        -- A successful catch consumes this creature instance. The spawn manager
+        -- creates a fresh, catalog-selected creature after the point's respawn delay.
+        model:Destroy()
     end)
 
     model.Destroying:Connect(function()
