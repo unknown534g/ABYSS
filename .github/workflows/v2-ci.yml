@@ -89,8 +89,14 @@ jobs:
           sudo install "$LUAU_LSP_BIN" /usr/local/bin/luau-lsp
           luau-lsp --version
 
+      - name: Fetch Roblox type definitions for Luau analysis
+        if: hashFiles('default.project.json') != ''
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/globalTypes.None.d.luau" "https://luau-lsp.pages.dev/type-definitions/globalTypes.None.d.luau"
+          test -s "$RUNNER_TEMP/globalTypes.None.d.luau"
+
       - name: Analyze Luau with Roblox definitions and Rojo sourcemap
         if: hashFiles('default.project.json') != ''
         run: |
-          luau-lsp analyze --platform roblox --sourcemap="$RUNNER_TEMP/abyss-v2-sourcemap.json" implementation/v2/src
+          luau-lsp analyze --platform roblox --sourcemap="$RUNNER_TEMP/abyss-v2-sourcemap.json" --definitions="$RUNNER_TEMP/globalTypes.None.d.luau" implementation/v2/src
 
