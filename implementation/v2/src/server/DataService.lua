@@ -122,7 +122,14 @@ local function sanitize(raw: any): PlayerData
 end
 
 local function migrate(raw: any): (PlayerData?, string?)
-    if type(raw) == "table" and raw.SchemaVersion ~= nil then
+    if raw == nil then
+        return newProfile(), nil
+    end
+    if type(raw) ~= "table" then
+        return nil, "Stored player data is not a table."
+    end
+
+    if raw.SchemaVersion ~= nil then
         if not isFiniteNumber(raw.SchemaVersion)
             or raw.SchemaVersion < 0
             or raw.SchemaVersion % 1 ~= 0 then
@@ -160,11 +167,27 @@ local function cloneProfile(profile: PlayerData): PlayerData
     return copy
 end
 
-local function getStoredData(raw: any): any
-    if type(raw) == "table" and type(raw.Data) == "table" then
-        return raw.Data
+local function getStoredData(raw: any): (any, string?)
+    if raw == nil then
+        return nil, nil
     end
-    return raw
+    if type(raw) ~= "table" then
+        return nil, "Stored profile envelope is not a table."
+    end
+
+    -- The presence of either envelope field means this is an envelope, not
+    -- a legacy flat profile. Never silently replace a malformed envelope.
+    if raw.Data ~= nil or raw.SessionLock ~= nil then
+        if type(raw.Data) ~= "table" then
+            return nil, "Stored profile envelope has invalid or missing Data."
+        end
+        if raw.SessionLock ~= nil and type(raw.SessionLock) ~= "table" then
+            return nil, "Stored profile envelope has invalid session metadata."
+        end
+        return raw.Data, nil
+    end
+
+    return raw, nil
 end
 
 function DataService:Load(player: Player): boolean
@@ -192,7 +215,13 @@ function DataService:Load(player: Player): boolean
                     end
                 end
 
-                local migrated, migrationFailure = migrate(getStoredData(existing))
+                local storedData, storedDataError = getStoredData(existing)
+                if storedDataError then
+                    migrationError = storedDataError
+                    return nil
+                end
+
+                local migrated, migrationFailure = migrate(storedData)
                 if not migrated then
                     migrationError = migrationFailure or "Unknown data migration error."
                     return nil
