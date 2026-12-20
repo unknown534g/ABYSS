@@ -6,6 +6,12 @@ local Config = {
     DataStoreName = "ABYSS_V2_TEST_PlayerData",
     DataSchemaVersion = 1,
 
+    Profile = {
+        MaxCreatures = 500,
+        MaxCoins = 1_000_000_000,
+        MaxUpgradeLevel = 100,
+    },
+
     Capture = {
         PromptName = "ABYSS_CapturePrompt",
         PromptActionText = "Capture",
@@ -14,14 +20,13 @@ local Config = {
         MaxDistance = 14,
         PlayerCooldown = 1.25,
         CreatureRespawnDelay = 12,
-        DefaultCatchChance = 0.65,
-        CoinsPerCapture = 25,
     },
 
     Saving = {
         AutosaveInterval = 90,
         RetryCount = 3,
         RetryDelay = 2,
+        SessionLockTimeout = 300,
     },
 }
 
