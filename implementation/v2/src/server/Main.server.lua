@@ -114,7 +114,8 @@ task.spawn(function()
     while true do
         task.wait(Config.Saving.AutosaveInterval)
         for _, player in ipairs(Players:GetPlayers()) do
-            if DataService:IsDirty(player) then
+            if DataService:IsLoaded(player) then
+                -- Save also renews the session lease for players with no new progress.
                 DataService:Save(player)
             end
         end
