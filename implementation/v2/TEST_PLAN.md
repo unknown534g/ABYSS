@@ -25,7 +25,7 @@ Do not mark any test complete until it has been run in Roblox Studio Play mode a
 - [ ] An invalid or missing CreatureId cannot be captured.
 - [ ] Full collection rejects further captures without granting currency.
 - [ ] Capture feedback updates the HUD.
-- [ ] A captured prompt disables and becomes available again after the configured delay.
+- [ ] Capturing one creature does not reactivate that same model; the spawn manager creates a fresh instance.
 - [ ] Player leave ends the profile session; rejoin restores the same coin and creature counts when using the persistence test place.
 - [ ] Simultaneous two-player captures do not share or overwrite player data.
 - [ ] Mobile prompt and HUD remain readable.
@@ -72,6 +72,6 @@ Then run:
 - ProfileStore is pinned at the commit in `vendor/README.md`. The library provides session management, locking, retries, autosaving, and shutdown behavior, but the ABYSS integration adapter has not yet been runtime-tested in this place.
 - Schema 0 / unversioned profiles can be normalized into the current shape. There is no general migration framework for future schema changes; unsupported intermediate and future versions fail closed.
 - The capture prompt is a temporary interaction, not final custom UI.
-- The creature's prompt re-enables on the same model after a delay. A production spawn manager must own actual despawn/respawn, population, and presentation.
+- The server-owned spawn manager now owns one creature per tagged spawn point, weighted zone-pool selection, fresh-instance respawn, and cleanup. It still needs Studio Play-mode testing with actual creature templates and map spawn-point Parts.
 - The functional HUD is temporary and does not replace the required left-side simulator navigation.
 - Upgrades, trading, gamepasses, hoverboard movement, and full collection UI are not included in this first slice.
