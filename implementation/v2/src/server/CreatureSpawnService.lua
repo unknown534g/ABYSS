@@ -78,7 +78,7 @@ end
 
 local function getRespawnSeconds(point: BasePart): number
     local configured = point:GetAttribute("RespawnSeconds")
-    if not isFiniteNumber(configured) then
+    if type(configured) ~= "number" or not isFiniteNumber(configured) then
         return Config.Spawn.DefaultRespawnSeconds
     end
 
