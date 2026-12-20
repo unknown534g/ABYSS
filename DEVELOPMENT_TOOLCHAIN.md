@@ -1,0 +1,98 @@
+# ABYSS development toolchain
+
+This setup is intentionally **source-only and v2-scoped**. It does not import or manage the legacy map, terrain, uploaded assets, or production UI. It does not publish anything.
+
+## Pinned tools
+
+- Rojo CLI: 7.8.1
+- StyLua: 2.7.0
+- Luau Language Server: 1.71.0 (CI analysis and optional editor diagnostics)
+- Roblox Studio's built-in MCP server for the connected AI client
+
+Tool versions are pinned in `rokit.toml` and the GitHub Actions workflow. Update them deliberately and verify CI before adopting a new release.
+
+## What the Rojo project manages
+
+`default.project.json` maps only the first isolated ABYSS v2 source slice:
+
+- `ReplicatedStorage/ABYSS_V2/Shared`
+- `ServerScriptService/ABYSS_V2/Vendor`
+- `ServerScriptService/ABYSS_V2/Services`
+- `ServerScriptService/ABYSS_V2/Main`
+- `StarterPlayer/StarterPlayerScripts/ABYSS_V2/Main`
+
+The server and client bootstrap scripts are deliberately created with `Disabled = true`. Claude must inspect and test the v2 hierarchy before enabling them.
+
+Every mapped service/folder has `$ignoreUnknownInstances: false`. This is a critical safety setting: Rojo should preserve unrelated existing instances rather than treating this source-only project as the owner of the entire game. The project is restricted to place ID `133167205383260` through both `placeId` and `servePlaceIds`.
+
+**Do not change this into a full-place Rojo project without a separate migration plan. Do not add Workspace, Terrain, Lobby, Lighting, StarterGui, or legacy objects to this mapping unless intentionally scoped and reviewed.**
+
+## Windows setup (one time)
+
+1. Install Rokit from its official releases: https://github.com/rojo-rbx/rokit/releases
+2. Open PowerShell in the ABYSS repository folder and run `rokit self-install` if the installer did not already do so.
+3. Run `rokit install` from the repository root. It installs the pinned Rojo and StyLua versions from `rokit.toml`.
+4. Install the Rojo Studio plugin: `rojo plugin install`.
+5. Install the VS Code extensions:
+   - Rojo: `rojo-rbx.vscode-rojo`
+   - Luau Language Server: `JohnnyMorganz.luau-lsp`
+6. Open the repository folder in VS Code.
+
+The official Rojo installation guidance and Rokit setup are linked below.
+
+## Safe first connection
+
+1. Ensure only Claude is writing to Roblox Studio. Do not connect ChatGPT, Gemini, or another editor/agent as a second Studio writer.
+2. Open the ABYSS place and verify the PlaceId is `133167205383260`.
+3. Save a local backup copy before syncing.
+4. In a PowerShell terminal at the repository root, run `rojo serve default.project.json`.
+5. In Roblox Studio, open the Rojo plugin and connect to the local server.
+6. Inspect the Explorer tree. Confirm only the listed `ABYSS_V2` folders/scripts are added or updated.
+7. Confirm the server and client bootstrap scripts remain disabled. Do not enable either until Claude has validated all dependencies and is ready to run the isolated v2 test.
+8. Only then may Claude make a deliberate Play-mode test and inspect Output.
+
+Stop immediately if Rojo reports a PlaceId mismatch, if the mapped paths differ from this document, or if unrelated instances are being removed or modified. Do not publish or upload with Rojo.
+
+## Roblox Studio MCP
+
+The preferred route is Roblox Studio's **built-in MCP server**, rather than the older standalone/community MCP server where both would overlap.
+
+In Roblox Studio:
+1. Open Assistant.
+2. Open Assistant settings / Manage MCP Servers.
+3. Enable **Studio as MCP server**.
+4. Use Quick Connect for Claude Desktop if supported by the installed Claude version, or follow the current official JSON configuration shown by Studio.
+5. Restart Claude Desktop if required.
+6. Ask Claude to list open Studio windows and verify the exact ABYSS place before making changes.
+
+Keep the existing Blender MCP configuration separate. Do not delete the old MCP entry until the built-in Studio MCP connection is proven working in Claude.
+
+## VS Code Luau Language Server
+
+The workspace settings in `.vscode/settings.json` point the Luau LSP at this Rojo project. Open the repository root, not a subfolder, so `default.project.json` and the sourcemap can be found.
+
+The GitHub Actions workflow runs Luau LSP analysis with Roblox platform types and a Rojo sourcemap. This is static analysis, not a substitute for Studio Play tests.
+
+## Useful commands
+
+```powershell
+rokit install
+rojo --version
+stylua --version
+rojo build default.project.json --output .\build\ABYSS_V2_SourceOnly.rbxlx
+rojo sourcemap default.project.json --output .\sourcemap.json
+rojo serve default.project.json
+```
+
+The source-only build is a validation artifact and is **not** a replacement for the actual ABYSS place. Do not open it and publish it as the game.
+
+## References
+
+- Roblox Studio MCP: https://create.roblox.com/docs/studio/mcp
+- Roblox AI on Roblox: https://create.roblox.com/docs/ai/accelerated-workflows
+- Roblox Rojo guide: https://create.roblox.com/docs/projects/rojo
+- Rojo project format: https://rojo.space/docs/v7/project-format/
+- Rojo install: https://rojo.space/docs/getting-started/installation/
+- Rokit: https://github.com/rojo-rbx/rokit
+- Luau LSP: https://github.com/JohnnyMorganz/luau-lsp
+- Luau LSP Studio companion: https://create.roblox.com/store/asset/10913122509
