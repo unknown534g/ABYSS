@@ -17,6 +17,13 @@ Status: [ ] not started; [~] in progress or not fully verified; [x] implemented 
 - [ ] Verify inventory snapshot round-trip with an observable non-default value or server/client test signal.
 - [ ] Confirm the current code baseline and record exact script sources.
 - [ ] Establish a reliable local source/Git workflow after confirming Roblox export/sync method.
+- [x] Add a place-scoped Rojo 7.8.1 manifest for the v2 source slice, restricted to PlaceId 133167205383260.
+- [x] Make every mapped Rojo container preserve unknown Studio instances; add automated guard tests and keep v2 bootstraps disabled by default.
+- [x] Pin Rojo 7.8.1 and StyLua 2.7.0 with Rokit; add VS Code Rojo/Luau LSP workspace recommendations.
+- [x] Add CI validation for Python contracts, StyLua, Rojo build/sourcemap, and Luau LSP analysis; latest run 50643388441 passed.
+- [ ] Install Rokit on the owner's Windows PC, run `rokit install`, install the Rojo Studio plugin, and install the recommended VS Code extensions.
+- [ ] Enable and verify Roblox Studio's built-in MCP Quick Connect with Claude Desktop without deleting the existing working MCP connection.
+- [ ] First local Rojo sync: back up the place, verify the exact PlaceId, inspect Explorer, and confirm old map/scripts/backups remain untouched before enabling either disabled v2 bootstrap.
 
 ## Phase 1: art direction and visual rebuild (highest priority)
 
