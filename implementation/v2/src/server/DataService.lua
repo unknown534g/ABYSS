@@ -43,6 +43,7 @@ local profiles: {[number]: PlayerData} = {}
 local dirty: {[number]: boolean} = {}
 local generations: {[number]: number} = {}
 local sessionTokens: {[number]: string} = {}
+local lastHeartbeatAt: {[number]: number} = {}
 local sessionLost: {[number]: boolean} = {}
 local profileClosing: {[number]: boolean} = {}
 local saving: {[number]: boolean} = {}
@@ -231,6 +232,7 @@ function DataService:Load(player: Player): boolean
     dirty[userId] = false
     generations[userId] = 0
     sessionTokens[userId] = token
+    lastHeartbeatAt[userId] = os.time()
     sessionLost[userId] = nil
     profileClosing[userId] = nil
     return true
@@ -247,7 +249,7 @@ end
 function DataService:GrantCapture(player: Player, creatureId: string, coins: number): (boolean, string?)
     local userId = player.UserId
     local profile = profiles[userId]
-    if sessionLost[userId] then
+    if self:HasLostSession(player) then
         return false, "Your data session expired. Please rejoin."
     end
     if profileClosing[userId] then
@@ -352,10 +354,14 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
         dirty[userId] = nil
         generations[userId] = nil
         sessionTokens[userId] = nil
+        lastHeartbeatAt[userId] = nil
         sessionLost[userId] = nil
         profileClosing[userId] = nil
-    elseif saved and (generations[userId] or 0) == generationAtStart then
-        dirty[userId] = false
+    elseif saved then
+        lastHeartbeatAt[userId] = os.time()
+        if (generations[userId] or 0) == generationAtStart then
+            dirty[userId] = false
+        end
     end
 
     saving[userId] = nil
@@ -371,7 +377,18 @@ function DataService:IsLoaded(player: Player): boolean
 end
 
 function DataService:HasLostSession(player: Player): boolean
-    return sessionLost[player.UserId] == true
+    local userId = player.UserId
+    if sessionLost[userId] then
+        return true
+    end
+
+    local lastHeartbeat = lastHeartbeatAt[userId]
+    if not lastHeartbeat or os.time() - lastHeartbeat >= Config.Saving.SessionLockTimeout then
+        sessionLost[userId] = true
+        return true
+    end
+
+    return false
 end
 
 function DataService:Release(player: Player): boolean
