@@ -5,23 +5,34 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local root = ReplicatedStorage:FindFirstChild("ABYSS_V2")
+if root and not root:IsA("Folder") then
+    error("[ABYSS] ReplicatedStorage.ABYSS_V2 exists but is not a Folder.")
+end
 if not root then
-    root = Instance.new("Folder")
-    root.Name = "ABYSS_V2"
-    root.Parent = ReplicatedStorage
+    local newRoot = Instance.new("Folder")
+    newRoot.Name = "ABYSS_V2"
+    newRoot.Parent = ReplicatedStorage
+    root = newRoot
 end
 
 local remotes = root:FindFirstChild("Remotes")
+if remotes and not remotes:IsA("Folder") then
+    error("[ABYSS] ABYSS_V2.Remotes exists but is not a Folder.")
+end
 if not remotes then
-    remotes = Instance.new("Folder")
-    remotes.Name = "Remotes"
-    remotes.Parent = root
+    local newRemotes = Instance.new("Folder")
+    newRemotes.Name = "Remotes"
+    newRemotes.Parent = root
+    remotes = newRemotes
 end
 
 local function ensureRemote(name: string): RemoteEvent
     local existing = remotes:FindFirstChild(name)
-    if existing and existing:IsA("RemoteEvent") then
-        return existing
+    if existing then
+        if existing:IsA("RemoteEvent") then
+            return existing
+        end
+        error(("[ABYSS] ABYSS_V2.Remotes.%s exists but is not a RemoteEvent."):format(name))
     end
     local remote = Instance.new("RemoteEvent")
     remote.Name = name
@@ -88,12 +99,11 @@ snapshotRemote.OnServerEvent:Connect(function(player)
 end)
 
 Players.PlayerRemoving:Connect(function(player)
-    local saved = DataService:Save(player)
-    if not saved then
-        warn(("[ABYSS] CRITICAL: final data save failed for %s (%d). Profile will be released from this server."):format(player.Name, player.UserId))
-    end
     CaptureService:ForgetPlayer(player)
-    DataService:Release(player)
+    local released = DataService:Release(player)
+    if not released then
+        warn(("[ABYSS] CRITICAL: final save/session release failed for %s (%d). Local profile retained; its lease will expire after the configured timeout."):format(player.Name, player.UserId))
+    end
     loading[player.UserId] = nil
     snapshotRequestAt[player.UserId] = nil
 end)
@@ -121,7 +131,10 @@ game:BindToClose(function()
     for _, player in ipairs(players) do
         local targetPlayer = player
         task.spawn(function()
-            DataService:Save(targetPlayer)
+            local released = DataService:Release(targetPlayer)
+            if not released then
+                warn(("[ABYSS] CRITICAL: shutdown save/session release failed for %s (%d)."):format(targetPlayer.Name, targetPlayer.UserId))
+            end
             remaining -= 1
         end)
     end
