@@ -14,6 +14,8 @@ Scope: static source inspection plus GitHub CI logs where available. No Roblox S
 - Added profile schema checks before reconciliation, numeric bounds, known creature IDs, duplicate UID handling, and safe profile cloning.
 - Added protected session-load error handling, profile ownership checks, session-end cleanup, and a kick when ProfileStore reports that a live player's session has ended unexpectedly.
 - Added capture range, line-of-sight, living-character, tag, per-player cooldown, per-creature lock, and prompt/model cleanup checks.
+- Added protected capture feedback sending so disconnect-time client delivery errors do not interrupt cleanup.
+- Added the server-owned weighted spawn manager and fresh-instance respawn flow.
 - Added a server-owned creature population service with zone-weighted selection, one active creature per tagged spawn point, template validation, fresh-instance respawn, and teardown cleanup.
 - Changed successful capture to consume the spawned model instead of re-enabling one static creature instance.
 - Improved the temporary HUD's viewport scaling and toast timer behavior.
