@@ -14,6 +14,8 @@ Scope: static source inspection plus GitHub CI logs where available. No Roblox S
 - Added profile schema checks before reconciliation, numeric bounds, known creature IDs, duplicate UID handling, and safe profile cloning.
 - Added protected session-load error handling, profile ownership checks, session-end cleanup, and a kick when ProfileStore reports that a live player's session has ended unexpectedly.
 - Added capture range, line-of-sight, living-character, tag, per-player cooldown, per-creature lock, and prompt/model cleanup checks.
+- Added a server-owned creature population service with zone-weighted selection, one active creature per tagged spawn point, template validation, fresh-instance respawn, and teardown cleanup.
+- Changed successful capture to consume the spawned model instead of re-enabling one static creature instance.
 - Improved the temporary HUD's viewport scaling and toast timer behavior.
 - Added Python source-contract tests and a GitHub Actions workflow for source checks.
 - Added a Gemini PR review workflow that skips cleanly when the credential is missing. The review step remains skipped until `GEMINI_API_KEY` is configured.
@@ -54,13 +56,13 @@ A model must have its catalog CreatureId and BasePart before the `ABYSS_CaptureC
 
 **Required before production spawning:** make the spawn manager construct, position, configure, then tag models, and test tag removal/re-addition.
 
-### Medium: capture success re-enables the same model
+### Medium: spawn manager needs runtime verification with real models
 
-File: `src/server/CaptureService.lua`
+File: `src/server/CreatureSpawnService.lua`
 
-The prototype disables the prompt and re-enables it after a delay. This proves an interaction loop but is not a production creature population system and could allow repeat farming from a static test model.
+The code now clones catalog templates from `ServerStorage/ABYSS_V2/Creatures`, selects by zone and configured SpawnWeight, and registers one active model per tagged spawn point. Successful captures consume the current model and its spawn point schedules a fresh instance.
 
-**Required before economy launch:** replace this with a server-owned spawn/population system that owns spawn caps, despawn behavior, and respawn scheduling.
+**Required before economy launch:** build actual creature models, add correctly placed spawn points, then test weighted selection, missing templates, tag removal, simultaneous captures, despawns, respawn timing, and server shutdown in Studio.
 
 ### Low: temporary HUD is not the final simulator UI
 
