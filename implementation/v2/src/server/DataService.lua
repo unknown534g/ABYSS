@@ -342,10 +342,27 @@ function DataService:IsDirty(player: Player): boolean
     return dirty[player.UserId] == true
 end
 
+function DataService:IsLoaded(player: Player): boolean
+    return profiles[player.UserId] ~= nil and sessionTokens[player.UserId] ~= nil
+end
+
 function DataService:Release(player: Player): boolean
     -- Persist the final snapshot and clear the lease atomically. On failure,
-    -- retain the local profile and lock token rather than pretending release succeeded.
-    return self:Save(player, true)
+    -- retain the local profile and retry while this server is still alive.
+    local released = self:Save(player, true)
+    if not released then
+        task.spawn(function()
+            for attempt = 1, Config.Saving.ReleaseRetryCount do
+                task.wait(Config.Saving.ReleaseRetryDelay * attempt)
+                if self:Save(player, true) then
+                    return
+                end
+            end
+            warn(("[ABYSS] Final save retries exhausted for %s (%d); the session lease will expire naturally.")
+                :format(player.Name, player.UserId))
+        end)
+    end
+    return released
 end
 
 return DataService
