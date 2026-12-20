@@ -166,3 +166,8 @@ The owner has explicitly rejected the current Lobby and Shallows map. They are N
 - Capture actual Roblox Play-mode screenshots at normal player scale. A screenshot from Blender alone, a Studio hierarchy listing, or a distant aerial-only view is not sufficient proof of quality.
 - The loading screen must lead into the new Hub. It must not reveal or spawn players into the rejected legacy Lobby.
 - Do not stop all development to wait for aesthetic approval of every asset. Build the new world autonomously, run visual and gameplay checks, and present representative evidence at meaningful milestones. Only destructive cleanup of the legacy map, publishing, or irreversible external actions require explicit approval.
+
+
+## Owner override — Hub design (2026-12-20)
+
+For the current Hub, follow `MODERN_SIMULATOR_VISUAL_SPEC.md`. The owner rejects portal pads, portal arches, six-portal rings, and generic 2019 simulator lobbies. Use a connected modern simulator town with custom buildings and physical zone routes. This overrides earlier references in this guide to portal architecture for the Hub. Pet Simulator 99 is a broad quality benchmark only; do not copy its map, assets, branding, or UI.
