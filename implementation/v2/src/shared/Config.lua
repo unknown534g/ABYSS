@@ -26,6 +26,7 @@ local Config = {
         RetryCount = 3,
         RetryDelay = 2,
         SessionLockTimeout = 300,
+        SessionLockSafetyMargin = 30,
         ReleaseRetryCount = 3,
         ReleaseRetryDelay = 5,
     },
@@ -40,5 +41,8 @@ assert(Config.Profile.MaxCoins > 0, "MaxCoins must be positive")
 assert(Config.Saving.AutosaveInterval > 0, "AutosaveInterval must be positive")
 assert(Config.Saving.SessionLockTimeout >= Config.Saving.AutosaveInterval * 3,
     "SessionLockTimeout must be at least three autosave intervals")
+assert(Config.Saving.SessionLockSafetyMargin > 0
+    and Config.Saving.SessionLockSafetyMargin < Config.Saving.SessionLockTimeout,
+    "SessionLockSafetyMargin must be positive and smaller than SessionLockTimeout")
 
 return table.freeze(Config)
