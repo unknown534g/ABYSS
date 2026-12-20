@@ -24,6 +24,9 @@ class ConfigurationTests(unittest.TestCase):
         autosave = int(re.search(r"AutosaveInterval\s*=\s*(\d+)", config).group(1))
         timeout = int(re.search(r"SessionLockTimeout\s*=\s*(\d+)", config).group(1))
         self.assertGreaterEqual(timeout, autosave * 3)
+        margin = int(re.search(r"SessionLockSafetyMargin\\s*=\\s*(\\d+)", config).group(1))
+        self.assertGreater(margin, 0)
+        self.assertLess(margin, timeout)
 
     def test_profile_limits_are_positive(self) -> None:
         config = read("implementation/v2/src/shared/Config.lua")
@@ -68,6 +71,7 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertIn("SessionLockTimeout", source)
         self.assertIn("existing.SessionLock.Token ~= token", source)
         self.assertIn("profileOwners[userId] == player", source)
+        self.assertIn("profileOwners[userId] ~= player", source)
         self.assertIn("function DataService:IsClosing", source)
         self.assertIn("existing.SessionLock.LastHeartbeat = now", source)
         self.assertNotIn("store:GetAsync", source)
@@ -83,7 +87,7 @@ class PersistenceSafetyTests(unittest.TestCase):
     def test_lease_expiry_blocks_rewards_and_is_detected(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
         self.assertIn("function DataService:HasLostSession", source)
-        self.assertIn("os.time() - lastHeartbeat >= Config.Saving.SessionLockTimeout", source)
+        self.assertIn("SessionLockTimeout - Config.Saving.SessionLockSafetyMargin", source)
         self.assertIn('Your data session expired. Please rejoin.', source)
         self.assertIn("sessionLost[userId] = true", source)
 
