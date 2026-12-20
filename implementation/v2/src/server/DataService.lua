@@ -332,17 +332,10 @@ function DataService:Release(player: Player): boolean
         return false
     end
 
+    -- ProfileStore:EndSession() immediately marks/releases the session and
+    -- schedules its save internally; the library owns its retry and shutdown flow.
     profileClosing[userId] = true
-    local function endProfileSession(target: any): ()
-        target:EndSession()
-    end
-    local ok, endError = pcall(endProfileSession, profile)
-    if not ok then
-        profileClosing[userId] = nil
-        warn(("[ABYSS] ProfileStore EndSession failed for %s (%d): %s")
-            :format(player.Name, userId, tostring(endError)))
-        return false
-    end
+    profile:EndSession()
 
     profiles[userId] = nil
     profileOwners[userId] = nil
