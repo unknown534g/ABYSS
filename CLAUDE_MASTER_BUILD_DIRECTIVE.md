@@ -39,6 +39,7 @@ Read the current versions from the repository before editing:
 - `SIMULATOR_UI_SPEC.md`
 - `LOADING_SCREEN_SPEC.md`
 - `WORLD_REBUILD_SPEC.md`
+- `CREATURE_ROSTER.md`
 - `MONETIZATION_SPEC.md`
 - `DEVELOPMENT_TOOLCHAIN.md`
 - `default.project.json`
@@ -210,3 +211,32 @@ Never claim perfection or completion without evidence.
 ## Start now
 
 Read the current documents, inspect the real files and tools, verify the newly created loading screen without rebuilding it, and verify ArtKit_v2 without rebuilding valid existing assets. Then begin the full new Hub and six-stage world rebuild from `WORLD_REBUILD_SPEC.md`. Do not spend the session on another plan or on polishing the rejected old Lobby/map. Build ABYSS rather than describing it.
+
+
+## Latest source-only work prepared before this session (2026-12-20)
+
+Before writing or rebuilding anything, fetch the latest `feature/v2-vertical-slice` branch and inspect its current head. Do not rely on an older local clone or this document's historic commit references.
+
+The current source additions to verify are:
+
+- `implementation/v2/src/server/CreatureSpawnService.lua`: server-owned zone population, one creature per tagged point, weighted catalog selection, ServerStorage templates, fresh-instance respawn.
+- `implementation/v2/src/shared/CreatureCatalog.lua`: 24 catalog entries, four per zone, with Zone, Rarity, CatchChance, Coins, and SpawnWeight.
+- `CREATURE_ROSTER.md`: visual silhouettes, habits, habitats, and original design direction for all 24 creatures.
+- `implementation/v2/src/shared/Config.lua` / `DataService.lua`: ProfileStore.Mock is the default in all environments. Live DataStore access is denied unless an explicit dedicated non-production test PlaceId is allowlisted; production PlaceId is rejected.
+- `tests/test_v2_source_contract.py`: checks the 24-entry catalog, spawn service, place allowlist, and isolated Rojo mapping.
+- `RUSHERAI_BACKEND_REVIEW_PACKET.md`: source snapshot for independent review. RusherAI previously returned a high-load message; no external model review has been received yet.
+
+### Immediate execution checklist
+
+1. Confirm the local repository branch is `feature/v2-vertical-slice` and pull the latest remote changes. Preserve any uncommitted local work first; do not overwrite it.
+2. Check the latest GitHub Actions source-check conclusion for the exact current HEAD. If it is pending or failing, run the same tests locally and fix actual errors before integration. Do not call it green until the current head is green.
+3. Inspect the new DataService persistence guard, 24-creature catalog, CreatureSpawnService, CaptureService consumption/respawn, Main bootstrap, and Rojo mapping. Do not recreate any of these systems if they are already correct.
+4. Integrate `CreatureSpawnService` into the exact isolated v2 Services folder if it is missing. Keep both v2 bootstraps disabled until dependencies and the place ID are verified.
+5. Produce actual creature templates for the new world. Each Model belongs in `ServerStorage/ABYSS_V2/Creatures`, named exactly by CreatureId. Build them in Blender with unique silhouettes and efficient geometry; no primitive placeholders as final art.
+6. Build walkable spawn markers tagged `ABYSS_CreatureSpawnPoint` with exact `Zone` attributes. Test one starter-zone marker and one model first; expand only after Play mode proves fresh-instance respawn works.
+7. Verify ArtKit_v2 on disk and reuse it; finish pending renders instead of rebuilding valid work.
+8. Build the new Hub and six worlds in `Workspace/ABYSS_V2_World`, using `WORLD_REBUILD_SPEC.md` and the established cartoon low-poly art standard. The legacy Lobby/Prototype_Shallows are rejected and must remain untouched.
+9. Keep going through actual world and gameplay implementation. Do not stop after documentation, source sync, or one test creature. Save checkpoints and update handoff.
+10. If Studio has the Playtest Agent Beta, use it for bounded smoke tests only; Claude remains the only live Studio writer.
+
+**Do not publish, spend Robux, upload paid products, configure live monetization, delete backups, or use live player DataStores.** Ordinary development remains reversible and isolated.
