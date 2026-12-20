@@ -121,6 +121,10 @@ class CreatureCatalogTests(unittest.TestCase):
             self.assertLessEqual(float(chance.group(1)), 1.0, key)
             self.assertGreaterEqual(int(coins.group(1)), 0, key)
 
+            spawn_weight = re.search(r"SpawnWeight\\s*=\\s*([0-9.]+)", body)
+            self.assertIsNotNone(spawn_weight, key)
+            self.assertGreater(float(spawn_weight.group(1)), 0.0, key)
+
         self.assertIn("table.freeze(definition)", source)
         self.assertIn("return table.freeze(definitions)", source)
 
@@ -236,6 +240,48 @@ class CaptureSecurityTests(unittest.TestCase):
         self.assertIn("not DataService:IsLoaded(player)", source)
         self.assertIn("or DataService:IsClosing(player)", source)
         self.assertIn("or DataService:HasLostSession(player)", source)
+
+
+class CreatureSpawnTests(unittest.TestCase):
+    def test_spawn_service_uses_server_templates_and_weighted_zone_pools(self) -> None:
+        source = read("implementation/v2/src/server/CreatureSpawnService.lua")
+        for required in (
+            "ServerStorage",
+            "Config.Spawn.PointTag",
+            "Config.Capture.CreatureTag",
+            "Config.Spawn.TemplateFolderName",
+            "definition.SpawnWeight",
+            "chooseCreature(slot.Zone)",
+            "entry.Template:Clone()",
+            'clone:SetAttribute("CreatureId"',
+            'clone:SetAttribute("Zone"',
+            "CollectionService:AddTag(clone, CREATURE_TAG)",
+        ):
+            self.assertIn(required, source)
+
+    def test_each_spawn_point_has_one_active_creature_and_respawn_is_cancelable(self) -> None:
+        source = read("implementation/v2/src/server/CreatureSpawnService.lua")
+        self.assertIn("slotsByPoint[point] then", source)
+        self.assertIn("slot.ActiveModel ~= nil", source)
+        self.assertIn("slot.RespawnToken += 1", source)
+        self.assertIn("slot.RespawnToken == token", source)
+        self.assertIn("GetInstanceRemovedSignal(SPAWN_TAG)", source)
+
+    def test_successful_capture_consumes_the_creature_for_a_fresh_respawn(self) -> None:
+        capture = read("implementation/v2/src/server/CaptureService.lua")
+        self.assertIn("model:Destroy()", capture)
+        self.assertNotIn("CreatureRespawnDelay", capture)
+        main = read("implementation/v2/src/server/Main.server.lua")
+        self.assertIn('require(services:WaitForChild("CreatureSpawnService"))', main)
+        self.assertIn("CreatureSpawnService:Start()", main)
+
+    def test_spawn_service_is_in_the_isolated_rojo_mapping(self) -> None:
+        project = json.loads(read("default.project.json"))
+        services = project["tree"]["ServerScriptService"]["ABYSS_V2"]["Services"]
+        self.assertEqual(
+            services["CreatureSpawnService"]["$path"],
+            "implementation/v2/src/server/CreatureSpawnService.lua",
+        )
 
 
 class ProductContractTests(unittest.TestCase):
