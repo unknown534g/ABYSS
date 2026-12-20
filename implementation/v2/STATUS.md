@@ -14,25 +14,33 @@ Updated: 2026-12-20
 - Studio defaults to ProfileStore.Mock. Real persistence is only enabled by setting `UseMockDataStoreInStudio = false` in a separate test place.
 - Temporary responsive functional HUD with stale-toast timer protection.
 - Python source-contract tests and GitHub Actions source-check workflow.
-- Gemini review workflow now skips cleanly when the required API credential is absent; the review itself has not run because `GEMINI_API_KEY` is not configured.
+
+## Latest automated verification
+
+- Commit tested: `d87971c36e30da889c10d40ac3ea2cdb0292c5fd`.
+- GitHub Actions run [50560226965](https://github.com/unknown534g/ABYSS/actions/runs/50560226965): **success**.
+- The `source-contract` job passed all Python source-contract tests.
+- StyLua parse/format verification passed.
+- Gemini Review workflow [50560226923](https://github.com/unknown534g/ABYSS/actions/runs/50560226923) completed successfully as a workflow, but the actual `Run Gemini code review` step was **skipped** because `GEMINI_API_KEY` is not configured. This is not an independent Gemini review.
+- No Luau strict type analysis or Roblox Studio runtime test has been performed.
 
 ## Not verified
 
 - No source file has been installed into Roblox Studio by this branch.
-- No Luau strict type analysis has been run.
-- The latest source-contract CI run on the prior ProfileStore adapter revision failed because a test still referenced the old custom-lock schema expression. That assertion was updated for ProfileStore, and a final CI rerun on the newest commit has not yet been observed.
 - No Roblox Play-mode test, multiplayer test, or real DataStore persistence test has been run.
 - No independent Gemini review has been completed.
+- The local ArtKit_v2 project, ten FBX exports, and pending renders still need direct on-disk verification by Claude.
 - No final map, approved art, finished simulator navigation rail, full collection UI, hoverboard system, upgrades, quests, trading, Gamepasses, or 24-creature content set has been implemented in this slice.
 
 ## Not launch-ready
 
-The ProfileStore dependency is pinned and included with its license, but the ABYSS integration adapter still needs Studio and separate-test-place verification. The default Studio mock is intentionally non-persistent. Keep the isolated test DataStore name. The functional HUD and ProximityPrompt are placeholders.
+The source checks passing does not mean the Roblox game is integrated or launch-ready. The ProfileStore adapter still needs Studio and separate-test-place verification. The default Studio mock is intentionally non-persistent. Keep the isolated test DataStore name. The functional HUD and ProximityPrompt are placeholders.
 
 ## Next gates
 
-1. Confirm green source-contract and StyLua checks on the latest commit.
-2. Complete Gemini's independent review once a supported API credential is configured.
-3. Have Claude integrate only into isolated v2 folders in Studio, preserving the existing map and backups.
-4. Run Play-mode functional, multiplayer, and separate-test-place persistence tests.
-5. Continue the art-first side-by-side hub/Shallows prototype. Do not upload assets or replace the old map without owner approval.
+1. Have Claude resume from `CURRENT_HANDOFF.md` and `TASKS.md`; first verify the existing ArtKit_v2 files rather than rebuilding them.
+2. Finish close-up multi-angle ArtKit_v2 renders and a readable contact sheet; keep v1 intact.
+3. Build the new hub and Shallows side-by-side with existing maps, using the accepted cartoon low-poly direction and actual custom assets.
+4. Integrate and Play-test the first capture slice in isolated v2 folders.
+5. Continue through hoverboards, the left-side simulator UI, the remaining zones, creatures, progression, quests, persistence, multiplayer, and mobile support.
+6. Do not upload assets, replace old maps, delete backups, configure paid products, spend Robux, or publish without explicit owner approval.
