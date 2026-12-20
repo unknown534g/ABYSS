@@ -21,11 +21,21 @@ local Config = {
 
     Capture = {
         PromptName = "ABYSS_CapturePrompt",
+        CreatureTag = "ABYSS_CaptureCreature",
         PromptActionText = "Capture",
         HoldDuration = 0.35,
         MaxDistance = 14,
         PlayerCooldown = 1.25,
-        CreatureRespawnDelay = 12,
+    },
+
+    Spawn = {
+        PointTag = "ABYSS_CreatureSpawnPoint",
+        TemplateFolderName = "Creatures",
+        RuntimeFolderName = "RuntimeCreatures",
+        DefaultRespawnSeconds = 12,
+        MinimumRespawnSeconds = 3,
+        MaximumRespawnSeconds = 600,
+        GroundClearance = 0.15,
     },
 
     Saving = {
@@ -37,6 +47,7 @@ local Config = {
 table.freeze(Config.Profile)
 table.freeze(Config.Persistence)
 table.freeze(Config.Capture)
+table.freeze(Config.Spawn)
 table.freeze(Config.Saving)
 
 assert(Config.Persistence.AllowLiveDataStore == false
@@ -44,6 +55,13 @@ assert(Config.Persistence.AllowLiveDataStore == false
     "AllowLiveDataStore must be a boolean")
 assert(Config.Persistence.LiveDataStorePlaceId >= 0,
     "LiveDataStorePlaceId cannot be negative")
+assert(Config.Spawn.MinimumRespawnSeconds > 0, "MinimumRespawnSeconds must be positive")
+assert(Config.Spawn.MaximumRespawnSeconds >= Config.Spawn.MinimumRespawnSeconds,
+    "MaximumRespawnSeconds must be at least the minimum")
+assert(Config.Spawn.DefaultRespawnSeconds >= Config.Spawn.MinimumRespawnSeconds
+    and Config.Spawn.DefaultRespawnSeconds <= Config.Spawn.MaximumRespawnSeconds,
+    "DefaultRespawnSeconds must be within the configured range")
+assert(Config.Spawn.GroundClearance >= 0, "GroundClearance cannot be negative")
 assert(Config.Profile.MaxCreatures > 0, "MaxCreatures must be positive")
 assert(Config.Profile.MaxCoins > 0, "MaxCoins must be positive")
 assert(Config.Saving.AutosaveInterval > 0, "AutosaveInterval must be positive")
