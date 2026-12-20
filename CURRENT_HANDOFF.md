@@ -8,11 +8,13 @@
 
 ## Immediate checkpoint
 
-Claude's five-hour usage limit has now run out. An earlier notice said it resets at 5:20 AM. Check the current Claude interface for the actual reset/availability. Do not assume it has reset.
+Claude's usage limit ran out during the latest session. Check Claude's own interface for current availability; do not assume a reset time.
 
-**Most recent local work:** Claude reports it created ArtKit_v2 in Blender, saved ArtKit_v2.blend, and exported ten FBX files. It was about to render each mesh from front, side, and three-quarter views and create a full-kit contact sheet when its usage limit ran out. Render completion is unconfirmed.
+**Latest reported local work:** Claude created a custom ABYSS join/loading screen. The owner reported that the screenshot was captured mid-fade, so the legacy Lobby was visible through the loading screen. The early loading frame and final transition are not yet visually verified. Claude had not built or shown the replacement Hub, new Shallows, or the other stages before the usage interruption.
 
-**Do not rebuild ArtKit_v2.** Resume by verifying the existing .blend and FBX files, finish the pending renders, and show the visual results to the owner.
+**Important:** The old Lobby and old Prototype_Shallows are explicitly rejected and are NOT the final game map. Their remaining unchanged is expected only because the new world has not yet been built. Do not polish, reuse, or extend them. Keep them intact as rollback/reference only.
+
+ArtKit_v2 was previously reported as saved with ten FBX exports; exact files and renders still require direct verification. Do not rebuild valid v2 assets.
 
 ## Required documents on resume
 
@@ -181,3 +183,27 @@ These define walking/hoverboard traversal and the left-side menu/Gamepasses/Hove
 
 ### Next ChatGPT action
 When Claude returns with ArtKit_v2 renders, inspect the screenshots/paths and review the quality against STYLE_GUIDE.md. Keep the build order: ArtKit preview -> owner review -> Shallows_v2 -> hoverboard prototype and simulator UI in Roblox -> new hub -> full game systems. Do not claim to control Claude's usage limit or local MCP session.
+
+
+## Latest owner directive — complete replacement world (highest priority)
+
+The owner explicitly clarified that the current map is NOT the map ABYSS will use. This overrides older handoff language that could be interpreted as merely polishing the old Lobby or waiting for approval before beginning the new stage construction.
+
+- Treat `Workspace.Lobby` and `Workspace.Prototype_Shallows` as deprecated legacy prototypes, not final content.
+- Do not copy their layout, geometry, composition, portal placement, or design language.
+- Create a completely new world under `Workspace.ABYSS_V2_World` (or a documented equivalent): a new Hub/Lobby plus all six stages described in `WORLD_REBUILD_SPEC.md`.
+- Build the new Hub as the intended v2 default spawn destination and make the loading screen transition into it.
+- Build all six stages: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Each needs its own recognizable layout, landmark, routes, creature habitats, quest/objective area, and exit/return route.
+- The world must be colorful, high-quality cartoon low-poly, handcrafted, detailed, and readable. No primitive blockout or recolored old map as final.
+- Continue autonomously through the build. Show actual in-game screenshots and Play-test results at meaningful milestones. Do not ask for approval after every normal reversible step.
+- Preserve the old hierarchy and backups; do not delete legacy content or publish without explicit approval.
+
+### Exact next session sequence
+
+1. Reopen the latest project state and confirm the correct Roblox place and current branch.
+2. Confirm the loading screen files exist, save them, and do one short Play test: capture the early fully opaque screen, then the finished fade into the new Hub once it exists. Do not spend the full session redesigning a loading screen that is already built.
+3. Verify ArtKit_v2 files/exports and finish any missing close-up renders. Reuse valid existing assets.
+4. Immediately start the new Hub and new Shallows in `ABYSS_V2_World`, using the full requirements in `WORLD_REBUILD_SPEC.md`. Do not wait for an owner preview before beginning this construction.
+5. Establish the final quality bar with actual Roblox player-scale views, then build Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Do not stop after the Hub or Shallows prototype.
+6. Connect the six gates, stage progression, spawn/return behavior, and hoverboard-friendly routes.
+7. Update this handoff with exact completed Studio instances, saved files, screenshots, and tests. Clearly state what remains.
