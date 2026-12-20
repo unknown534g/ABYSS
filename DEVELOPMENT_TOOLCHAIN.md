@@ -29,10 +29,11 @@ Every mapped level has `$ignoreUnknownInstances: true`. This is a critical safet
 
 ## Windows setup (one time)
 
-1. Install Rokit from its official releases: https://github.com/rojo-rbx/rokit/releases
-2. Open PowerShell in the ABYSS repository folder and run `rokit self-install` if the installer did not already do so.
-3. Run `rokit install` from the repository root. It installs the pinned Rojo and StyLua versions from `rokit.toml`.
-4. Install the Rojo Studio plugin: `rojo plugin install`.
+1. In PowerShell, run the official Windows installer from the Rokit project: `Invoke-RestMethod https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.ps1 | Invoke-Expression` (official source: https://github.com/rojo-rbx/rokit).
+2. Close and reopen PowerShell so the updated PATH is loaded. Check `rokit --version`.
+3. Open PowerShell in the ABYSS repository root and run `rokit install`. It installs the pinned Rojo and StyLua versions from `rokit.toml`.
+4. Run `rojo --version` and `stylua --version` to confirm the pinned versions.
+5. Install the Rojo Studio plugin with `rojo plugin install`.
 5. Install the VS Code extensions:
    - Rojo: `rojo-rbx.vscode-rojo`
    - Luau Language Server: `JohnnyMorganz.luau-lsp`
