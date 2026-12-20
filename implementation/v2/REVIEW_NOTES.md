@@ -4,19 +4,19 @@ Reviewer: ChatGPT source review
 Date: 2026-12-20
 Scope: static source inspection plus GitHub CI logs where available. No Roblox Studio runtime or Luau strict type analysis.
 
-## Changes made during the latest pass
+## Latest implementation changes
 
 - Replaced custom hand-written DataStore session locking with the pinned ProfileStore library.
 - Added the upstream ProfileStore ModuleScript at a fixed commit and included its Apache 2.0 license.
-- Configured ProfileStore autosave at 120 seconds and delegated session locking, conflict handling, retry behavior, and shutdown saving to the library.
+- Configured ProfileStore autosave and delegated session locking, conflict handling, retry behavior, and shutdown saving to the library.
 - Made ProfileStore.Mock the default for Studio sessions so ordinary local testing cannot accidentally write to a live DataStore.
 - Kept a separate `ABYSS_V2_PROFILESTORE_TEST_PlayerData` namespace for isolated persistence tests.
-- Added profile schema checks, numeric bounds, known creature IDs, duplicate UID handling, and safe profile cloning.
-- Added profile ownership/session-active checks, session-end cleanup, and a kick when ProfileStore reports that a live player's session has ended externally.
+- Added profile schema checks before reconciliation, numeric bounds, known creature IDs, duplicate UID handling, and safe profile cloning.
+- Added protected session-load error handling, profile ownership checks, session-end cleanup, and a kick when ProfileStore reports that a live player's session has ended unexpectedly.
 - Added capture range, line-of-sight, living-character, tag, per-player cooldown, per-creature lock, and prompt/model cleanup checks.
 - Improved the temporary HUD's viewport scaling and toast timer behavior.
 - Added Python source-contract tests and a GitHub Actions workflow for source checks.
-- Added a Gemini PR review workflow on main. The latest workflow completed successfully but skipped the Gemini review step because `GEMINI_API_KEY` is missing.
+- Added a Gemini PR review workflow that skips cleanly when the credential is missing. The review step remains skipped until `GEMINI_API_KEY` is configured.
 
 ## Current findings and release gates
 
@@ -32,7 +32,7 @@ The adapter now delegates core profile-session behavior to ProfileStore instead 
 
 File: `src/server/DataService.lua`
 
-The adapter accepts current schema, schema 0, and unversioned data after reconciliation. Unsupported intermediate and future schema versions fail closed. There is no generalized migration registry.
+Schema 0 and unversioned profiles can be normalized into the current shape. Unsupported intermediate and future versions fail closed. There is no generalized migration registry.
 
 **Required before a data-shape change:** add a version-by-version migration path and test fixtures for every prior schema.
 
@@ -60,12 +60,12 @@ It is viewport-scaled and protects against stale toast timers, but it does not i
 
 ## Verification record
 
-- Python source-contract CI: passed on the prior custom-lock revision; a fresh run is pending for the ProfileStore refactor.
-- StyLua Luau parse/format verification: passed on the prior source revision; a fresh run is pending.
+- Python source-contract CI: an earlier custom-lock revision passed; the first CI run after the ProfileStore refactor failed on one stale test assertion. The assertion was corrected; the latest commit's run is not yet visible.
+- StyLua parse/format verification: passed on the earlier custom-lock revision; a latest-revision pass is not yet confirmed.
 - Luau strict type analysis: not run.
 - Roblox Studio Play test: not run.
 - DataStore test place / multi-server tests: not run.
-- Gemini independent review: not completed. The GitHub workflow ran but skipped its review step because the repository secret is absent.
+- Gemini independent review: not completed. The workflow skips the review step because the repository secret is absent.
 
 ## Decision
 
