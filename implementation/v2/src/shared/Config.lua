@@ -27,6 +27,8 @@ local Config = {
         RetryCount = 3,
         RetryDelay = 2,
         SessionLockTimeout = 300,
+        ReleaseRetryCount = 3,
+        ReleaseRetryDelay = 5,
     },
 }
 
