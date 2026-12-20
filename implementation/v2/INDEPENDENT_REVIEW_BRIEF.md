@@ -1,23 +1,25 @@
 # Independent code review brief: ABYSS v2 vertical slice
 
-Review the code in this folder as a senior Roblox/Luau engineer. Inspect the complete source and surrounding repository contracts. Do not assume it is running in Studio. Do not rewrite the product design.
+Review the code in this folder as a senior Roblox/Luau engineer. Inspect the complete source, the pinned ProfileStore dependency, and surrounding repository contracts. Do not assume it is running in Studio. Do not rewrite the product design.
 
 ## Files
 
-- src/shared/Config.lua
-- src/shared/CreatureCatalog.lua
-- src/server/DataService.lua
-- src/server/CaptureService.lua
-- src/server/Main.server.lua
-- src/client/Main.client.lua
+- `src/shared/Config.lua`
+- `src/shared/CreatureCatalog.lua`
+- `src/server/DataService.lua`
+- `src/server/CaptureService.lua`
+- `src/server/Main.server.lua`
+- `src/client/Main.client.lua`
+- `vendor/ProfileStore.luau`
+- `vendor/README.md`
 
 ## Highest-priority review areas
 
 1. Luau syntax, strict typing, Roblox API correctness, and lifecycle behavior.
-2. DataStore UpdateAsync callback purity/retries and custom session-lease correctness.
-3. Cross-server contention, lease expiration, clock skew, rapid rejoin, player-instance ownership, stale server writes, crash recovery, DataStore throttling, and BindToClose.
+2. Correct integration of ProfileStore APIs: StartSessionAsync cancellation, Reconcile, AddUserId, IsActive, EndSession, OnSessionEnd, autosave, and BindToClose.
+3. Profile ownership, load/leave races, session end from another server, and safe handling of DataStore errors.
 4. Profile sanitization, schema evolution, UIDs, size limits, data loss/duplication, and failed load/save behavior.
-5. Capture exploits involving ProximityPrompt abuse, range spoofing, line of sight, dead characters, tag lifecycle, simultaneous captures, and reward duplication.
+5. Capture prompt validation: server range checks, line of sight, living characters, tag lifecycle, simultaneous captures, and reward duplication.
 6. Remote abuse, player snapshot data flow, memory cleanup, and mobile client behavior.
 7. Test quality: distinguish source-contract tests and Luau parsing from Roblox Studio runtime tests.
 
@@ -34,4 +36,4 @@ Review the code in this folder as a senior Roblox/Luau engineer. Inspect the com
 
 ## Specific challenge
 
-Do not assume the custom session-lease code is production-safe merely because it uses UpdateAsync. Review the algorithm for lock contention, callback re-execution, ownership mismatch, clock skew, expiration, and lifecycle races. Recommend a mature maintained profile/session library if the custom approach is not demonstrably robust.
+Do not approve the ProfileStore adapter merely because the dependency itself has session locking. Review ABYSS's wrapper for load cancellation, profile ownership, OnSessionEnd cleanup, PlayerRemoving release, Studio mock mode, data shape, and error handling. Identify any misuse of the library API and any migration/backup risks.
