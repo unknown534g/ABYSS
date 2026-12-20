@@ -198,6 +198,12 @@ spawnSlot = function(slot: SpawnSlot)
         return
     end
 
+    local destination = runtimeFolder
+    if not destination then
+        warn("[ABYSS] Runtime creature folder is not initialized.")
+        return
+    end
+
     local entry = chooseCreature(slot.Zone)
     if not entry then
         warn(("[ABYSS] No valid creature templates are configured for zone %s.")
@@ -231,7 +237,7 @@ spawnSlot = function(slot: SpawnSlot)
 
     slot.ActiveModel = clone
     slotsByModel[clone] = slot
-    clone.Parent = runtimeFolder
+    clone.Parent = destination
 
     modelDestroyingConnections[clone] = clone.Destroying:Connect(function()
         onCreatureDestroyed(clone)
