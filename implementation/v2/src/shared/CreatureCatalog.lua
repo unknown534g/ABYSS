@@ -46,4 +46,8 @@ local definitions: {[string]: CreatureDefinition} = {
     },
 }
 
+for _, definition in pairs(definitions) do
+    table.freeze(definition)
+end
+
 return table.freeze(definitions)
