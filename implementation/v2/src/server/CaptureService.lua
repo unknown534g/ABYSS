@@ -117,9 +117,19 @@ local function bindModel(instance: Instance)
         return
     end
 
+    local activePrompt = prompt :: ProximityPrompt
+    activePrompt.ActionText = Config.Capture.PromptActionText
+    local configuredDisplayName = model:GetAttribute("DisplayName")
+    activePrompt.ObjectText = if type(configuredDisplayName) == "string" and #configuredDisplayName > 0
+        then string.sub(configuredDisplayName, 1, 64)
+        else Catalog[creatureId].Name
+    activePrompt.HoldDuration = Config.Capture.HoldDuration
+    activePrompt.MaxActivationDistance = Config.Capture.MaxDistance
+    activePrompt.RequiresLineOfSight = true
+
     bound[model] = true
-    promptConnections[model] = prompt.Triggered:Connect(function(player: Player)
-        if creatureBusy[model] or not prompt.Enabled then
+    promptConnections[model] = activePrompt.Triggered:Connect(function(player: Player)
+        if creatureBusy[model] or not activePrompt.Enabled then
             return
         end
         if not player:IsDescendantOf(Players)
@@ -137,7 +147,8 @@ local function bindModel(instance: Instance)
         local rootPart = getRootPart(player)
         local creaturePart = getCreaturePart(model)
         local character = player.Character
-        if not rootPart or not creaturePart or not character then
+        local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
+        if not rootPart or not creaturePart or not character or not humanoid or humanoid.Health <= 0 then
             return
         end
 
@@ -177,10 +188,10 @@ local function bindModel(instance: Instance)
             return
         end
 
-        prompt.Enabled = false
+        activePrompt.Enabled = false
         task.delay(Config.Capture.CreatureRespawnDelay, function()
-            if prompt.Parent and model.Parent and CollectionService:HasTag(model, TAG_NAME) then
-                prompt.Enabled = true
+            if activePrompt.Parent and model.Parent and CollectionService:HasTag(model, TAG_NAME) then
+                activePrompt.Enabled = true
             end
             creatureBusy[model] = nil
         end)
