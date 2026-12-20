@@ -12,11 +12,15 @@ local captureFeedback = remotes:WaitForChild("CaptureFeedback") :: RemoteEvent
 local Config = require(root:WaitForChild("Shared"):WaitForChild("Config"))
 local Catalog = require(root:WaitForChild("Shared"):WaitForChild("CreatureCatalog"))
 
+local TAG_NAME = "ABYSS_CaptureCreature"
+
 local CaptureService = {}
 local dataService: any = nil
 local lastCaptureAt: {[number]: number} = {}
-local bound: {[Instance]: boolean} = {}
-local creatureBusy: {[Instance]: boolean} = {}
+local bound: {[Model]: boolean} = {}
+local creatureBusy: {[Model]: boolean} = {}
+local promptConnections: {[Model]: RBXScriptConnection} = {}
+local createdPrompts: {[Model]: ProximityPrompt} = {}
 local random = Random.new()
 
 local function getCreaturePart(model: Model): BasePart?
@@ -31,7 +35,43 @@ local function getRootPart(player: Player): BasePart?
     if not character then
         return nil
     end
-    return character:FindFirstChild("HumanoidRootPart") :: BasePart?
+
+    local rootPart = character:FindFirstChild("HumanoidRootPart")
+    if rootPart and rootPart:IsA("BasePart") then
+        return rootPart
+    end
+    return nil
+end
+
+local function hasLineOfSight(character: Model, creature: Model, from: Vector3, to: Vector3): boolean
+    local direction = to - from
+    if direction.Magnitude <= 0 then
+        return true
+    end
+
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+    params.FilterDescendantsInstances = {character, creature}
+    params.IgnoreWater = true
+
+    return workspace:Raycast(from, direction, params) == nil
+end
+
+local function unbindModel(model: Model)
+    local connection = promptConnections[model]
+    if connection then
+        connection:Disconnect()
+        promptConnections[model] = nil
+    end
+
+    local generatedPrompt = createdPrompts[model]
+    if generatedPrompt then
+        generatedPrompt:Destroy()
+        createdPrompts[model] = nil
+    end
+
+    bound[model] = nil
+    creatureBusy[model] = nil
 end
 
 local function bindModel(instance: Instance)
@@ -39,7 +79,7 @@ local function bindModel(instance: Instance)
         return
     end
 
-    local model = instance :: Model
+    local model = instance
     local creatureId = model:GetAttribute("CreatureId")
     if type(creatureId) ~= "string" or not Catalog[creatureId] then
         warn("[ABYSS] Tagged creature has missing/unknown CreatureId:", model:GetFullName())
@@ -57,52 +97,66 @@ local function bindModel(instance: Instance)
         local newPrompt = Instance.new("ProximityPrompt")
         newPrompt.Name = Config.Capture.PromptName
         newPrompt.ActionText = Config.Capture.PromptActionText
-        newPrompt.ObjectText = model:GetAttribute("DisplayName") or Catalog[creatureId].Name
+
+        local displayName = model:GetAttribute("DisplayName")
+        newPrompt.ObjectText = if type(displayName) == "string" and #displayName > 0
+            then string.sub(displayName, 1, 64)
+            else Catalog[creatureId].Name
+
         newPrompt.HoldDuration = Config.Capture.HoldDuration
         newPrompt.MaxActivationDistance = Config.Capture.MaxDistance
-        newPrompt.RequiresLineOfSight = false
+        newPrompt.RequiresLineOfSight = true
         newPrompt.Parent = part
         prompt = newPrompt
+        createdPrompts[model] = newPrompt
     end
 
     if not prompt:IsA("ProximityPrompt") then
+        warn("[ABYSS] Capture prompt name is occupied by a non-ProximityPrompt:", prompt:GetFullName())
+        createdPrompts[model] = nil
         return
     end
 
     bound[model] = true
-    model.Destroying:Connect(function()
-        bound[model] = nil
-        creatureBusy[model] = nil
-    end)
-    prompt.Triggered:Connect(function(player: Player)
+    promptConnections[model] = prompt.Triggered:Connect(function(player: Player)
         if creatureBusy[model] or not prompt.Enabled then
             return
         end
-        if not player:IsDescendantOf(Players) or not model:IsDescendantOf(workspace) then
+        if not player:IsDescendantOf(Players)
+            or not model:IsDescendantOf(workspace)
+            or not CollectionService:HasTag(model, TAG_NAME) then
             return
         end
 
-        creatureBusy[model] = true
         local now = os.clock()
         local previous = lastCaptureAt[player.UserId] or 0
         if now - previous < Config.Capture.PlayerCooldown then
-            creatureBusy[model] = nil
             return
         end
-        lastCaptureAt[player.UserId] = now
 
         local rootPart = getRootPart(player)
         local creaturePart = getCreaturePart(model)
-        if not rootPart or not creaturePart then
-            creatureBusy[model] = nil
+        local character = player.Character
+        if not rootPart or not creaturePart or not character then
             return
         end
-        if (rootPart.Position - creaturePart.Position).Magnitude > Config.Capture.MaxDistance + 3 then
-            creatureBusy[model] = nil
+
+        if (rootPart.Position - creaturePart.Position).Magnitude > Config.Capture.MaxDistance + 2 then
+            return
+        end
+        if not hasLineOfSight(character, model, rootPart.Position, creaturePart.Position) then
             return
         end
 
         local definition = Catalog[creatureId]
+        if not definition then
+            warn("[ABYSS] Catalog entry disappeared for bound creature:", creatureId)
+            return
+        end
+
+        lastCaptureAt[player.UserId] = now
+        creatureBusy[model] = true
+
         local chance = math.clamp(definition.CatchChance, 0.05, 0.95)
         if random:NextNumber() > chance then
             captureFeedback:FireClient(player, {
@@ -124,21 +178,26 @@ local function bindModel(instance: Instance)
         end
 
         prompt.Enabled = false
+        task.delay(Config.Capture.CreatureRespawnDelay, function()
+            if prompt.Parent and model.Parent and CollectionService:HasTag(model, TAG_NAME) then
+                prompt.Enabled = true
+            end
+            creatureBusy[model] = nil
+        end)
+
+        local snapshot = dataService:GetSnapshot(player)
         captureFeedback:FireClient(player, {
             Success = true,
             CreatureId = creatureId,
             CreatureName = definition.Name,
             Coins = definition.Coins,
             Message = ("Discovered %s! +%d coins"):format(definition.Name, definition.Coins),
-            Snapshot = dataService:GetSnapshot(player),
+            Snapshot = snapshot,
         })
+    end)
 
-        task.delay(Config.Capture.CreatureRespawnDelay, function()
-            if prompt.Parent and model.Parent then
-                prompt.Enabled = true
-            end
-            creatureBusy[model] = nil
-        end)
+    model.Destroying:Connect(function()
+        unbindModel(model)
     end)
 end
 
@@ -148,10 +207,17 @@ end
 
 function CaptureService:Start(service: any)
     dataService = service
-    for _, instance in ipairs(CollectionService:GetTagged("ABYSS_CaptureCreature")) do
+
+    for _, instance in ipairs(CollectionService:GetTagged(TAG_NAME)) do
         bindModel(instance)
     end
-    CollectionService:GetInstanceAddedSignal("ABYSS_CaptureCreature"):Connect(bindModel)
+
+    CollectionService:GetInstanceAddedSignal(TAG_NAME):Connect(bindModel)
+    CollectionService:GetInstanceRemovedSignal(TAG_NAME):Connect(function(instance)
+        if instance:IsA("Model") then
+            unbindModel(instance)
+        end
+    end)
 end
 
 return CaptureService
