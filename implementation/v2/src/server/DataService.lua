@@ -200,6 +200,14 @@ function DataService:Load(player: Player): boolean
         return false
     end
 
+    local validSchema, schemaError = validateSchema(profile.Data)
+    if not validSchema then
+        warn(("[ABYSS] Profile schema rejected for %s (%d): %s")
+            :format(player.Name, userId, tostring(schemaError)))
+        profile:EndSession()
+        return false
+    end
+
     local prepared, preparationError = pcall(function()
         profile:AddUserId(userId)
         profile:Reconcile()
@@ -211,21 +219,16 @@ function DataService:Load(player: Player): boolean
         return false
     end
 
-    local validSchema, schemaError = validateSchema(profile.Data)
-    if not validSchema then
-        warn(("[ABYSS] Profile schema rejected for %s (%d): %s")
-            :format(player.Name, userId, tostring(schemaError)))
-        profile:EndSession()
-        return false
-    end
-
     profile.Data = sanitize(profile.Data)
     profile.OnSessionEnd:Connect(function()
         if profiles[userId] == profile then
+            local expectedRelease = profileClosing[userId] == true
             profiles[userId] = nil
             profileOwners[userId] = nil
             profileClosing[userId] = nil
-            if player:IsDescendantOf(Players) and not ProfileStore.IsClosing then
+            if not expectedRelease
+                and player:IsDescendantOf(Players)
+                and not ProfileStore.IsClosing then
                 player:Kick("Your ABYSS data session ended. Please rejoin.")
             end
         end
