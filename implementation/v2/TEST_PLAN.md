@@ -18,6 +18,11 @@ Do not mark any test complete until it has been run in Roblox Studio Play mode a
 
 - [ ] New player loads a default profile and sees Coins: 0, Creatures: 0.
 - [ ] Snapshot request returns server-owned data.
+- [ ] A valid tagged spawn point creates exactly one creature from the matching zone pool.
+- [ ] A spawn point cannot own more than one active creature.
+- [ ] A successful capture consumes the model and respawns a fresh model after the configured delay.
+- [ ] Removing a spawn-point tag removes its creature and cancels pending respawn.
+- [ ] Missing templates, invalid zones, and invalid template models fail closed without a malformed spawn.
 - [ ] In-range capture success grants exactly one creature and the configured coins.
 - [ ] Failed capture grants no creature and no coins.
 - [ ] Repeated prompt spam is rate-limited.
@@ -72,6 +77,6 @@ Then run:
 - ProfileStore is pinned at the commit in `vendor/README.md`. The library provides session management, locking, retries, autosaving, and shutdown behavior, but the ABYSS integration adapter has not yet been runtime-tested in this place.
 - Schema 0 / unversioned profiles can be normalized into the current shape. There is no general migration framework for future schema changes; unsupported intermediate and future versions fail closed.
 - The capture prompt is a temporary interaction, not final custom UI.
-- The server-owned spawn manager now owns one creature per tagged spawn point, weighted zone-pool selection, fresh-instance respawn, and cleanup. It still needs Studio Play-mode testing with actual creature templates and map spawn-point Parts.
+- The server-owned spawn manager creates one creature per tagged spawn point from ServerStorage templates, selects from the zone pool using SpawnWeight, consumes caught creatures, and schedules a fresh instance. It still needs Studio Play-mode tests with actual templates and world spawn-point Parts.
 - The functional HUD is temporary and does not replace the required left-side simulator navigation.
 - Upgrades, trading, gamepasses, hoverboard movement, and full collection UI are not included in this first slice.
