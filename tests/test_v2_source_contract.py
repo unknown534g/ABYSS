@@ -121,7 +121,7 @@ class CreatureCatalogTests(unittest.TestCase):
             self.assertLessEqual(float(chance.group(1)), 1.0, key)
             self.assertGreaterEqual(int(coins.group(1)), 0, key)
 
-            spawn_weight = re.search(r"SpawnWeight\\s*=\\s*([0-9.]+)", body)
+            spawn_weight = re.search(r"SpawnWeight\s*=\s*([0-9.]+)", body)
             self.assertIsNotNone(spawn_weight, key)
             self.assertGreater(float(spawn_weight.group(1)), 0.0, key)
 
@@ -261,7 +261,7 @@ class CreatureSpawnTests(unittest.TestCase):
 
     def test_each_spawn_point_has_one_active_creature_and_respawn_is_cancelable(self) -> None:
         source = read("implementation/v2/src/server/CreatureSpawnService.lua")
-        self.assertIn("slotsByPoint[point] then", source)
+        self.assertIn("slotsByPoint[instance] then", source)
         self.assertIn("slot.ActiveModel ~= nil", source)
         self.assertIn("slot.RespawnToken += 1", source)
         self.assertIn("slot.RespawnToken == token", source)
