@@ -63,6 +63,9 @@ class CreatureCatalogTests(unittest.TestCase):
             self.assertLessEqual(float(chance.group(1)), 1.0, key)
             self.assertGreaterEqual(int(coins.group(1)), 0, key)
 
+        self.assertIn("table.freeze(definition)", source)
+        self.assertIn("return table.freeze(definitions)", source)
+
 
 class PersistenceSafetyTests(unittest.TestCase):
     def test_load_and_save_use_atomic_update_and_session_ownership(self) -> None:
@@ -84,6 +87,9 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertIn("CreatureCatalog[record.CreatureId] ~= nil", source)
         self.assertIn("seenUids[uid]", source)
         self.assertIn("math.clamp", source)
+        self.assertIn("Stored player data is not a table.", source)
+        self.assertIn("Stored profile envelope has invalid or missing Data.", source)
+        self.assertIn("Stored profile envelope has invalid session metadata.", source)
 
     def test_lease_expiry_blocks_rewards_and_is_detected(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
