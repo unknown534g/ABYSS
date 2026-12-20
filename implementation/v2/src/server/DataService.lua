@@ -5,7 +5,6 @@
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 
 local root = ReplicatedStorage:WaitForChild("ABYSS_V2")
 local shared = root:WaitForChild("Shared")
@@ -30,7 +29,22 @@ local profileTemplate = {
 }
 
 local playerStore: any = ProfileStore.New(Config.DataStoreName, profileTemplate)
-if RunService:IsStudio() and Config.UseMockDataStoreInStudio then
+local persistence = Config.Persistence
+
+if persistence.AllowLiveDataStore == true then
+    if persistence.LiveDataStorePlaceId <= 0
+        or game.PlaceId ~= persistence.LiveDataStorePlaceId then
+        error("[ABYSS] Live DataStore access is enabled, but this is not the explicitly allowlisted test place.")
+    end
+    if game.PlaceId == Config.ProductionPlaceId then
+        error("[ABYSS] Refusing to use the test DataStore namespace in the production place.")
+    end
+    if string.find(Config.DataStoreName, "TEST", 1, true) == nil then
+        error("[ABYSS] Live DataStore access requires a clearly isolated TEST store name.")
+    end
+else
+    -- Mock is the default everywhere, not only in Studio. This prevents an
+    -- accidentally enabled v2 bootstrap from touching a live DataStore.
     playerStore = playerStore.Mock
 end
 
