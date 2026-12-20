@@ -36,7 +36,7 @@ Each model must have a BasePart (normally its PrimaryPart). The server creates a
 ## Important boundaries
 
 - This pack does not create final map art, creature meshes, hoverboard physics, Gamepasses, or the finished simulator UI.
-- Persistence uses the pinned ProfileStore dependency for session locking, autosaving, and shutdown handling. The isolated store is `ABYSS_V2_PROFILESTORE_TEST_PlayerData`. Studio uses ProfileStore.Mock by default (`UseMockDataStoreInStudio = true`), so ordinary Studio runs do not touch DataStores. For persistence tests only, set that flag to false in a separate test place and enable API access there. Never enable Studio DataStore access for the production place or use production player data.
+- Persistence uses the pinned ProfileStore dependency for session locking, autosaving, and shutdown handling. The isolated store is `ABYSS_V2_PROFILESTORE_TEST_PlayerData`. ProfileStore.Mock is the default in **all environments**, so enabling the v2 scripts cannot access a real DataStore accidentally. For a dedicated, unpublished persistence-test place only, explicitly set `AllowLiveDataStore = true` and set `LiveDataStorePlaceId` to that exact test place ID. The adapter refuses live access if the place ID does not match, if it matches the production place ID, or if the store name lacks `TEST`. Never use production player data.
 - No GamePass IDs or Robux prices are defined.
 - Keep this pack side-by-side until Claude integrates and tests it in Studio. The ProfileStore source is pinned in `vendor/README.md` and its Apache 2.0 license is included.
 - Do not publish, upload assets, delete backups, or replace the current map as part of this integration.
