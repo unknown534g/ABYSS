@@ -177,8 +177,8 @@ class PersistenceSafetyTests(unittest.TestCase):
         source = read("implementation/v2/src/server/DataService.lua")
         release_start = source.index("function DataService:Release")
         release = source[release_start:]
-        self.assertLess(release.index("profileClosing[userId] = true"), release.index("local endSession = (profile :: any).EndSession"))
-        self.assertLess(release.index("pcall(endSession, profile)"), release.index("profiles[userId] = nil"))
+        self.assertLess(release.index("profileClosing[userId] = true"), release.index("profile:EndSession()"))
+        self.assertLess(release.index("profile:EndSession()"), release.index("profiles[userId] = nil"))
         main = read("implementation/v2/src/server/Main.server.lua")
         self.assertIn("local activeLoader = loading[userId]", main)
         self.assertIn("local loading: {[number]: Player}", main)
