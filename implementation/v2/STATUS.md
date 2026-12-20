@@ -14,21 +14,29 @@ Updated: 2026-12-20
 - Studio defaults to ProfileStore.Mock. Real persistence is only enabled by setting `UseMockDataStoreInStudio = false` in a separate test place.
 - Temporary responsive functional HUD with stale-toast timer protection.
 - Python source-contract tests and GitHub Actions source-check workflow.
+- Place-scoped Rojo 7.8.1 project manifest for the first v2 source slice, locked to place ID `133167205383260`; every mapped container preserves unknown Studio instances and both v2 bootstraps remain disabled by default.
+- Pinned local tool manifest (`rokit.toml`): Rojo 7.8.1 and StyLua 2.7.0.
+- VS Code workspace recommendations/settings for Rojo and Luau LSP 1.71.0.
+- Development setup guide with built-in Roblox Studio MCP Quick Connect instructions, Blender MCP separation, backup checks, and safe first-sync steps.
+- CI verifies Python contracts, StyLua, Rojo build/sourcemap, and Luau LSP analysis with Roblox definitions.
 
 ## Latest automated verification
 
-- Commit tested: `d87971c36e30da889c10d40ac3ea2cdb0292c5fd`.
-- GitHub Actions run [50560226965](https://github.com/unknown534g/ABYSS/actions/runs/50560226965): **success**.
-- The `source-contract` job passed all Python source-contract tests.
-- StyLua parse/format verification passed.
-- Gemini Review workflow [50560226923](https://github.com/unknown534g/ABYSS/actions/runs/50560226923) completed successfully as a workflow, but the actual `Run Gemini code review` step was **skipped** because `GEMINI_API_KEY` is not configured. This is not an independent Gemini review.
-- No Luau strict type analysis or Roblox Studio runtime test has been performed.
+- Commit tested: `7c427d8d770251f68b502f5a5ae2a688a3def8cc`.
+- GitHub Actions run [50643388441](https://github.com/unknown534g/ABYSS/actions/runs/50643388441): **success**.
+- Python source-contract tests passed, including new checks for the Rojo target place ID, restricted v2-only mapping, unknown-instance preservation, and disabled bootstrap scripts.
+- StyLua 2.7.0 formatting/parse verification passed.
+- Rojo 7.8.1 successfully built the isolated source-only place and generated its sourcemap.
+- Luau LSP 1.71.0 analysis passed with Roblox platform definitions and the generated Rojo sourcemap; vendored ProfileStore is excluded from first-party diagnostics.
+- Gemini Review workflow [50643388076](https://github.com/unknown534g/ABYSS/actions/runs/50643388076) completed, but the actual `Run Gemini code review` step was **skipped**. No independent Gemini review is claimed.
+- These are CI/static checks only, not Roblox Studio runtime or persistence tests.
 
 ## Not verified
 
-- No source file has been installed into Roblox Studio by this branch.
+- The Rojo/VS Code toolchain has been prepared in GitHub, but Rokit, Rojo CLI, VS Code extensions, and the Studio Rojo plugin have not yet been installed on the owner's Windows PC.
+- No source file has been installed/synced into Roblox Studio by this branch.
 - No Roblox Play-mode test, multiplayer test, or real DataStore persistence test has been run.
-- No independent Gemini review has been completed.
+- No independent Gemini review has been completed (the workflow's actual review step is skipped).
 - The local ArtKit_v2 project, ten FBX exports, and pending renders still need direct on-disk verification by Claude.
 - No final map, approved art, finished simulator navigation rail, full collection UI, hoverboard system, upgrades, quests, trading, Gamepasses, or 24-creature content set has been implemented in this slice.
 - Claude has reportedly created a custom ABYSS join/loading screen. The owner observed a capture during the fade with the old Lobby visible behind it; the early opaque frame and a correct transition into the NEW Hub are not yet verified.
