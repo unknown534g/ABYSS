@@ -179,9 +179,9 @@ function DataService:Load(player: Player): boolean
     local migrationError: string? = nil
 
     for attempt = 1, Config.Saving.RetryCount do
-        local now = os.time()
         local ok, result = pcall(function()
             return store:UpdateAsync(key, function(existing: any)
+                local now = os.time()
                 local lock = if type(existing) == "table" then existing.SessionLock else nil
                 if type(lock) == "table" and lock.Token ~= token then
                     local lastHeartbeat = lock.LastHeartbeat
@@ -247,7 +247,7 @@ function DataService:Load(player: Player): boolean
     dirty[userId] = false
     generations[userId] = 0
     sessionTokens[userId] = token
-    lastHeartbeatAt[userId] = os.time()
+    lastHeartbeatAt[userId] = loadedRecord.SessionLock.LastHeartbeat
     sessionLost[userId] = nil
     profileClosing[userId] = nil
     return true
@@ -332,9 +332,9 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
     local generationAtStart = generations[userId] or 0
     local key = "Player_" .. tostring(userId)
     local saved = false
+    local confirmedHeartbeatAt: number? = nil
 
     for attempt = 1, Config.Saving.RetryCount do
-        local now = os.time()
         local ownershipMismatch = false
         local ok, result = pcall(function()
             return store:UpdateAsync(key, function(existing: any)
@@ -349,7 +349,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
                 if release then
                     existing.SessionLock = nil
                 else
-                    existing.SessionLock.LastHeartbeat = now
+                    existing.SessionLock.LastHeartbeat = os.time()
                 end
                 return existing
             end)
@@ -362,6 +362,10 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
 
         if ok and ownsResult then
             saved = true
+            if not release and type(result.SessionLock) == "table"
+                and isFiniteNumber(result.SessionLock.LastHeartbeat) then
+                confirmedHeartbeatAt = result.SessionLock.LastHeartbeat
+            end
             break
         end
         if ok and result == nil and ownershipMismatch then
@@ -386,7 +390,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
         sessionLost[userId] = nil
         profileClosing[userId] = nil
     elseif saved then
-        lastHeartbeatAt[userId] = os.time()
+        lastHeartbeatAt[userId] = confirmedHeartbeatAt or os.time()
         if (generations[userId] or 0) == generationAtStart then
             dirty[userId] = false
         end
