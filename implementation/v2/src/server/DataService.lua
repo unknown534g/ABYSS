@@ -322,7 +322,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
 
     if sessionLost[userId]
         or not lastHeartbeatAt[userId]
-        or os.time() - lastHeartbeatAt[userId] >= Config.Saving.SessionLockTimeout then
+        or os.time() - lastHeartbeatAt[userId] >= Config.Saving.SessionLockTimeout - Config.Saving.SessionLockSafetyMargin then
         sessionLost[userId] = true
         saving[userId] = nil
         return false
@@ -422,7 +422,7 @@ function DataService:HasLostSession(player: Player): boolean
     end
 
     local lastHeartbeat = lastHeartbeatAt[userId]
-    if not lastHeartbeat or os.time() - lastHeartbeat >= Config.Saving.SessionLockTimeout then
+    if not lastHeartbeat or os.time() - lastHeartbeat >= Config.Saving.SessionLockTimeout - Config.Saving.SessionLockSafetyMargin then
         sessionLost[userId] = true
         return true
     end
