@@ -1,6 +1,12 @@
 # ABYSS — Claude Master Build Directive
 
-This is the single entry point for the next Claude Desktop session. Read it fully, then follow the existing project documents it references. Treat repository files and the live Studio/Blender state as evidence; older reports may be stale.
+This is the single entry point for the next Claude Desktop session. Read it fully, then follow the current project documents it references. Treat repository files and the live Studio/Blender state as evidence; older reports may be stale.
+
+## OWNER'S LATEST OVERRIDING DIRECTION: THE CURRENT MAP IS REJECTED
+
+The owner has explicitly said the current Lobby and Shallows map are NOT the map ABYSS will use. Do not defend them, polish them into the final design, copy their layouts, or continue adding content to them. They are deprecated prototypes/reference only. Build a completely NEW lobby, complete world map, and all six stages from scratch according to `WORLD_REBUILD_SPEC.md` and `STYLE_GUIDE.md`.
+
+This means a real visual rebuild, not simply renaming folders or adding decorations. The new Hub and six stages must be the intended final game environment. Keep the old map safely preserved as rollback/reference material, but never treat it as the final target. The new loading screen must fade into the NEW Hub. Do not waste the next session redoing the loading screen; verify its saved state and transition briefly, then prioritize world-building.
 
 ## Mission
 
@@ -32,6 +38,7 @@ Read the current versions from the repository before editing:
 - `HOVERBOARD_SPEC.md`
 - `SIMULATOR_UI_SPEC.md`
 - `LOADING_SCREEN_SPEC.md`
+- `WORLD_REBUILD_SPEC.md`
 - `implementation/v2/README.md`
 - `implementation/v2/STATUS.md`
 - `implementation/v2/TEST_PLAN.md`
@@ -44,8 +51,8 @@ Current draft PR: https://github.com/unknown534g/ABYSS/pull/2
 
 ## Known project facts to verify, not blindly assume
 
-- The existing Lobby and Prototype_Shallows were rejected by the owner as poor-quality prototypes. Preserve them and their backups.
-- Build new versions side-by-side, e.g. `Prototype_Lobby_v2` and `Prototype_Shallows_v2`. Never replace the old environment during development.
+- The existing Lobby and Prototype_Shallows are explicitly rejected and will NOT be used as final content. Preserve them as legacy rollback/reference only. Do not reuse their layout, geometry, composition, or visual design.
+- Build the intended new game world under `Workspace.ABYSS_V2_World` (or a documented equivalent), containing a new Hub and all six fully designed stages. The new Hub should become the intended default spawn destination once tested. Keep legacy map folders untouched until the owner approves cleanup.
 - Blender MCP previously worked on localhost:9876. Roblox Studio MCP was previously connected to the specified place. Check actual connectivity when the session starts.
 - Local ArtKit_v1 exists and must remain unchanged.
 - Claude previously reported a separate ArtKit_v2 Blender project, ten FBX exports (nine refined meshes plus the v1 tube coral carried over unchanged), and a pending set of close-up renders/contact sheet. The exact v2 folder path was not recorded. Verify the actual files and do not rebuild valid work.
@@ -65,16 +72,18 @@ Current draft PR: https://github.com/unknown534g/ABYSS/pull/2
 - Check whether `ArtKit_v2.blend`, all ten FBX files, and any renders actually exist; record exact paths and file sizes.
 - If a tool is disconnected, diagnose/reconnect it where possible. If Claude's own usage limit is active, it cannot be bypassed: save a precise checkpoint and resume from it when available.
 
-### 2. Finish the art foundation and build the real map
+### 2. Finish the art foundation and build the entirely new final world
 
 - Resume the existing ArtKit_v2 files. Do not rebuild v1 or overwrite v2.
 - Finish clear front, side, and three-quarter close-up renders for each asset plus a readable full-kit contact sheet. Report triangle counts and palette hex values.
 - Improve weak or obviously procedural shapes rather than accepting them as final.
-- Build a strong visual bible consistent with `STYLE_GUIDE.md`.
-- Build a genuinely attractive new central hub and Shallows environment with paths, elevation, landmarks, exploration routes, creature habitats, hoverboard lanes, and clear navigation.
-- Continue all six distinct worlds: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Each needs its own layout, palette, landmarks, terrain language, atmosphere, and gameplay purpose; do not simply recolor one map six times.
-- Use custom Blender assets and optimize mesh complexity, collisions, and part counts.
-- Build side-by-side in isolated v2 collections/folders. Never destroy the old map.
+- Read and execute `WORLD_REBUILD_SPEC.md` as the detailed mandatory world brief.
+- Build a completely new Hub/Lobby from scratch. It must include the main spawn plaza, a memorable central landmark, six distinct gates, shops/services, quest/tutorial space, Creature Gallery, and a hoverboard station/test route. Do not reuse the existing Lobby's layout or geometry.
+- Build ALL six stages: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Each must be a substantial playable zone with its own macro silhouette, path network, elevation, landmark, optional discovery route, creature habitats, quest/objective point, and return/exit.
+- Every stage must be a real environment, not an empty square, short corridor, colored terrain patch, or decorative blockout. All six must reach the same visual quality bar.
+- Use custom Blender assets for visible hero art and signature props. Avoid primitive Part builds as finished visible art. Optimize mesh complexity, collisions, and part counts without making the world look cheap.
+- Keep the new world isolated under `Workspace.ABYSS_V2_World` (or a documented equivalent). This is the intended final environment; the legacy Lobby/Prototype_Shallows are not to be used as final content.
+- The default spawn and loading-screen destination for v2 must be the new Hub after safe testing, not the rejected old Lobby. Preserve the old world unchanged as rollback/reference.
 - Show actual Blender renders and actual in-game Studio screenshots at normal player scale. A Blender-only object is not yet a Roblox-integrated asset.
 
 ### 3. Complete the opening experience and integrate gameplay
@@ -158,4 +167,4 @@ Never claim perfection or completion without evidence.
 
 ## Start now
 
-Read the current documents, inspect the real files and tools, verify ArtKit_v2 without rebuilding it, and continue the highest-priority unfinished work. Build ABYSS rather than describing it.
+Read the current documents, inspect the real files and tools, verify the newly created loading screen without rebuilding it, and verify ArtKit_v2 without rebuilding valid existing assets. Then begin the full new Hub and six-stage world rebuild from `WORLD_REBUILD_SPEC.md`. Do not spend the session on another plan or on polishing the rejected old Lobby/map. Build ABYSS rather than describing it.
