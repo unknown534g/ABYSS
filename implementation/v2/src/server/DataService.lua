@@ -376,6 +376,10 @@ function DataService:IsLoaded(player: Player): boolean
     return profiles[player.UserId] ~= nil and sessionTokens[player.UserId] ~= nil
 end
 
+function DataService:IsClosing(player: Player): boolean
+    return profileClosing[player.UserId] == true
+end
+
 function DataService:HasLostSession(player: Player): boolean
     local userId = player.UserId
     if sessionLost[userId] then
