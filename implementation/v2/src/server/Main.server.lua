@@ -1,5 +1,6 @@
 --!strict
 -- ABYSS v2 isolated bootstrap. Existing starter scripts/remotes are untouched.
+-- ProfileStore owns periodic saves, session locking, and BindToClose handling.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -34,6 +35,7 @@ local function ensureRemote(name: string): RemoteEvent
         end
         error(("[ABYSS] ABYSS_V2.Remotes.%s exists but is not a RemoteEvent."):format(name))
     end
+
     local remote = Instance.new("RemoteEvent")
     remote.Name = name
     remote.Parent = remotes
@@ -43,9 +45,6 @@ end
 local snapshotRemote = ensureRemote("RequestSnapshot")
 local snapshotUpdated = ensureRemote("SnapshotUpdated")
 ensureRemote("CaptureFeedback")
-
-local shared = root:WaitForChild("Shared")
-local Config = require(shared:WaitForChild("Config"))
 
 local services = script.Parent:WaitForChild("Services")
 local DataService = require(services:WaitForChild("DataService"))
@@ -123,6 +122,7 @@ snapshotRemote.OnServerEvent:Connect(function(player)
     if now - previous < 1 then
         return
     end
+
     snapshotRequestAt[player.UserId] = now
     sendSnapshot(player)
 end)
@@ -131,54 +131,10 @@ Players.PlayerRemoving:Connect(function(player)
     CaptureService:ForgetPlayer(player)
     local released = DataService:Release(player)
     if not released then
-        warn(("[ABYSS] CRITICAL: final save/session release failed for %s (%d). Local profile retained; its lease will expire after the configured timeout."):format(player.Name, player.UserId))
+        warn(("[ABYSS] CRITICAL: player profile release failed for %s (%d).")
+            :format(player.Name, player.UserId))
     end
     snapshotRequestAt[player.UserId] = nil
 end)
 
 CaptureService:Start(DataService)
-
-task.spawn(function()
-    while true do
-        task.wait(Config.Saving.AutosaveInterval)
-        for _, player in ipairs(Players:GetPlayers()) do
-            if DataService:IsLoaded(player) then
-                -- Save also renews the session lease for players with no new progress.
-                local leaseExpired = DataService:HasLostSession(player)
-                local saved = if leaseExpired then false else DataService:Save(player)
-                if leaseExpired or (not saved and DataService:HasLostSession(player)) then
-                    warn(("[ABYSS] Kicking %s (%d) after losing its profile lease.")
-                        :format(player.Name, player.UserId))
-                    player:Kick("Your data session moved to another server. Please rejoin.")
-                end
-            end
-        end
-    end
-end)
-
-game:BindToClose(function()
-    local players = Players:GetPlayers()
-    local remaining = #players
-    if remaining == 0 then
-        return
-    end
-
-    for _, player in ipairs(players) do
-        local targetPlayer = player
-        task.spawn(function()
-            local released = DataService:Save(targetPlayer, true)
-            if not released then
-                warn(("[ABYSS] CRITICAL: shutdown save/session release failed for %s (%d)."):format(targetPlayer.Name, targetPlayer.UserId))
-            end
-            remaining -= 1
-        end)
-    end
-
-    local deadline = os.clock() + 25
-    while remaining > 0 and os.clock() < deadline do
-        task.wait(0.1)
-    end
-    if remaining > 0 then
-        warn(("[ABYSS] Shutdown save deadline reached with %d player saves unfinished."):format(remaining))
-    end
-end)
