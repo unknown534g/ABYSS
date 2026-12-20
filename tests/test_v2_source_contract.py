@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-V2 = ROOT / "implementation" / "v2"
-SRC = V2 / "src"
+SRC = ROOT / "implementation" / "v2" / "src"
+VENDOR = ROOT / "implementation" / "v2" / "vendor"
 
 
 def read(relative_path: str) -> str:
@@ -15,18 +15,19 @@ def read(relative_path: str) -> str:
 
 
 class ConfigurationTests(unittest.TestCase):
-    def test_prototype_uses_isolated_datastore(self) -> None:
+    def test_persistence_uses_an_isolated_profile_store_namespace(self) -> None:
         config = read("implementation/v2/src/shared/Config.lua")
-        self.assertRegex(config, r'DataStoreName\s*=\s*"[^"]*_TEST_[^"]*"')
+        match = re.search(r'DataStoreName\s*=\s*"([^"]+)"', config)
+        self.assertIsNotNone(match)
+        store_name = match.group(1)
+        self.assertIn("PROFILESTORE_TEST", store_name)
+        self.assertLessEqual(len(store_name), 50)
 
-    def test_session_timeout_exceeds_multiple_autosaves(self) -> None:
+    def test_studio_defaults_to_mock_data_and_safe_autosave_period(self) -> None:
         config = read("implementation/v2/src/shared/Config.lua")
+        self.assertIn("UseMockDataStoreInStudio = true", config)
         autosave = int(re.search(r"AutosaveInterval\s*=\s*(\d+)", config).group(1))
-        timeout = int(re.search(r"SessionLockTimeout\s*=\s*(\d+)", config).group(1))
-        self.assertGreaterEqual(timeout, autosave * 3)
-        margin = int(re.search(r"SessionLockSafetyMargin\s*=\s*(\d+)", config).group(1))
-        self.assertGreater(margin, 0)
-        self.assertLess(margin, timeout)
+        self.assertGreaterEqual(autosave, 60)
 
     def test_profile_limits_are_positive(self) -> None:
         config = read("implementation/v2/src/shared/Config.lua")
@@ -68,50 +69,72 @@ class CreatureCatalogTests(unittest.TestCase):
 
 
 class PersistenceSafetyTests(unittest.TestCase):
-    def test_load_and_save_use_atomic_update_and_session_ownership(self) -> None:
+    def test_adapter_uses_profile_store_session_api(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
-        self.assertGreaterEqual(source.count("store:UpdateAsync"), 2)
-        self.assertIn("SessionLockTimeout", source)
-        self.assertIn("existing.SessionLock.Token ~= token", source)
-        self.assertIn("profileOwners[userId] == player", source)
-        self.assertIn("profileOwners[userId] ~= player", source)
-        self.assertIn("function DataService:IsClosing", source)
-        self.assertIn("existing.SessionLock.LastHeartbeat = os.time()", source)
-        self.assertIn("confirmedHeartbeatAt = result.SessionLock.LastHeartbeat", source)
-        self.assertNotIn("store:GetAsync", source)
+        self.assertIn('ProfileStore.New(Config.DataStoreName, profileTemplate)', source)
+        self.assertIn("ProfileStore.SetConstant", source)
+        self.assertIn("StartSessionAsync", source)
+        self.assertIn("Cancel = function()", source)
+        self.assertIn("profile:AddUserId(userId)", source)
+        self.assertIn("profile.OnSessionEnd:Connect", source)
+        self.assertIn("profile:EndSession()", source)
+        self.assertIn("profile:IsActive()", source)
+        self.assertNotIn("DataStoreService", source)
+        self.assertNotIn("UpdateAsync", source)
 
-    def test_future_schema_fails_closed_and_bad_values_are_sanitized(self) -> None:
+    def test_pinned_dependency_contains_lock_retry_and_shutdown_logic(self) -> None:
+        source = (VENDOR / "ProfileStore.luau").read_text(encoding="utf-8")
+        self.assertIn("ActiveSession", source)
+        self.assertIn("SessionLoadCount", source)
+        self.assertIn("repeat_save_flag", source)
+        self.assertIn("game:BindToClose", source)
+        self.assertIn("AUTO_SAVE_PERIOD", source)
+
+    def test_profile_data_is_sanitized_and_schema_fails_closed(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
+        self.assertIn("function DataService:Load", source)
+        self.assertIn("validateSchema(profile.Data)", source)
         self.assertIn("raw.SchemaVersion > Config.DataSchemaVersion", source)
         self.assertIn("isFiniteNumber(raw.Coins)", source)
         self.assertIn("CreatureCatalog[record.CreatureId] ~= nil", source)
         self.assertIn("seenUids[uid]", source)
-        self.assertIn("math.clamp", source)
-        self.assertIn("Stored player data is not a table.", source)
-        self.assertIn("Stored profile envelope has invalid or missing Data.", source)
-        self.assertIn("Stored profile envelope has invalid session metadata.", source)
+        self.assertIn("Config.Profile.MaxCreatures", source)
+        self.assertIn("Config.Profile.MaxCoins", source)
+        self.assertIn("Config.Profile.MaxUpgradeLevel", source)
 
-    def test_lease_expiry_blocks_rewards_and_is_detected(self) -> None:
+    def test_profile_closing_prevents_additional_rewards(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
-        self.assertIn("function DataService:HasLostSession", source)
-        self.assertIn("SessionLockTimeout - Config.Saving.SessionLockSafetyMargin", source)
-        self.assertIn('Your data session expired. Please rejoin.', source)
-        self.assertIn("sessionLost[userId] = true", source)
+        grant_start = source.index("function DataService:GrantCapture")
+        grant_end = source.index("\nfunction DataService:IsLoaded", grant_start)
+        grant = source[grant_start:grant_end]
+        self.assertIn("ProfileStore.IsClosing", grant)
+        self.assertIn("profileClosing[userId]", grant)
+        self.assertIn("profile:IsActive()", grant)
+        self.assertIn("function DataService:Release", source)
 
-    def test_final_release_closes_profile_before_saving(self) -> None:
+    def test_final_release_closes_profile_before_ending_session(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
-        self.assertIn("profileClosing[userId] = true", source)
-        self.assertIn("if profileClosing[userId] then", source)
-        self.assertIn("existing.SessionLock = nil", source)
-        self.assertIn("if saved and release then", source)
-        self.assertIn("local activeLoader = loading[userId]", read("implementation/v2/src/server/Main.server.lua"))
-        self.assertIn("local loading: {[number]: Player}", read("implementation/v2/src/server/Main.server.lua"))
+        release_start = source.index("function DataService:Release")
+        release = source[release_start:]
+        self.assertLess(release.index("profileClosing[userId] = true"), release.index("profile:EndSession()"))
+        self.assertLess(release.index("profile:EndSession()"), release.index("profiles[userId] = nil"))
+        main = read("implementation/v2/src/server/Main.server.lua")
+        self.assertIn("local activeLoader = loading[userId]", main)
+        self.assertIn("local loading: {[number]: Player}", main)
+        self.assertIn("Players.PlayerRemoving:Connect", main)
 
-    def test_final_release_has_bounded_retries(self) -> None:
+    def test_profile_store_mock_is_only_selected_in_studio(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
-        self.assertIn("Config.Saving.ReleaseRetryCount", source)
-        self.assertIn("Config.Saving.ReleaseRetryDelay * attempt", source)
-        self.assertIn("retain the local profile", source)
+        self.assertIn("RunService:IsStudio()", source)
+        self.assertIn("Config.UseMockDataStoreInStudio", source)
+        self.assertIn("playerStore = playerStore.Mock", source)
+
+    def test_store_namespace_and_dependency_are_documented(self) -> None:
+        readme = read("implementation/v2/README.md")
+        vendor_readme = (VENDOR / "README.md").read_text(encoding="utf-8")
+        self.assertIn("ABYSS_V2_PROFILESTORE_TEST_PlayerData", readme)
+        self.assertIn("45c9847cbcf1fc260369c50eb335aba7c35aecdd", vendor_readme)
+        self.assertTrue((VENDOR / "ProfileStore.LICENSE").exists())
 
 
 class CaptureSecurityTests(unittest.TestCase):
