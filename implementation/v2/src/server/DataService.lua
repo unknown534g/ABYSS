@@ -43,6 +43,7 @@ local profiles: {[number]: PlayerData} = {}
 local dirty: {[number]: boolean} = {}
 local generations: {[number]: number} = {}
 local sessionTokens: {[number]: string} = {}
+local sessionLost: {[number]: boolean} = {}
 local saving: {[number]: boolean} = {}
 
 local function isFiniteNumber(value: any): boolean
@@ -229,6 +230,7 @@ function DataService:Load(player: Player): boolean
     dirty[userId] = false
     generations[userId] = 0
     sessionTokens[userId] = token
+    sessionLost[userId] = nil
     return true
 end
 
@@ -243,6 +245,9 @@ end
 function DataService:GrantCapture(player: Player, creatureId: string, coins: number): (boolean, string?)
     local userId = player.UserId
     local profile = profiles[userId]
+    if sessionLost[userId] then
+        return false, "Your data session expired. Please rejoin."
+    end
     if not profile then
         return false, "Data is still loading."
     end
@@ -290,11 +295,13 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
 
     for attempt = 1, Config.Saving.RetryCount do
         local now = os.time()
+        local ownershipMismatch = false
         local ok, result = pcall(function()
             return store:UpdateAsync(key, function(existing: any)
                 if type(existing) ~= "table"
                     or type(existing.SessionLock) ~= "table"
                     or existing.SessionLock.Token ~= token then
+                    ownershipMismatch = true
                     return nil
                 end
 
@@ -317,6 +324,10 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
             saved = true
             break
         end
+        if ok and result == nil and ownershipMismatch then
+            sessionLost[userId] = true
+            break
+        end
 
         warn(("[ABYSS] Data save/lease update failed for %s (attempt %d): %s")
             :format(player.Name, attempt, tostring(result)))
@@ -330,6 +341,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
         dirty[userId] = nil
         generations[userId] = nil
         sessionTokens[userId] = nil
+        sessionLost[userId] = nil
     elseif saved and (generations[userId] or 0) == generationAtStart then
         dirty[userId] = false
     end
@@ -346,11 +358,15 @@ function DataService:IsLoaded(player: Player): boolean
     return profiles[player.UserId] ~= nil and sessionTokens[player.UserId] ~= nil
 end
 
+function DataService:HasLostSession(player: Player): boolean
+    return sessionLost[player.UserId] == true
+end
+
 function DataService:Release(player: Player): boolean
     -- Persist the final snapshot and clear the lease atomically. On failure,
     -- retain the local profile and retry while this server is still alive.
     local released = self:Save(player, true)
-    if not released then
+    if not released and not sessionLost[player.UserId] then
         task.spawn(function()
             for attempt = 1, Config.Saving.ReleaseRetryCount do
                 task.wait(Config.Saving.ReleaseRetryDelay * attempt)
