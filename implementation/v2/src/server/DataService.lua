@@ -249,14 +249,14 @@ end
 function DataService:GrantCapture(player: Player, creatureId: string, coins: number): (boolean, string?)
     local userId = player.UserId
     local profile = profiles[userId]
+    if not profile then
+        return false, "Data is still loading."
+    end
     if self:HasLostSession(player) then
         return false, "Your data session expired. Please rejoin."
     end
     if profileClosing[userId] then
         return false, "Your data session is closing. Please rejoin."
-    end
-    if not profile then
-        return false, "Data is still loading."
     end
     if #profile.Creatures >= Config.Profile.MaxCreatures then
         return false, "Your collection is full."
