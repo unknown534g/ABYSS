@@ -32,7 +32,24 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || format('refs/pull/{0}/merge', inputs.pr_number) }}
           persist-credentials: false
 
+      - name: Check Gemini API credential
+        id: gemini_auth
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Gemini review skipped"
+              echo
+              echo "The repository secret GEMINI_API_KEY is not configured. Add a supported Gemini API credential in Settings > Secrets and variables > Actions to enable independent reviews."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run Gemini code review
+        if: steps.gemini_auth.outputs.available == 'true'
         uses: google-github-actions/run-gemini-cli@v0
         env:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
