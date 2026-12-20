@@ -67,6 +67,8 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertGreaterEqual(source.count("store:UpdateAsync"), 2)
         self.assertIn("SessionLockTimeout", source)
         self.assertIn("existing.SessionLock.Token ~= token", source)
+        self.assertIn("profileOwners[userId] == player", source)
+        self.assertIn("function DataService:IsClosing", source)
         self.assertIn("existing.SessionLock.LastHeartbeat = now", source)
         self.assertNotIn("store:GetAsync", source)
 
@@ -91,6 +93,8 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertIn("if profileClosing[userId] then", source)
         self.assertIn("existing.SessionLock = nil", source)
         self.assertIn("if saved and release then", source)
+        self.assertIn("local activeLoader = loading[userId]", read("implementation/v2/src/server/Main.server.lua"))
+        self.assertIn("local loading: {[number]: Player}", read("implementation/v2/src/server/Main.server.lua"))
 
     def test_final_release_has_bounded_retries(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
@@ -117,6 +121,7 @@ class CaptureSecurityTests(unittest.TestCase):
         self.assertIn("GetInstanceRemovedSignal(TAG_NAME)", source)
         self.assertIn("connection:Disconnect()", source)
         self.assertIn("generatedPrompt:Destroy()", source)
+        self.assertIn("model.Destroying:Connect", source)
 
     def test_client_cannot_write_player_economy(self) -> None:
         client = read("implementation/v2/src/client/Main.client.lua")
@@ -124,6 +129,12 @@ class CaptureSecurityTests(unittest.TestCase):
         self.assertNotIn("DataStoreService", client)
         self.assertNotIn("OnServerEvent", client)
         self.assertNotIn("ServerScriptService", client)
+
+    def test_server_ignores_snapshot_requests_until_profile_is_ready(self) -> None:
+        source = read("implementation/v2/src/server/Main.server.lua")
+        self.assertIn("not DataService:IsLoaded(player)", source)
+        self.assertIn("not DataService:IsClosing(player)", source)
+        self.assertIn("not DataService:HasLostSession(player)", source)
 
 
 class ProductContractTests(unittest.TestCase):
