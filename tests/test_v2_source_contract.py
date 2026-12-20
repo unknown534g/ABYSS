@@ -78,9 +78,11 @@ class ConfigurationTests(unittest.TestCase):
         self.assertIn("PROFILESTORE_TEST", store_name)
         self.assertLessEqual(len(store_name), 50)
 
-    def test_studio_defaults_to_mock_data_and_safe_autosave_period(self) -> None:
+    def test_live_datastore_is_denied_by_default_and_allowlisted_to_a_test_place(self) -> None:
         config = read("implementation/v2/src/shared/Config.lua")
-        self.assertIn("UseMockDataStoreInStudio = true", config)
+        self.assertIn("AllowLiveDataStore = false", config)
+        self.assertIn("LiveDataStorePlaceId = 0", config)
+        self.assertIn("ProductionPlaceId = 133167205383260", config)
         autosave = int(re.search(r"AutosaveInterval\s*=\s*(\d+)", config).group(1))
         self.assertGreaterEqual(autosave, 60)
 
@@ -184,11 +186,15 @@ class PersistenceSafetyTests(unittest.TestCase):
         self.assertIn("local loading: {[number]: Player}", main)
         self.assertIn("Players.PlayerRemoving:Connect", main)
 
-    def test_profile_store_mock_is_only_selected_in_studio(self) -> None:
+    def test_profile_store_is_mocked_unless_an_exact_nonproduction_test_place_is_allowlisted(self) -> None:
         source = read("implementation/v2/src/server/DataService.lua")
-        self.assertIn("RunService:IsStudio()", source)
-        self.assertIn("Config.UseMockDataStoreInStudio", source)
+        self.assertIn("local persistence = Config.Persistence", source)
+        self.assertIn("persistence.AllowLiveDataStore == true", source)
+        self.assertIn("game.PlaceId ~= persistence.LiveDataStorePlaceId", source)
+        self.assertIn("game.PlaceId == Config.ProductionPlaceId", source)
+        self.assertIn('string.find(Config.DataStoreName, "TEST", 1, true)', source)
         self.assertIn("playerStore = playerStore.Mock", source)
+        self.assertNotIn("RunService:IsStudio()", source)
 
     def test_store_namespace_and_dependency_are_documented(self) -> None:
         readme = read("implementation/v2/README.md")
