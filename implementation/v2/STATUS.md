@@ -5,7 +5,7 @@ Updated: 2026-12-20
 ## Implemented in the source branch
 
 - Isolated v2 source pack for the first capture-and-collection slice.
-- Four data-driven Shallows creature definitions with weighted spawn metadata. Catalog records are frozen.
+- 24 data-driven creature definitions across six zones, four per zone, with weighted spawn metadata. Catalog records are frozen. Unique visual concepts and habitat/animation guidance are in `CREATURE_ROSTER.md`.
 - Server-owned creature spawn manager: tagged zone-specific spawn points, ServerStorage template validation, weighted catalog selection, one-active-creature-per-point, fresh-instance respawn, and spawn-point/model cleanup.
 - Successful capture consumes the creature model instead of re-enabling the same static instance.
 - Server-authoritative capture using CollectionService tags, catalog-controlled catch chance/rewards, player cooldown, living-character checks, server distance validation, and line-of-sight raycast.
@@ -40,7 +40,7 @@ Updated: 2026-12-20
 - No Roblox Play-mode test, creature spawn/respawn test, multiplayer test, or real DataStore persistence test has been run.
 - No independent Gemini review has been completed (the workflow's actual review step is skipped).
 - The local ArtKit_v2 project, ten FBX exports, and pending renders still need direct on-disk verification by Claude.
-- No final map, approved art, finished simulator navigation rail, full collection UI, hoverboard system, upgrades, quests, trading, Gamepasses, or 24-creature content set has been implemented in this slice.
+- No final map, approved creature models, finished simulator navigation rail, full collection UI, hoverboard system, upgrades, quests, trading, or Gamepasses have been integrated into Studio. The 24-creature catalog and roster exist in source, but the 24 unique 3D models still need to be created and imported.
 - Claude has reportedly created a custom ABYSS join/loading screen. The owner observed a capture during the fade with the old Lobby visible behind it; the early opaque frame and a correct transition into the NEW Hub are not yet verified.
 
 ## Not launch-ready
