@@ -82,19 +82,57 @@ Passes must not:
 
 Show each pass's exact benefit and current price before the official Roblox purchase prompt. Verify ownership on the server. Use a real pass ID supplied after the owner creates the pass; never invent IDs.
 
-## 5. Shop user experience
+## 5. Shop cards and contextual offers
 
-- Shop cards show the exact item, price, ownership state, and exact benefit.
-- Temporary items show duration and activation/expiry rules before purchase.
-- A purchase prompt only appears after the player deliberately selects that item.
-- Never auto-open the shop, preselect a purchase, or obscure the close button.
-- Do not show purchase prompts at spawn, after a failed capture, after a loss, or repeatedly during gameplay.
+The owner wants ordinary, well-designed in-game merchandising: make useful optional products noticeable at moments when they are relevant, with a clear price and one deliberate purchase action. This is not a request for fake urgency, forced prompts, or pressure tactics.
+
+### Always-available shop presentation
+
+- Use attractive shop cards with item art, exact Robux price, ownership state, and exact benefit.
+- Temporary items show duration, activation/expiry rules, and what happens if the boost is already active.
+- Keep the Shop accessible from the left navigation rail and from relevant stations (hoverboard showroom, upgrade station, etc.).
+- Use a polished reveal animation, small preview scene, icon, and concise copy so the product is appealing and easy to understand.
+- Never disguise a Robux price as coins or obscure that the item costs Robux.
+
+### Contextual offer cards in the player's view
+
+A small contextual offer card may slide into the HUD or appear beside a relevant in-world station when a player reaches a relevant moment, for example:
+- The player opens a hoverboard's details or visits the hoverboard showroom: show a clearly labelled optional coin boost that can help fund normal gameplay upgrades.
+- The player opens an upgrade/shop panel: show a matching, relevant utility item.
+- The player enters a new zone or sees its gate requirements: show the free gameplay requirements first; a boost may be offered as an optional convenience, never as an alternative paid-only unlock.
+
+Presentation requirements:
+- It may be visually prominent and animated, but must not cover the player's controls, block movement, hijack input, pause gameplay, or open Roblox's purchase dialog by itself.
+- Show the exact product name, effect, duration, price (e.g. "9 Robux"), and a clear "View offer" / purchase button.
+- Include an obvious close/dismiss control. Dismissing it must not penalize the player.
+- The official Roblox purchase prompt opens only after the player deliberately clicks/taps the offer's purchase button.
+- The offer must be relevant to the current activity, not targeted based on frustration, repeated failure, spending history, inferred vulnerability, or time spent playing.
+- Add sensible frequency caps: do not repeatedly re-show a dismissed offer, do not show the same offer more than once per session, and maintain a cooldown between contextual offers.
+- Never display a contextual offer immediately on spawn, during a capture, after a failed capture/loss, or while another modal/purchase prompt is open.
+- Do not compare the player's progress or inventory against other players to push a purchase.
+- A player must always be able to continue playing without interacting with the offer.
+
+### Example initial offer
+
+At the hoverboard showroom or when the player opens a relevant upgrade card, show:
+
+**2× Coins Boost**
+- Doubles eligible gameplay coin rewards.
+- 15 minutes of active play.
+- Candidate price: **9 Robux**.
+- A free equivalent can also be earned through selected quests/milestones.
+- The card explains whether an active boost is extended by purchasing again and the maximum stored duration.
+- No multiplier stacking; show remaining time and the exact extension before purchase.
+
+This is a useful optional convenience, not a required item. Do not deliberately make coin earning slow or the target hoverboard too expensive to sell the boost.
+
+### Honest presentation
+
 - Never imply that an item is nearly sold out, exclusive, or expiring unless the claim is objectively true and approved.
 - No fake timers, resetting countdowns, false discounts, fake purchase notifications, or fake scarcity.
-- Use neutral wording such as "View item", "See details", and "Purchase". Avoid urgency language.
-- Show a clear success or failure result after Roblox reports the purchase outcome.
+- Use direct copy such as "2× coins for 15 minutes • 9 Robux" and "View offer". Avoid pressure or countdown language.
+- Show a clear success, cancellation, or failure result after Roblox reports the purchase outcome.
 - Provide a clear way back to gameplay.
-- Do not compare a player's inventory/spending with other players to pressure them.
 
 ## 6. Systems and platform correctness
 
@@ -153,4 +191,4 @@ Test that:
 - Developer Products: https://create.roblox.com/docs/production/monetization/developer-products
 - Paid Random Items policy: https://create.roblox.com/docs/production/monetization/paid-random-items
 
-The design intentionally excludes paid randomized items and pressure tactics. Follow the current Roblox Creator Hub requirements and check them again before implementing live commerce.
+The design intentionally excludes paid randomized items, forced purchase prompts, false scarcity, and pressure tactics. Contextual cards can be prominent and attractive, but purchase prompts require a deliberate player action. Follow current Roblox Creator Hub requirements and check them again before implementing live commerce.
