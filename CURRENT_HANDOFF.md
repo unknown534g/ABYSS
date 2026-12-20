@@ -207,3 +207,27 @@ The owner explicitly clarified that the current map is NOT the map ABYSS will us
 5. Establish the final quality bar with actual Roblox player-scale views, then build Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Do not stop after the Hub or Shallows prototype.
 6. Connect the six gates, stage progression, spawn/return behavior, and hoverboard-friendly routes.
 7. Update this handoff with exact completed Studio instances, saved files, screenshots, and tests. Clearly state what remains.
+
+
+## Additional source work prepared while Claude usage is unavailable (2026-12-20)
+
+Current source branch: `feature/v2-vertical-slice`  
+Current PR: https://github.com/unknown534g/ABYSS/pull/2  
+Latest known source commit at this handoff: `702153d10215a39a22ef167e9d361ee87bec6a0c`
+
+### Changes in source control only
+
+- ProfileStore.Mock is now the default in every environment. Live DataStore access is denied unless a dedicated non-production test PlaceId is explicitly allowlisted; mismatched and production PlaceIds fail closed.
+- Added `CreatureSpawnService.lua`: one active creature per tagged spawn point, zone-weighted selection using catalog SpawnWeight, validated templates under `ServerStorage/ABYSS_V2/Creatures`, and fresh-instance respawn after successful capture.
+- Successful capture now consumes/destroys the current creature model. The spawn manager creates a fresh instance instead of re-enabling the same model.
+- Capture feedback is sent through a protected helper so a disconnect-time FireClient error does not strand the creature as permanently busy.
+- Added spawn service to the isolated v2 Rojo mapping, server startup order, test plan, README, and source-contract tests.
+- Added documentation for Roblox Studio's optional Playtest Agent Beta. If available under File → Beta Features, use it as a bounded gameplay tester, not as a second code/map writer. Claude remains the only live Studio writer.
+- Added `RUSHERAI_BACKEND_REVIEW_PACKET.md` for independent manual review. RusherAI returned a high-load message; no RusherAI review has been received or claimed. The repository is private, so upload the packet file directly to a reviewer; never make the repo public just for a review.
+
+### Verification gates
+
+- Latest known source CI run: https://github.com/unknown534g/ABYSS/actions/runs/50645967677 (queued at handoff time; confirm final result before integrating).
+- Gemini workflow: https://github.com/unknown534g/ABYSS/actions/runs/50645967920 (check whether the review step ran or was skipped; a green workflow with a skipped review is not an independent review).
+- No new code has been integrated into Roblox Studio. No Blender files were edited. No map, assets, old scripts, backups, production data, monetization products, or published game were changed.
+- Runtime acceptance still requires actual creature Model templates, tagged spawn points in the new world, Play-mode capture/respawn, multiplayer, mobile, and isolated test-place persistence checks.
