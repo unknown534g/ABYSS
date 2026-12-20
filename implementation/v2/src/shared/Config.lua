@@ -2,15 +2,22 @@
 -- ABYSS v2 first-slice configuration.
 -- Balance values are provisional and must be playtested.
 
-local Config = {
-    DataStoreName = "ABYSS_V2_PROFILESTORE_TEST_PlayerData",
+type PersistenceConfig = {
+    AllowLiveDataStore: boolean,
+    LiveDataStorePlaceId: number,
+}
+
+local persistenceConfig: PersistenceConfig = {
     -- Real DataStore access is denied by default in every environment.
     -- Only enable it for a dedicated, unpublished test place with an explicit PlaceId.
+    AllowLiveDataStore = false,
+    LiveDataStorePlaceId = 0,
+}
+
+local Config = {
+    DataStoreName = "ABYSS_V2_PROFILESTORE_TEST_PlayerData",
     ProductionPlaceId = 133167205383260,
-    Persistence = {
-        AllowLiveDataStore = false,
-        LiveDataStorePlaceId = 0,
-    },
+    Persistence = persistenceConfig,
     DataSchemaVersion = 1,
 
     Profile = {
@@ -50,9 +57,6 @@ table.freeze(Config.Capture)
 table.freeze(Config.Spawn)
 table.freeze(Config.Saving)
 
-assert(Config.Persistence.AllowLiveDataStore == false
-    or Config.Persistence.AllowLiveDataStore == true,
-    "AllowLiveDataStore must be a boolean")
 assert(Config.Persistence.LiveDataStorePlaceId >= 0,
     "LiveDataStorePlaceId cannot be negative")
 assert(Config.Spawn.MinimumRespawnSeconds > 0, "MinimumRespawnSeconds must be positive")
