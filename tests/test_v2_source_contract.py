@@ -134,7 +134,7 @@ class CaptureSecurityTests(unittest.TestCase):
         source = read("implementation/v2/src/server/Main.server.lua")
         self.assertIn("not DataService:IsLoaded(player)", source)
         self.assertIn("or DataService:IsClosing(player)", source)
-        self.assertIn("not DataService:HasLostSession(player)", source)
+        self.assertIn("or DataService:HasLostSession(player)", source)
 
 
 class ProductContractTests(unittest.TestCase):
