@@ -95,36 +95,53 @@ class ConfigurationTests(unittest.TestCase):
 
 
 class CreatureCatalogTests(unittest.TestCase):
-    def test_catalog_entries_are_consistent_and_balanced(self) -> None:
+    def test_catalog_has_four_valid_unique_creatures_per_zone(self) -> None:
         source = read("implementation/v2/src/shared/CreatureCatalog.lua")
+        roster = read("CREATURE_ROSTER.md")
         entries = re.findall(
-            r"^ {4}([a-z0-9_]+)\s*=\s*\{(.*?)^ {4}\},",
+            r"^ {4}([a-z0-9_]+)\\s*=\\s*\\{(.*?)^ {4}\\},",
             source,
             flags=re.MULTILINE | re.DOTALL,
         )
-        self.assertGreaterEqual(len(entries), 4, "Expected at least four starter creatures.")
+        expected_zones = {
+            "The Shallows",
+            "Coral Gardens",
+            "Kelp Forest",
+            "Sunken Ruins",
+            "The Deep",
+            "Abyssal Trench",
+        }
+        self.assertEqual(len(entries), 24, "Expected the complete 24-creature catalog.")
         ids: set[str] = set()
+        counts = {zone: 0 for zone in expected_zones}
 
         for key, body in entries:
             self.assertNotIn(key, ids, f"Duplicate creature key: {key}")
             ids.add(key)
-            self.assertRegex(body, rf'Id\s*=\s*"{re.escape(key)}"')
-            self.assertRegex(body, r'Name\s*=\s*"[^"]+"')
-            self.assertRegex(body, r'Zone\s*=\s*"The Shallows"')
-            self.assertRegex(body, r'Rarity\s*=\s*"(Common|Uncommon|Rare|Epic|Legendary|Mythic)"')
-
-            chance = re.search(r"CatchChance\s*=\s*([0-9.]+)", body)
-            coins = re.search(r"Coins\s*=\s*(\d+)", body)
+            self.assertIn(f"`{key}`", roster)
+            self.assertRegex(body, rf'Id\\s*=\\s*"{re.escape(key)}"')
+            self.assertRegex(body, r'Name\\s*=\\s*"[^"]+"')
+            zone = re.search(r'Zone\\s*=\\s*"([^"]+)"', body)
+            rarity = re.search(
+                r'Rarity\\s*=\\s*"(Common|Uncommon|Rare|Epic|Legendary|Mythic)"',
+                body,
+            )
+            chance = re.search(r"CatchChance\\s*=\\s*([0-9.]+)", body)
+            coins = re.search(r"Coins\\s*=\\s*(\\d+)", body)
+            spawn_weight = re.search(r"SpawnWeight\\s*=\\s*([0-9.]+)", body)
+            self.assertIsNotNone(zone, key)
+            self.assertIsNotNone(rarity, key)
             self.assertIsNotNone(chance, key)
             self.assertIsNotNone(coins, key)
-            self.assertGreater(float(chance.group(1)), 0.0, key)
-            self.assertLessEqual(float(chance.group(1)), 1.0, key)
-            self.assertGreaterEqual(int(coins.group(1)), 0, key)
-
-            spawn_weight = re.search(r"SpawnWeight\s*=\s*([0-9.]+)", body)
             self.assertIsNotNone(spawn_weight, key)
+            self.assertIn(zone.group(1), expected_zones, key)
+            counts[zone.group(1)] += 1
+            self.assertGreater(float(chance.group(1)), 0.0, key)
+            self.assertLess(float(chance.group(1)), 1.0, key)
+            self.assertGreaterEqual(int(coins.group(1)), 0, key)
             self.assertGreater(float(spawn_weight.group(1)), 0.0, key)
 
+        self.assertEqual(counts, {zone: 4 for zone in expected_zones})
         self.assertIn("table.freeze(definition)", source)
         self.assertIn("return table.freeze(definitions)", source)
 
