@@ -39,6 +39,7 @@ Read the current versions from the repository before editing:
 - `SIMULATOR_UI_SPEC.md`
 - `LOADING_SCREEN_SPEC.md`
 - `WORLD_REBUILD_SPEC.md`
+- `MONETIZATION_SPEC.md`
 - `implementation/v2/README.md`
 - `implementation/v2/STATUS.md`
 - `implementation/v2/TEST_PLAN.md`
@@ -104,7 +105,9 @@ Current draft PR: https://github.com/unknown534g/ABYSS/pull/2
 - Implement hoverboards with mount/dismount, steering, acceleration, braking, boost, board tiers, customization, trails, and safe character respawn behavior.
 - Build the complete responsive left-side simulator UI and all requested functional panels. Do not leave navigation buttons as decoration.
 - Add trading/social systems only after core state, ownership, and multiplayer validation are reliable.
-- Monetization is optional and comes last. Never invent GamePass IDs/prices; verify ownership on the server and keep free progression worthwhile.
+- Monetization is optional and comes after the core free progression is satisfying. Read `MONETIZATION_SPEC.md` and implement its polished Shop plus contextual offer cards: relevant, visually attractive cards may appear in the player's HUD near the appropriate station/activity, with clear benefits and Robux price, an obvious dismiss button, frequency caps, and an explicit player click before Roblox's purchase dialog opens.
+- Initial candidate: a 2× Coins Boost for 15 minutes of active play at a target of 9 Robux, alongside free earnable equivalents. Treat this as a proposed product with placeholder IDs until the owner approves actual Creator Dashboard setup.
+- Never invent GamePass/developer product IDs or claim prices are live. Verify ownership and grant purchases server-side. Never make core worlds, core creatures, core skills, or full progression pay-only.
 
 ### 4. Engineer defensively
 
