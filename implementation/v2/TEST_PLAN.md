@@ -12,7 +12,7 @@ Do not mark any test complete until it has been run in Roblox Studio Play mode a
 6. Tag at least one test creature Model with `ABYSS_CaptureCreature`.
 7. Set its `CreatureId` attribute to `sunny_guppy`.
 8. Ensure it contains a BasePart and place it on a walkable Shallows path.
-9. Keep `UseMockDataStoreInStudio = true` for ordinary Studio Play tests.
+9. Keep `Persistence.AllowLiveDataStore = false` for all ordinary Studio and game tests. ProfileStore.Mock is the default in every environment.
 
 ## Functional tests
 
@@ -37,10 +37,13 @@ Ordinary Studio tests should use ProfileStore.Mock. This mock is in-memory and i
 
 For actual persistence tests only:
 - Use a separate, unpublished test place.
-- Set `UseMockDataStoreInStudio = false` in that test place.
-- Enable Studio API access for that test place only.
+- Record its exact PlaceId.
+- Set `Persistence.AllowLiveDataStore = true` and `Persistence.LiveDataStorePlaceId` to that exact PlaceId in the test copy.
+- The adapter must refuse live access if the PlaceId differs, if it equals the production PlaceId (`133167205383260`), or if the store name does not contain `TEST`.
+- Enable API access for that test place only.
 - Keep the data store name `ABYSS_V2_PROFILESTORE_TEST_PlayerData`.
-- Never enable Studio DataStore access in the production place or use production player data.
+- Never enable real DataStore access in the production place or use production player data.
+- Restore `AllowLiveDataStore = false` after the test work.
 
 Then run:
 - [ ] Load, change coins/collection, leave normally, and rejoin to verify saved values.
@@ -58,6 +61,8 @@ Then run:
 - [ ] All rewards are selected from server-side CreatureCatalog.
 - [ ] Server validates character root, alive Humanoid, tag, line of sight, and distance before granting.
 - [ ] Profile load failure fails closed rather than silently starting a blank profile.
+- [ ] Live DataStore access remains disabled in every environment unless the exact non-production test PlaceId is explicitly allowlisted.
+- [ ] Enabling live DataStore access with a missing, mismatched, or production PlaceId fails closed before any player profile load.
 - [ ] Session end clears profile state and blocks any further reward grant.
 - [ ] Test malformed stored data and unknown creature records.
 - [ ] Test server shutdown with active players.
