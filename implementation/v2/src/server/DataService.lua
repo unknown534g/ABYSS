@@ -122,15 +122,25 @@ local function sanitize(raw: any): PlayerData
 end
 
 local function migrate(raw: any): (PlayerData?, string?)
-    if type(raw) == "table" and isFiniteNumber(raw.SchemaVersion) then
+    if type(raw) == "table" and raw.SchemaVersion ~= nil then
+        if not isFiniteNumber(raw.SchemaVersion)
+            or raw.SchemaVersion < 0
+            or raw.SchemaVersion % 1 ~= 0 then
+            return nil, "Stored profile has an invalid schema version."
+        end
+
         if raw.SchemaVersion > Config.DataSchemaVersion then
             return nil, ("Stored schema %d is newer than supported schema %d.")
                 :format(raw.SchemaVersion, Config.DataSchemaVersion)
         end
+        if raw.SchemaVersion < Config.DataSchemaVersion and raw.SchemaVersion ~= 0 then
+            return nil, ("No migration path exists from schema %d to %d.")
+                :format(raw.SchemaVersion, Config.DataSchemaVersion)
+        end
     end
 
-    -- Schema 0 / legacy records are normalized into the current schema.
-    -- Add explicit version-to-version transforms here before changing the data shape.
+    -- Schema 0 and unversioned legacy profiles share the original field shape.
+    -- Add explicit version-to-version transforms before changing the data shape.
     return sanitize(raw), nil
 end
 
@@ -308,6 +318,14 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
             profileClosing[userId] = nil
         end
         return profile == nil
+    end
+
+    if sessionLost[userId]
+        or not lastHeartbeatAt[userId]
+        or os.time() - lastHeartbeatAt[userId] >= Config.Saving.SessionLockTimeout then
+        sessionLost[userId] = true
+        saving[userId] = nil
+        return false
     end
 
     local snapshot = cloneProfile(profile)
