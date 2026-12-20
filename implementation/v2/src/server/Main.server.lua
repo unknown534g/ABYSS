@@ -51,7 +51,7 @@ local services = script.Parent:WaitForChild("Services")
 local DataService = require(services:WaitForChild("DataService"))
 local CaptureService = require(services:WaitForChild("CaptureService"))
 
-local loading: {[number]: boolean} = {}
+local loading: {[number]: Player} = {}
 local snapshotRequestAt: {[number]: number} = {}
 
 local function sendSnapshot(player: Player)
