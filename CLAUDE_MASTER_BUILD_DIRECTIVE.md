@@ -240,3 +240,8 @@ The current source additions to verify are:
 10. If Studio has the Playtest Agent Beta, use it for bounded smoke tests only; Claude remains the only live Studio writer.
 
 **Do not publish, spend Robux, upload paid products, configure live monetization, delete backups, or use live player DataStores.** Ordinary development remains reversible and isolated.
+
+
+## Latest owner override — read this first
+
+Before continuing, read `CLAUDE_TASK.md`. It is the single executable entry point for the immediate next session. Read `MODERN_SIMULATOR_VISUAL_SPEC.md` for the current Hub art direction. The owner explicitly rejects the portal-plaza / 2019 simulator-lobby design. Do not build portal pads, portal arches, or a six-portal ring. Older portal instructions in this master directive are superseded for the Hub. Build a connected, polished modern simulator town with custom buildings and physical zone routes, using Pet Simulator 99 only as a broad quality benchmark and never copying its distinctive content.
