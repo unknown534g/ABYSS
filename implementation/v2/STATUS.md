@@ -11,7 +11,7 @@ Updated: 2026-12-20
 - Server-owned coins and collection records with snapshot remotes.
 - Pinned ProfileStore dependency (upstream commit recorded in `vendor/README.md`, Apache 2.0 license included) for player profile sessions, session locking, autosaving, conflict handling, retries, and shutdown saving.
 - ABYSS DataService adapter with profile ownership, schema validation, bounded data sanitization, duplicate UID handling, guarded ProfileStore loading, server-only reward mutation, and session-end handling.
-- Studio defaults to ProfileStore.Mock. Real persistence is only enabled by setting `UseMockDataStoreInStudio = false` in a separate test place.
+- ProfileStore.Mock is the default in every environment. Real persistence is denied unless `AllowLiveDataStore = true` and the exact non-production test PlaceId is configured; mismatched and production PlaceIds fail closed.
 - Temporary responsive functional HUD with stale-toast timer protection.
 - Python source-contract tests and GitHub Actions source-check workflow.
 - Place-scoped Rojo 7.8.1 project manifest for the first v2 source slice, locked to place ID `133167205383260`; every mapped container preserves unknown Studio instances and both v2 bootstraps remain disabled by default.
