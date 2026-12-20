@@ -278,3 +278,22 @@ The owner clarified the intended core game mechanics:
 - Context7 research checked Roblox's client-server security guidance and MarketplaceService Gamepass APIs. Remote inputs must be validated/rate-limited server-side; Gamepass benefits must rely on server-side ownership checks, not client-reported purchase state. References: [Client-server boundary security](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Passes](https://create.roblox.com/docs/production/monetization/passes), and [MarketplaceService](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService).
 - Added HOVERBOARD_SPEC.md and SIMULATOR_UI_SPEC.md. These are detailed design/implementation specifications, not implemented game systems.
 - Created GitHub issue #1 for the immediate ArtKit_v2 resume task: https://github.com/unknown534g/ABYSS/issues/1
+
+
+## Owner directive: rebuild the entire playable world from scratch (2026-12-20)
+
+The owner explicitly rejected the current `Workspace.Lobby` and `Workspace.Prototype_Shallows` as the environment ABYSS will use. They are deprecated legacy prototypes. They must not be polished into the final map, extended as the final world, or used as the design/layout base. Preserve them unchanged as rollback/reference material only.
+
+The new intended game world must be built under `Workspace.ABYSS_V2_World` (or a documented equivalent) with:
+- A completely new central Hub/Lobby that becomes the v2 default spawn destination after its basic Play-mode checks.
+- Six distinct complete stages: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench.
+- Each stage with its own macro silhouette, path network, elevation, unique landmark, optional discovery route, creature habitats, quest/objective point, safe exit/return route, and hoverboard-friendly paths.
+- A consistent bright, colorful, polished cartoon low-poly identity with custom Blender hero assets and no primitive blockout as finished visible art.
+- Six readable world gates in the new Hub and correct gate/return behavior.
+- The custom loading screen must lead into the new Hub, never the rejected legacy Lobby.
+
+The detailed specification and acceptance checklist are in `WORLD_REBUILD_SPEC.md`. This directive overrides older notes that describe the new Hub/Shallows only as optional side-by-side prototypes or imply that world building must wait for a separate visual approval. Build the new world autonomously and present actual in-game screenshots and Play-test evidence at meaningful milestones. The owner must explicitly approve destructive deletion of old maps/backups and publication, but ordinary creation of the new Hub/stages does not require repeated approval.
+
+## Latest loading-screen checkpoint (2026-12-20)
+
+Claude reportedly created the custom ABYSS loading screen. The owner noted that the screenshot was taken mid-fade, revealing the legacy Lobby behind it. The early opaque loading frame and the correct final transition into the NEW Hub still need testing. Do not spend the next session redoing the loading screen from scratch; verify its saved implementation, correct any real transition issue, and make its destination the new Hub.
