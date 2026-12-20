@@ -86,29 +86,33 @@ local function sanitize(raw: any): PlayerData
     if type(raw.Creatures) == "table" then
         local seenUids: {[string]: boolean} = {}
         for _, record in ipairs(raw.Creatures) do
-            if type(record) == "table"
-                and type(record.CreatureId) == "string"
-                and CreatureCatalog[record.CreatureId] ~= nil
-                and #clean.Creatures < Config.Profile.MaxCreatures then
-                local storedUid = record.Uid
-                local uid = if type(storedUid) == "string" and #storedUid > 0 and #storedUid <= 64
-                    then storedUid
-                    else HttpService:GenerateGUID(false)
+            if type(record) == "table" then
+                local recordData = record :: any
+                local creatureId = recordData.CreatureId
+                if type(creatureId) == "string"
+                    and CreatureCatalog[creatureId] ~= nil
+                    and #clean.Creatures < Config.Profile.MaxCreatures then
+                    local storedUid = recordData.Uid
+                    local uid = if type(storedUid) == "string" and #storedUid > 0 and #storedUid <= 64
+                        then storedUid
+                        else HttpService:GenerateGUID(false)
 
-                if seenUids[uid] then
-                    uid = HttpService:GenerateGUID(false)
+                    if seenUids[uid] then
+                        uid = HttpService:GenerateGUID(false)
+                    end
+                    seenUids[uid] = true
+
+                    local storedCapturedAt = recordData.CapturedAt
+                    local capturedAt = if isFiniteNumber(storedCapturedAt)
+                        then math.clamp(math.floor(storedCapturedAt), 0, os.time() + 86400)
+                        else os.time()
+
+                    table.insert(clean.Creatures, {
+                        Uid = uid,
+                        CreatureId = creatureId,
+                        CapturedAt = capturedAt,
+                    })
                 end
-                seenUids[uid] = true
-
-                local capturedAt = if isFiniteNumber(record.CapturedAt)
-                    then math.clamp(math.floor(record.CapturedAt), 0, os.time() + 86400)
-                    else os.time()
-
-                table.insert(clean.Creatures, {
-                    Uid = uid,
-                    CreatureId = record.CreatureId,
-                    CapturedAt = capturedAt,
-                })
             end
         end
     end
@@ -329,9 +333,8 @@ function DataService:Release(player: Player): boolean
     end
 
     profileClosing[userId] = true
-    local ok, endError = pcall(function()
-        profile:EndSession()
-    end)
+    local endSession = (profile :: any).EndSession
+    local ok, endError = pcall(endSession, profile)
     if not ok then
         profileClosing[userId] = nil
         warn(("[ABYSS] ProfileStore EndSession failed for %s (%d): %s")
