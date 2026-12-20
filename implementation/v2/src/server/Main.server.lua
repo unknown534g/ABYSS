@@ -137,7 +137,7 @@ game:BindToClose(function()
     for _, player in ipairs(players) do
         local targetPlayer = player
         task.spawn(function()
-            local released = DataService:Release(targetPlayer)
+            local released = DataService:Save(targetPlayer, true)
             if not released then
                 warn(("[ABYSS] CRITICAL: shutdown save/session release failed for %s (%d)."):format(targetPlayer.Name, targetPlayer.UserId))
             end
