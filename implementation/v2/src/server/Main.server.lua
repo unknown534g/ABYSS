@@ -5,22 +5,28 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local root = ReplicatedStorage:FindFirstChild("ABYSS_V2")
-if root and not root:IsA("Folder") then
-    error("[ABYSS] ReplicatedStorage.ABYSS_V2 exists but is not a Folder.")
-end
-if not root then
+local existingRoot = ReplicatedStorage:FindFirstChild("ABYSS_V2")
+local root: Folder
+if existingRoot then
+    if not existingRoot:IsA("Folder") then
+        error("[ABYSS] ReplicatedStorage.ABYSS_V2 exists but is not a Folder.")
+    end
+    root = existingRoot
+else
     local newRoot = Instance.new("Folder")
     newRoot.Name = "ABYSS_V2"
     newRoot.Parent = ReplicatedStorage
     root = newRoot
 end
 
-local remotes = root:FindFirstChild("Remotes")
-if remotes and not remotes:IsA("Folder") then
-    error("[ABYSS] ABYSS_V2.Remotes exists but is not a Folder.")
-end
-if not remotes then
+local existingRemotes = root:FindFirstChild("Remotes")
+local remotes: Folder
+if existingRemotes then
+    if not existingRemotes:IsA("Folder") then
+        error("[ABYSS] ABYSS_V2.Remotes exists but is not a Folder.")
+    end
+    remotes = existingRemotes
+else
     local newRemotes = Instance.new("Folder")
     newRemotes.Name = "Remotes"
     newRemotes.Parent = root
