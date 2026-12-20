@@ -92,8 +92,10 @@ local function bindModel(instance: Instance)
         return
     end
 
-    local prompt = part:FindFirstChild(Config.Capture.PromptName)
-    if not prompt then
+    local existingPrompt = part:FindFirstChild(Config.Capture.PromptName)
+    local activePrompt: ProximityPrompt
+
+    if existingPrompt == nil then
         local newPrompt = Instance.new("ProximityPrompt")
         newPrompt.Name = Config.Capture.PromptName
         newPrompt.ActionText = Config.Capture.PromptActionText
@@ -107,17 +109,14 @@ local function bindModel(instance: Instance)
         newPrompt.MaxActivationDistance = Config.Capture.MaxDistance
         newPrompt.RequiresLineOfSight = true
         newPrompt.Parent = part
-        prompt = newPrompt
+        activePrompt = newPrompt
         createdPrompts[model] = newPrompt
-    end
-
-    if not prompt:IsA("ProximityPrompt") then
-        warn("[ABYSS] Capture prompt name is occupied by a non-ProximityPrompt:", prompt:GetFullName())
-        createdPrompts[model] = nil
+    elseif existingPrompt:IsA("ProximityPrompt") then
+        activePrompt = existingPrompt
+    else
+        warn("[ABYSS] Capture prompt name is occupied by a non-ProximityPrompt:", existingPrompt:GetFullName())
         return
     end
-
-    local activePrompt = prompt :: ProximityPrompt
     activePrompt.ActionText = Config.Capture.PromptActionText
     local configuredDisplayName = model:GetAttribute("DisplayName")
     activePrompt.ObjectText = if type(configuredDisplayName) == "string" and #configuredDisplayName > 0
