@@ -47,7 +47,7 @@ class CreatureCatalogTests(unittest.TestCase):
         for key, body in entries:
             self.assertNotIn(key, ids, f"Duplicate creature key: {key}")
             ids.add(key)
-            self.assertRegex(body, rf"Id\s*=\s*\\"{re.escape(key)}\\"")
+            self.assertRegex(body, rf'Id\s*=\s*"{re.escape(key)}"')
             self.assertRegex(body, r'Name\s*=\s*"[^"]+"')
             self.assertRegex(body, r'Zone\s*=\s*"The Shallows"')
             self.assertRegex(body, r'Rarity\s*=\s*"(Common|Uncommon|Rare|Epic|Legendary|Mythic)"')
