@@ -1,0 +1,154 @@
+# ABYSS — Claude Master Build Directive
+
+This is the single entry point for the next Claude Desktop session. Read it fully, then follow the existing project documents it references. Treat repository files and the live Studio/Blender state as evidence; older reports may be stale.
+
+## Mission
+
+Build ABYSS into the complete, polished Roblox game described in the project specifications. Do not stop at another blockout, lobby-only deliverable, or capture demo. Work autonomously through all safe, reversible work without waiting for approval after each phase. Make sensible decisions, test them, fix failures, save checkpoints, and continue.
+
+The target is a colorful, polished **cartoon low-poly exploration and creature-collection simulator** with six distinct worlds, a beautiful hub, creature capture and collection, hoverboards, progression, a complete left-side simulator UI, and robust multiplayer support.
+
+### Absolute design rules
+
+- Players WALK/RUN on solid ground, paths, terraces, platforms, caves, ruins, and fantasy islands.
+- No player swimming mechanics, swimming controls, oxygen meters, realistic underwater physics, or dive timers. Creatures may swim/float as NPCs.
+- Hoverboards are a major traversal/progression feature.
+- The UI has a vertical navigation rail on the LEFT: Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones/Worlds, Quests, Settings.
+- Visual quality must be professional Roblox-game quality: custom silhouettes, thoughtful composition, colorful cohesive palette, landmarks, readable paths, varied elevation, attractive lighting, and meaningful environmental details.
+- Do not use primitive cubes/cylinders, repeated asset spam, empty flat terrain, or generic procedural geometry as finished art. Use Blender for custom optimized meshes where appropriate.
+- Do not copy another game's exact assets, map, logo, or interface.
+
+## Read these project documents first
+
+Read the current versions from the repository before editing:
+
+- `AGENTS.md`
+- `CURRENT_HANDOFF.md`
+- `PROJECT_STATE.md`
+- `TASKS.md`
+- `GAME_DESIGN.md`
+- `STYLE_GUIDE.md`
+- `HOVERBOARD_SPEC.md`
+- `SIMULATOR_UI_SPEC.md`
+- `implementation/v2/README.md`
+- `implementation/v2/STATUS.md`
+- `implementation/v2/TEST_PLAN.md`
+- `implementation/v2/CLAUDE_INTEGRATION_BRIEF.md`
+
+Repository: https://github.com/unknown534g/ABYSS  
+Roblox place ID: `133167205383260`  
+Current isolated source branch: `feature/v2-vertical-slice`  
+Current draft PR: https://github.com/unknown534g/ABYSS/pull/2
+
+## Known project facts to verify, not blindly assume
+
+- The existing Lobby and Prototype_Shallows were rejected by the owner as poor-quality prototypes. Preserve them and their backups.
+- Build new versions side-by-side, e.g. `Prototype_Lobby_v2` and `Prototype_Shallows_v2`. Never replace the old environment during development.
+- Blender MCP previously worked on localhost:9876. Roblox Studio MCP was previously connected to the specified place. Check actual connectivity when the session starts.
+- Local ArtKit_v1 exists and must remain unchanged.
+- Claude previously reported a separate ArtKit_v2 Blender project, ten FBX exports (nine refined meshes plus the v1 tube coral carried over unchanged), and a pending set of close-up renders/contact sheet. The exact v2 folder path was not recorded. Verify the actual files and do not rebuild valid work.
+- The source branch contains a first isolated capture/collection slice and pinned ProfileStore dependency. It is not the whole game and is not yet integrated or runtime-verified in Studio.
+- The source checks on commit `d87971c36e30da889c10d40ac3ea2cdb0292c5fd` passed: Python source-contract tests and StyLua verification. GitHub Actions run: https://github.com/unknown534g/ABYSS/actions/runs/50560226965
+- The Gemini review workflow completed, but its actual Gemini review step was skipped because `GEMINI_API_KEY` was absent. Do not describe this as a Gemini review.
+- No Studio Play test, multi-player test, Luau strict type analysis, or real DataStore persistence test has been established by those CI checks.
+
+## Work continuously in this order
+
+### 1. Reconcile and protect the current state
+
+- Check the current git branch and latest commits; do not overwrite newer work.
+- Inspect the live Studio hierarchy and current Blender scene.
+- Confirm the place ID before editing.
+- Confirm the existing lobby, Shallows, scripts, assets, and backups are intact.
+- Check whether `ArtKit_v2.blend`, all ten FBX files, and any renders actually exist; record exact paths and file sizes.
+- If a tool is disconnected, diagnose/reconnect it where possible. If Claude's own usage limit is active, it cannot be bypassed: save a precise checkpoint and resume from it when available.
+
+### 2. Finish the art foundation and build the real map
+
+- Resume the existing ArtKit_v2 files. Do not rebuild v1 or overwrite v2.
+- Finish clear front, side, and three-quarter close-up renders for each asset plus a readable full-kit contact sheet. Report triangle counts and palette hex values.
+- Improve weak or obviously procedural shapes rather than accepting them as final.
+- Build a strong visual bible consistent with `STYLE_GUIDE.md`.
+- Build a genuinely attractive new central hub and Shallows environment with paths, elevation, landmarks, exploration routes, creature habitats, hoverboard lanes, and clear navigation.
+- Continue all six distinct worlds: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Each needs its own layout, palette, landmarks, terrain language, atmosphere, and gameplay purpose; do not simply recolor one map six times.
+- Use custom Blender assets and optimize mesh complexity, collisions, and part counts.
+- Build side-by-side in isolated v2 collections/folders. Never destroy the old map.
+- Show actual Blender renders and actual in-game Studio screenshots at normal player scale. A Blender-only object is not yet a Roblox-integrated asset.
+
+### 3. Complete and integrate gameplay
+
+- Inspect the current v2 source slice and integrate it only into isolated v2 folders, following `CLAUDE_INTEGRATION_BRIEF.md`.
+- Do not sync the whole repository into Studio. Copy only the needed source files and pinned dependency.
+- Keep ProfileStore Mock enabled for ordinary Studio runs. Do not use production player data for tests.
+- Replace the temporary same-model prompt reset with a server-owned creature spawn/population system.
+- Verify the full capture-to-reward-to-collection flow in Play mode before expanding it.
+- Build at least 24 distinctive creatures, approximately four per world, with unique visual identities, names, rarity, catch difficulty, rewards, spawn configuration, collection records, and appropriate NPC behavior.
+- Implement the collection book, inventory, coins, reliable saving, equipment, upgrades, zone unlocks, quests, daily rewards, and clear player onboarding.
+- Implement Harpoon, Capture Net, Abyss Trap, Sonar, Shockwave, and late-game Abyssal Core as distinct skills/tools.
+- Implement hoverboards with mount/dismount, steering, acceleration, braking, boost, board tiers, customization, trails, and safe character respawn behavior.
+- Build the complete responsive left-side simulator UI and all requested functional panels. Do not leave navigation buttons as decoration.
+- Add trading/social systems only after core state, ownership, and multiplayer validation are reliable.
+- Monetization is optional and comes last. Never invent GamePass IDs/prices; verify ownership on the server and keep free progression worthwhile.
+
+### 4. Engineer defensively
+
+- Keep code modular and use strict Luau types where practical.
+- Treat all client data as untrusted. Validate and rate-limit every remote on the server.
+- Server-authoritatively calculate captures, rewards, inventory, currency, purchases, and unlocks.
+- Guard against duplicate rewards, simultaneous interactions, stale character references, player disconnects, respawns, profile session ending, malformed data, save errors, and remote spam.
+- Use the pinned ProfileStore library rather than inventing custom session locks.
+- Test data persistence only in a separate unpublished test place with an isolated DataStore name and explicit test configuration. Keep mock mode on in ordinary Studio sessions.
+- Optimize for low-end devices and mobile: mesh/part counts, collisions, streaming, lighting, particles, memory, UI scale, touch controls, and load times.
+- Use current Roblox documentation if an API is uncertain. Never guess at API behavior.
+
+### 5. Test, inspect, and fix
+
+After each meaningful milestone:
+- Run all available source tests and format checks.
+- Open Roblox Studio Play mode and verify actual behavior.
+- Test normal, failure, edge, respawn, disconnect, and multi-player paths where applicable.
+- Inspect Output and fix real errors/warnings.
+- Capture evidence: screenshots, log excerpts, test results, and exact files/instances changed.
+- Inspect map screenshots at player scale; look for empty areas, repeated forms, poor navigation, primitive geometry, visual clutter, and performance issues. Redesign weak sections before calling them finished.
+- Review mobile UI at a narrow viewport and test touch behavior.
+- Never mark a feature complete merely because scripts or assets exist.
+
+## Work without unnecessary pauses
+
+- Do not ask the owner to make ordinary design or implementation decisions already covered by these specifications.
+- Do not stop after writing a plan; execute the next task.
+- Do not stop at the first blocker. Diagnose it, try a safe alternative, and keep moving on independent tasks.
+- Do not wait for owner feedback between routine reversible tasks. Continue other safe tasks while a visual review or external approval is pending.
+- Maintain a checklist and update `TASKS.md`, `PROJECT_STATE.md`, `CURRENT_HANDOFF.md`, and `implementation/v2/STATUS.md` with verified progress.
+- Save Blender files, source files, and Studio changes frequently. Maintain versioned backups and avoid destructive overwrite.
+- At every handoff, state the exact current step, exact paths, completed tests, remaining blockers, and the next executable action. Do not repeat completed work when resuming.
+
+## Actions that still require explicit owner approval
+
+Continue all safe local work, reversible Studio development, side-by-side prototypes, and code changes autonomously. Do not:
+- Delete old maps, scripts, assets, or backups.
+- Replace the current production map or move v2 into the production hierarchy.
+- Publish the experience.
+- Spend Robux or configure/publish paid products.
+- Use production DataStores for tests or change live player data/economy.
+- Perform any external asset upload or other irreversible action that the owner has not explicitly approved.
+
+When one of these approval-only actions becomes a dependency, prepare everything possible beforehand and continue unrelated safe work. Do not halt the entire project over it.
+
+## Definition of done
+
+Do not call ABYSS complete until the actual Roblox place contains and Play-tests a polished hub and six distinct walkable zones, at least 24 unique creatures, capture/collection, progression/economy, hoverboards, the full working left-side UI, quests/rewards, reliable persistence, multiplayer behavior, and mobile support, with no known critical bugs.
+
+The final report must separate:
+1. Built locally in Blender.
+2. Exported locally.
+3. Imported into Roblox Studio.
+4. Integrated into the live place hierarchy.
+5. Verified in Play mode.
+6. Not done / blocked / awaiting owner approval.
+
+Never claim perfection or completion without evidence.
+
+## Start now
+
+Read the current documents, inspect the real files and tools, verify ArtKit_v2 without rebuilding it, and continue the highest-priority unfinished work. Build ABYSS rather than describing it.
