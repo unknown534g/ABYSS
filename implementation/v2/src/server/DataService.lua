@@ -44,6 +44,7 @@ local dirty: {[number]: boolean} = {}
 local generations: {[number]: number} = {}
 local sessionTokens: {[number]: string} = {}
 local sessionLost: {[number]: boolean} = {}
+local profileClosing: {[number]: boolean} = {}
 local saving: {[number]: boolean} = {}
 
 local function isFiniteNumber(value: any): boolean
@@ -231,6 +232,7 @@ function DataService:Load(player: Player): boolean
     generations[userId] = 0
     sessionTokens[userId] = token
     sessionLost[userId] = nil
+    profileClosing[userId] = nil
     return true
 end
 
@@ -247,6 +249,9 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
     local profile = profiles[userId]
     if sessionLost[userId] then
         return false, "Your data session expired. Please rejoin."
+    end
+    if profileClosing[userId] then
+        return false, "Your data session is closing. Please rejoin."
     end
     if not profile then
         return false, "Data is still loading."
@@ -274,6 +279,10 @@ end
 
 function DataService:Save(player: Player, releaseSession: boolean?): boolean
     local userId = player.UserId
+    local release = releaseSession == true
+    if release then
+        profileClosing[userId] = true
+    end
 
     while saving[userId] do
         task.wait(0.1)
@@ -284,6 +293,9 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
     local token = sessionTokens[userId]
     if not profile or not token then
         saving[userId] = nil
+        if release and profile == nil then
+            profileClosing[userId] = nil
+        end
         return profile == nil
     end
 
@@ -291,7 +303,6 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
     local generationAtStart = generations[userId] or 0
     local key = "Player_" .. tostring(userId)
     local saved = false
-    local release = releaseSession == true
 
     for attempt = 1, Config.Saving.RetryCount do
         local now = os.time()
@@ -342,6 +353,7 @@ function DataService:Save(player: Player, releaseSession: boolean?): boolean
         generations[userId] = nil
         sessionTokens[userId] = nil
         sessionLost[userId] = nil
+        profileClosing[userId] = nil
     elseif saved and (generations[userId] or 0) == generationAtStart then
         dirty[userId] = false
     end
