@@ -73,7 +73,7 @@ local function sanitize(raw: any): PlayerData
     end
 
     if isFiniteNumber(raw.Coins) and raw.Coins >= 0 then
-        clean.Coins = math.clamp(math.floor(raw.Coins), 0, 1_000_000_000)
+        clean.Coins = math.clamp(math.floor(raw.Coins), 0, Config.Profile.MaxCoins)
     end
 
     if type(raw.Creatures) == "table" then
@@ -82,7 +82,7 @@ local function sanitize(raw: any): PlayerData
             if type(record) == "table"
                 and type(record.CreatureId) == "string"
                 and CreatureCatalog[record.CreatureId] ~= nil
-                and #clean.Creatures < 500 then
+                and #clean.Creatures < Config.Profile.MaxCreatures then
                 local uid = if type(record.Uid) == "string" and #record.Uid > 0
                     then record.Uid
                     else HttpService:GenerateGUID(false)
@@ -108,7 +108,7 @@ local function sanitize(raw: any): PlayerData
         for key in pairs(clean.Upgrades) do
             local value = raw.Upgrades[key]
             if isFiniteNumber(value) then
-                clean.Upgrades[key] = math.clamp(math.floor(value), 0, 100)
+                clean.Upgrades[key] = math.clamp(math.floor(value), 0, Config.Profile.MaxUpgradeLevel)
             end
         end
     end
@@ -246,7 +246,7 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
     if not profile then
         return false, "Data is still loading."
     end
-    if #profile.Creatures >= 500 then
+    if #profile.Creatures >= Config.Profile.MaxCreatures then
         return false, "Your collection is full."
     end
     if type(creatureId) ~= "string" or CreatureCatalog[creatureId] == nil then
@@ -261,7 +261,7 @@ function DataService:GrantCapture(player: Player, creatureId: string, coins: num
         CreatureId = creatureId,
         CapturedAt = os.time(),
     })
-    profile.Coins = math.clamp(profile.Coins + math.floor(coins), 0, 1_000_000_000)
+    profile.Coins = math.clamp(profile.Coins + math.floor(coins), 0, Config.Profile.MaxCoins)
     dirty[userId] = true
     generations[userId] = (generations[userId] or 0) + 1
     return true
