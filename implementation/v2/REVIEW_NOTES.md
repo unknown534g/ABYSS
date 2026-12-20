@@ -18,6 +18,16 @@ Scope: static source inspection plus GitHub CI logs where available. No Roblox S
 - Added Python source-contract tests and a GitHub Actions workflow for source checks.
 - Added a Gemini PR review workflow that skips cleanly when the credential is missing. The review step remains skipped until `GEMINI_API_KEY` is configured.
 
+## Additional safety fix from independent static review
+
+### High: real DataStore access was previously selected implicitly outside Studio
+
+The earlier adapter selected ProfileStore.Mock only when `RunService:IsStudio()` was true. If the v2 bootstrap were accidentally enabled in a non-Studio server, ProfileStore would use the real DataStore despite the test-oriented store name.
+
+**Fix applied on the feature branch:** ProfileStore.Mock is now selected by default in every environment. Real DataStore access requires both an explicit `AllowLiveDataStore = true` setting and an exact non-production `LiveDataStorePlaceId` match. The adapter also refuses the production PlaceId and requires a store name containing `TEST`.
+
+**Regression coverage added:** source-contract checks verify the deny-by-default configuration and explicit place/store guards. Roblox runtime tests are still required to validate the behavior in Studio and an isolated test place.
+
 ## Current findings and release gates
 
 ### High: ABYSS integration has not been runtime-tested
