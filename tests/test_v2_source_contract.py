@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -12,6 +13,60 @@ VENDOR = ROOT / "implementation" / "v2" / "vendor"
 
 def read(relative_path: str) -> str:
     return (ROOT / relative_path).read_text(encoding="utf-8")
+
+
+
+class RojoProjectSafetyTests(unittest.TestCase):
+    def test_rojo_mapping_is_bound_to_the_abss_place(self) -> None:
+        project = json.loads(read("default.project.json"))
+        self.assertEqual(project["placeId"], 133167205383260)
+        self.assertEqual(project["gameId"], 10790568813)
+        self.assertEqual(project["servePlaceIds"], [133167205383260])
+
+    def test_all_mapped_containers_preserve_unmapped_studio_instances(self) -> None:
+        project = json.loads(read("default.project.json"))
+        visited: list[dict] = []
+
+        def walk(node: dict) -> None:
+            if "$className" in node:
+                visited.append(node)
+                self.assertIs(
+                    node.get("$ignoreUnknownInstances"),
+                    True,
+                    "Every mapped container must preserve unknown Studio instances.",
+                )
+            for key, value in node.items():
+                if not key.startswith("$") and isinstance(value, dict):
+                    walk(value)
+
+        walk(project["tree"])
+        self.assertGreater(len(visited), 0)
+
+    def test_rojo_project_maps_only_isolated_v2_scripts(self) -> None:
+        project = json.loads(read("default.project.json"))
+        encoded = json.dumps(project)
+        for forbidden in ('"Workspace"', '"Lighting"', '"Terrain"', '"StarterGui"'):
+            self.assertNotIn(forbidden, encoded)
+
+        for required in (
+            "implementation/v2/src/shared/Config.lua",
+            "implementation/v2/src/shared/CreatureCatalog.lua",
+            "implementation/v2/src/server/DataService.lua",
+            "implementation/v2/src/server/CaptureService.lua",
+            "implementation/v2/src/server/Main.server.lua",
+            "implementation/v2/src/client/Main.client.lua",
+            "implementation/v2/vendor/ProfileStore.luau",
+        ):
+            self.assertIn(required, encoded)
+
+    def test_rojo_bootstraps_are_disabled_until_studio_validation(self) -> None:
+        project = json.loads(read("default.project.json"))
+        server_main = project["tree"]["ServerScriptService"]["ABYSS_V2"]["Main"]
+        client_main = (
+            project["tree"]["StarterPlayer"]["StarterPlayerScripts"]["ABYSS_V2"]["Main"]
+        )
+        self.assertIs(server_main["$properties"]["Disabled"], True)
+        self.assertIs(client_main["$properties"]["Disabled"], True)
 
 
 class ConfigurationTests(unittest.TestCase):
