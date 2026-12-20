@@ -74,6 +74,7 @@ Read `DEVELOPMENT_TOOLCHAIN.md` before installing or connecting tools. The repos
 - Confirm that Claude can enumerate the open Studio place and read its PlaceId before making edits.
 - Blender MCP remains a separate connection and must also be verified when Blender work is needed.
 - Claude remains the only agent allowed to write to the live Studio session.
+- If Roblox Studio exposes the Playtest Agent under File → Beta Features, enable it and use it as a separate bounded gameplay tester for repeatable smoke tests. Keep it read/test-only: it must not edit scripts, build the map, alter settings, upload, or publish. See `DEVELOPMENT_TOOLCHAIN.md`. Do not count its output as human acceptance or as proof of persistence/multiplayer/mobile correctness.
 
 ### Rojo safeguards
 
