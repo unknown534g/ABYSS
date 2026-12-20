@@ -24,7 +24,7 @@ The target is a **complete, polished Roblox game**, not a technical demo. Player
 
 ## Current direction
 
-The owner has said the current map, overall design, and UI quality are not acceptable. Treat existing world art and the basic HUD as prototypes, not as the final visual foundation. Preserve the existing work and backups. Build new visual prototypes alongside the existing map first, then replace old content only after the owner has reviewed and approved the replacement.
+The owner has explicitly rejected the existing Lobby and Prototype_Shallows as the final map. They are deprecated legacy prototypes and must not be used, polished, or copied as the final environment. Build a completely new Hub/Lobby and all six new stages from scratch under `Workspace.ABYSS_V2_World` (or a documented equivalent), following `WORLD_REBUILD_SPEC.md`. The new Hub becomes the intended v2 spawn destination after basic Play testing. Preserve the old map and backups untouched as rollback/reference material; explicit owner approval is required only before deleting legacy content or publishing, not before ordinary creation of the new world.
 
 The capture code is early groundwork only. Its end-to-end success path has not yet been confirmed by the owner.
 
@@ -34,12 +34,13 @@ Read these before making a change:
 1. `AGENTS.md` - contributor rules and quality bar.
 2. `GAME_DESIGN.md` - full product and art direction.
 3. `STYLE_GUIDE.md` - visual identity and asset acceptance.
-4. `HOVERBOARD_SPEC.md` - hoverboard movement and progression contract.
-5. `SIMULATOR_UI_SPEC.md` - simulator rail, Gamepasses, and UI panels.
-6. `PROJECT_STATE.md` - recorded Roblox Studio state and evidence.
-7. `TASKS.md` - full-game roadmap and current priorities.
-8. `AI_WORKFLOW.md` - collaboration and handoff process.
-9. `CURRENT_HANDOFF.md` - latest resume point.
+4. `WORLD_REBUILD_SPEC.md` - complete replacement Hub, world map, six stages, and acceptance criteria.
+5. `HOVERBOARD_SPEC.md` - hoverboard movement and progression contract.
+6. `SIMULATOR_UI_SPEC.md` - simulator rail, Gamepasses, and UI panels.
+7. `PROJECT_STATE.md` - recorded Roblox Studio state and evidence.
+8. `TASKS.md` - full-game roadmap and current priorities.
+9. `AI_WORKFLOW.md` - collaboration and handoff process.
+10. `CURRENT_HANDOFF.md` - latest resume point.
 
 ## Development principles
 
@@ -75,3 +76,8 @@ Players walk/run on solid walkable terrain; there is no underwater swimming or o
 
 - [HOVERBOARD_SPEC.md](HOVERBOARD_SPEC.md) - board movement, progression, UI, validation, and tests.
 - [SIMULATOR_UI_SPEC.md](SIMULATOR_UI_SPEC.md) - left-side navigation rail, Gamepasses, Hoverboards, and all simulator panels.
+
+
+## Owner's latest world rebuild directive
+
+The current Lobby and Prototype_Shallows are NOT the map ABYSS will use. They are deprecated legacy content. The new Hub and all six stages must be built as a completely new environment. The full design brief is `WORLD_REBUILD_SPEC.md`. The new Hub is the intended new spawn destination; the old map remains preserved only as rollback/reference. Do not let old prototype preservation delay construction of the new game world.

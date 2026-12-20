@@ -256,3 +256,21 @@ Clicking a button opens a well-designed panel. The main gameplay view remains vi
 
 ### Design acceptance
 The first visual slice must show a character walking on the seabed, then mounting/riding a hoverboard, entering a zone portal, and using the left-side menu. A screenshot or test of swimming is not an acceptance requirement. The owner must see the actual in-game behavior before the movement system and UI are considered approved.
+
+
+## 17. Owner-directed world rebuild — overrides older prototype/migration wording
+
+The owner has explicitly rejected the existing `Workspace.Lobby` and `Workspace.Prototype_Shallows`. They are legacy prototypes and are NOT the game's final map. The final environment must be newly designed and newly built, not a reskin or gradual decoration pass.
+
+- Create a clean `Workspace.ABYSS_V2_World` hierarchy (or document a technically necessary equivalent) with a new `Hub` and all six new zone stages.
+- Do not copy the existing Lobby or Shallows layout, geometry, composition, proportions, portal arrangement, or asset placement.
+- The legacy map may be inspected only for compatibility facts and preserved as rollback/reference. Do not spend development time polishing or extending it.
+- The NEW Hub is the intended final central lobby and v2 default spawn destination after its basic spawn/navigation test passes.
+- Build every stage in `WORLD_REBUILD_SPEC.md`: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench.
+- Each stage must be a substantial playable area with an entrance, readable main route, optional discovery route, landmark, creature habitats, quest/objective point, safe exit/return route, and hoverboard-friendly paths.
+- Each stage must have its own macro silhouette, path topology, elevation, landmark family, flora/architecture, and lighting identity. Six recolors of one map do not satisfy the design.
+- Build the entire new world to the shared cartoon low-poly quality bar; don't leave five stages as empty blockouts while calling the world built.
+- Keep the legacy world and backups intact until the owner explicitly approves cleanup. The new Hub and stages themselves do not require repeated per-step approval; build them autonomously and present actual in-game screenshots and Play-test evidence at meaningful milestones.
+- The new loading screen must transition into the NEW Hub, never the rejected legacy Lobby.
+
+The detailed build brief and acceptance criteria are in [WORLD_REBUILD_SPEC.md](WORLD_REBUILD_SPEC.md). Where an older section suggests waiting for prototype acceptance before even beginning the new stage construction, this owner directive takes precedence. Review is required before destructive cleanup/publication, not before creating the new world.

@@ -148,3 +148,26 @@ The quality bar applies to the complete game, not just the first zone.
 
 ### Required style review
 Review screenshots of the player walking, riding a hoverboard, opening the left menu, and viewing the Gamepasses panel. Judge at actual gameplay scale on desktop and a mobile layout.
+
+
+## 9. Mandatory full-world rebuild and legacy-map rejection
+
+The owner has explicitly rejected the current Lobby and Shallows map. They are NOT the final environment. This is a complete redesign requirement.
+
+- Never treat `Workspace.Lobby` or `Workspace.Prototype_Shallows` as the target environment.
+- Do not copy their layout, geometry, composition, portal placement, proportions, terrain design, or prop arrangement.
+- Do not make a new map by merely renaming, recoloring, decorating, or expanding the old map.
+- Preserve the old environment unchanged as legacy rollback/reference material. Its preservation is not permission to use it as final content.
+- Build a completely new central Hub/Lobby and all six stages in `WORLD_REBUILD_SPEC.md`.
+- The new Hub must have a recognizable visual centerpiece, a composed spawn vista, readable six-gate navigation, distinct services, a hoverboard area, layered architecture, and carefully designed paths.
+- Each of the six stages must have its own macro silhouette, path network, elevation rhythm, environment art families, signature landmark, creature habitats, points of interest, and return route.
+- Use custom Blender meshes for visible hero assets, architecture, portals, coral, rock, kelp, and signature props. Simple Parts may be used for invisible collision/support, but not as the visible final design for major art.
+- Avoid filler decoration. Every repeated asset family must have controlled variation in scale, rotation, silhouette, and placement. Compose the world intentionally from foreground, midground, and distant focal points.
+- Capture actual Roblox Play-mode screenshots at normal player scale. A screenshot from Blender alone, a Studio hierarchy listing, or a distant aerial-only view is not sufficient proof of quality.
+- The loading screen must lead into the new Hub. It must not reveal or spawn players into the rejected legacy Lobby.
+- Do not stop all development to wait for aesthetic approval of every asset. Build the new world autonomously, run visual and gameplay checks, and present representative evidence at meaningful milestones. Only destructive cleanup of the legacy map, publishing, or irreversible external actions require explicit approval.
+
+
+## Owner override — Hub design (2026-12-20)
+
+For the current Hub, follow `MODERN_SIMULATOR_VISUAL_SPEC.md`. The owner rejects portal pads, portal arches, six-portal rings, and generic 2019 simulator lobbies. Use a connected modern simulator town with custom buildings and physical zone routes. This overrides earlier references in this guide to portal architecture for the Hub. Pet Simulator 99 is a broad quality benchmark only; do not copy its map, assets, branding, or UI.

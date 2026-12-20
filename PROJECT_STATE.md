@@ -278,3 +278,46 @@ The owner clarified the intended core game mechanics:
 - Context7 research checked Roblox's client-server security guidance and MarketplaceService Gamepass APIs. Remote inputs must be validated/rate-limited server-side; Gamepass benefits must rely on server-side ownership checks, not client-reported purchase state. References: [Client-server boundary security](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Passes](https://create.roblox.com/docs/production/monetization/passes), and [MarketplaceService](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService).
 - Added HOVERBOARD_SPEC.md and SIMULATOR_UI_SPEC.md. These are detailed design/implementation specifications, not implemented game systems.
 - Created GitHub issue #1 for the immediate ArtKit_v2 resume task: https://github.com/unknown534g/ABYSS/issues/1
+
+
+## Owner directive: rebuild the entire playable world from scratch (2026-12-20)
+
+The owner explicitly rejected the current `Workspace.Lobby` and `Workspace.Prototype_Shallows` as the environment ABYSS will use. They are deprecated legacy prototypes. They must not be polished into the final map, extended as the final world, or used as the design/layout base. Preserve them unchanged as rollback/reference material only.
+
+The new intended game world must be built under `Workspace.ABYSS_V2_World` (or a documented equivalent) with:
+- A completely new central Hub/Lobby that becomes the v2 default spawn destination after its basic Play-mode checks.
+- Six distinct complete stages: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench.
+- Each stage with its own macro silhouette, path network, elevation, unique landmark, optional discovery route, creature habitats, quest/objective point, safe exit/return route, and hoverboard-friendly paths.
+- A consistent bright, colorful, polished cartoon low-poly identity with custom Blender hero assets and no primitive blockout as finished visible art.
+- Six readable world gates in the new Hub and correct gate/return behavior.
+- The custom loading screen must lead into the new Hub, never the rejected legacy Lobby.
+
+The detailed specification and acceptance checklist are in `WORLD_REBUILD_SPEC.md`. This directive overrides older notes that describe the new Hub/Shallows only as optional side-by-side prototypes or imply that world building must wait for a separate visual approval. Build the new world autonomously and present actual in-game screenshots and Play-test evidence at meaningful milestones. The owner must explicitly approve destructive deletion of old maps/backups and publication, but ordinary creation of the new Hub/stages does not require repeated approval.
+
+## Latest loading-screen checkpoint (2026-12-20)
+
+Claude reportedly created the custom ABYSS loading screen. The owner noted that the screenshot was taken mid-fade, revealing the legacy Lobby behind it. The early opaque loading frame and the correct final transition into the NEW Hub still need testing. Do not spend the next session redoing the loading screen from scratch; verify its saved implementation, correct any real transition issue, and make its destination the new Hub.
+
+
+## Additional source work prepared while Claude usage is unavailable (2026-12-20)
+
+Current source branch: `feature/v2-vertical-slice`  
+Current PR: https://github.com/unknown534g/ABYSS/pull/2  
+Latest known source commit at this handoff: `702153d10215a39a22ef167e9d361ee87bec6a0c`
+
+### Changes in source control only
+
+- ProfileStore.Mock is now the default in every environment. Live DataStore access is denied unless a dedicated non-production test PlaceId is explicitly allowlisted; mismatched and production PlaceIds fail closed.
+- Added `CreatureSpawnService.lua`: one active creature per tagged spawn point, zone-weighted selection using catalog SpawnWeight, validated templates under `ServerStorage/ABYSS_V2/Creatures`, and fresh-instance respawn after successful capture.
+- Successful capture now consumes/destroys the current creature model. The spawn manager creates a fresh instance instead of re-enabling the same model.
+- Capture feedback is sent through a protected helper so a disconnect-time FireClient error does not strand the creature as permanently busy.
+- Added spawn service to the isolated v2 Rojo mapping, server startup order, test plan, README, and source-contract tests.
+- Added documentation for Roblox Studio's optional Playtest Agent Beta. If available under File → Beta Features, use it as a bounded gameplay tester, not as a second code/map writer. Claude remains the only live Studio writer.
+- Added `RUSHERAI_BACKEND_REVIEW_PACKET.md` for independent manual review. RusherAI returned a high-load message; no RusherAI review has been received or claimed. The repository is private, so upload the packet file directly to a reviewer; never make the repo public just for a review.
+
+### Verification gates
+
+- Latest known source CI run: https://github.com/unknown534g/ABYSS/actions/runs/50645967677 (queued at handoff time; confirm final result before integrating).
+- Gemini workflow: https://github.com/unknown534g/ABYSS/actions/runs/50645967920 (check whether the review step ran or was skipped; a green workflow with a skipped review is not an independent review).
+- No new code has been integrated into Roblox Studio. No Blender files were edited. No map, assets, old scripts, backups, production data, monetization products, or published game were changed.
+- Runtime acceptance still requires actual creature Model templates, tagged spawn points in the new world, Play-mode capture/respawn, multiplayer, mobile, and isolated test-place persistence checks.

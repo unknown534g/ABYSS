@@ -1,0 +1,82 @@
+{
+  "name": "ABYSS v2 source integration",
+  "placeId": 133167205383260,
+  "gameId": 10790568813,
+  "servePlaceIds": [
+    133167205383260
+  ],
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
+      "ABYSS_V2": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Shared": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "Config": {
+            "$path": "implementation/v2/src/shared/Config.lua"
+          },
+          "CreatureCatalog": {
+            "$path": "implementation/v2/src/shared/CreatureCatalog.lua"
+          }
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "ABYSS_V2": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Vendor": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "ProfileStore": {
+            "$path": "implementation/v2/vendor/ProfileStore.luau"
+          }
+        },
+        "Services": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "DataService": {
+            "$path": "implementation/v2/src/server/DataService.lua"
+          },
+          "CaptureService": {
+            "$path": "implementation/v2/src/server/CaptureService.lua"
+          },
+          "CreatureSpawnService": {
+            "$path": "implementation/v2/src/server/CreatureSpawnService.lua"
+          }
+        },
+        "Main": {
+          "$path": "implementation/v2/src/server/Main.server.lua",
+          "$properties": {
+            "Disabled": true
+          }
+        }
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$ignoreUnknownInstances": true,
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "$ignoreUnknownInstances": true,
+        "ABYSS_V2": {
+          "$className": "Folder",
+          "$ignoreUnknownInstances": true,
+          "Main": {
+            "$path": "implementation/v2/src/client/Main.client.lua",
+            "$properties": {
+              "Disabled": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -8,11 +8,13 @@
 
 ## Immediate checkpoint
 
-Claude's five-hour usage limit has now run out. An earlier notice said it resets at 5:20 AM. Check the current Claude interface for the actual reset/availability. Do not assume it has reset.
+Claude's usage limit ran out during the latest session. Check Claude's own interface for current availability; do not assume a reset time.
 
-**Most recent local work:** Claude reports it created ArtKit_v2 in Blender, saved ArtKit_v2.blend, and exported ten FBX files. It was about to render each mesh from front, side, and three-quarter views and create a full-kit contact sheet when its usage limit ran out. Render completion is unconfirmed.
+**Latest reported local work:** Claude created a custom ABYSS join/loading screen. The owner reported that the screenshot was captured mid-fade, so the legacy Lobby was visible through the loading screen. The early loading frame and final transition are not yet visually verified. Claude had not built or shown the replacement Hub, new Shallows, or the other stages before the usage interruption.
 
-**Do not rebuild ArtKit_v2.** Resume by verifying the existing .blend and FBX files, finish the pending renders, and show the visual results to the owner.
+**Important:** The old Lobby and old Prototype_Shallows are explicitly rejected and are NOT the final game map. Their remaining unchanged is expected only because the new world has not yet been built. Do not polish, reuse, or extend them. Keep them intact as rollback/reference only.
+
+ArtKit_v2 was previously reported as saved with ten FBX exports; exact files and renders still require direct verification. Do not rebuild valid v2 assets.
 
 ## Required documents on resume
 
@@ -181,3 +183,68 @@ These define walking/hoverboard traversal and the left-side menu/Gamepasses/Hove
 
 ### Next ChatGPT action
 When Claude returns with ArtKit_v2 renders, inspect the screenshots/paths and review the quality against STYLE_GUIDE.md. Keep the build order: ArtKit preview -> owner review -> Shallows_v2 -> hoverboard prototype and simulator UI in Roblox -> new hub -> full game systems. Do not claim to control Claude's usage limit or local MCP session.
+
+
+## Latest owner directive — complete replacement world (highest priority)
+
+The owner explicitly clarified that the current map is NOT the map ABYSS will use. This overrides older handoff language that could be interpreted as merely polishing the old Lobby or waiting for approval before beginning the new stage construction.
+
+- Treat `Workspace.Lobby` and `Workspace.Prototype_Shallows` as deprecated legacy prototypes, not final content.
+- Do not copy their layout, geometry, composition, portal placement, or design language.
+- Create a completely new world under `Workspace.ABYSS_V2_World` (or a documented equivalent): a new Hub/Lobby plus all six stages described in `WORLD_REBUILD_SPEC.md`.
+- Build the new Hub as the intended v2 default spawn destination and make the loading screen transition into it.
+- Build all six stages: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Each needs its own recognizable layout, landmark, routes, creature habitats, quest/objective area, and exit/return route.
+- The world must be colorful, high-quality cartoon low-poly, handcrafted, detailed, and readable. No primitive blockout or recolored old map as final.
+- Continue autonomously through the build. Show actual in-game screenshots and Play-test results at meaningful milestones. Do not ask for approval after every normal reversible step.
+- Preserve the old hierarchy and backups; do not delete legacy content or publish without explicit approval.
+
+### Exact next session sequence
+
+1. Reopen the latest project state and confirm the correct Roblox place and current branch.
+2. Confirm the loading screen files exist, save them, and do one short Play test: capture the early fully opaque screen, then the finished fade into the new Hub once it exists. Do not spend the full session redesigning a loading screen that is already built.
+3. Verify ArtKit_v2 files/exports and finish any missing close-up renders. Reuse valid existing assets.
+4. Immediately start the new Hub and new Shallows in `ABYSS_V2_World`, using the full requirements in `WORLD_REBUILD_SPEC.md`. Do not wait for an owner preview before beginning this construction.
+5. Establish the final quality bar with actual Roblox player-scale views, then build Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Do not stop after the Hub or Shallows prototype.
+6. Connect the six gates, stage progression, spawn/return behavior, and hoverboard-friendly routes.
+7. Update this handoff with exact completed Studio instances, saved files, screenshots, and tests. Clearly state what remains.
+
+
+## Additional source work prepared while Claude usage is unavailable (2026-12-20)
+
+Current source branch: `feature/v2-vertical-slice`  
+Current PR: https://github.com/unknown534g/ABYSS/pull/2  
+Latest known source commit at this handoff: `702153d10215a39a22ef167e9d361ee87bec6a0c`
+
+### Changes in source control only
+
+- ProfileStore.Mock is now the default in every environment. Live DataStore access is denied unless a dedicated non-production test PlaceId is explicitly allowlisted; mismatched and production PlaceIds fail closed.
+- Added `CreatureSpawnService.lua`: one active creature per tagged spawn point, zone-weighted selection using catalog SpawnWeight, validated templates under `ServerStorage/ABYSS_V2/Creatures`, and fresh-instance respawn after successful capture.
+- Successful capture now consumes/destroys the current creature model. The spawn manager creates a fresh instance instead of re-enabling the same model.
+- Capture feedback is sent through a protected helper so a disconnect-time FireClient error does not strand the creature as permanently busy.
+- Added spawn service to the isolated v2 Rojo mapping, server startup order, test plan, README, and source-contract tests.
+- Added documentation for Roblox Studio's optional Playtest Agent Beta. If available under File → Beta Features, use it as a bounded gameplay tester, not as a second code/map writer. Claude remains the only live Studio writer.
+- Added `RUSHERAI_BACKEND_REVIEW_PACKET.md` for independent manual review. RusherAI returned a high-load message; no RusherAI review has been received or claimed. The repository is private, so upload the packet file directly to a reviewer; never make the repo public just for a review.
+
+### Verification gates
+
+- Latest known source CI run: https://github.com/unknown534g/ABYSS/actions/runs/50645967677 (queued at handoff time; confirm final result before integrating).
+- Gemini workflow: https://github.com/unknown534g/ABYSS/actions/runs/50645967920 (check whether the review step ran or was skipped; a green workflow with a skipped review is not an independent review).
+- No new code has been integrated into Roblox Studio. No Blender files were edited. No map, assets, old scripts, backups, production data, monetization products, or published game were changed.
+- Runtime acceptance still requires actual creature Model templates, tagged spawn points in the new world, Play-mode capture/respawn, multiplayer, mobile, and isolated test-place persistence checks.
+
+
+## Latest Studio report — Hub blockout and terrain diagnosis (2026-12-20)
+
+Owner relayed Claude's latest report. Treat these as reported observations, not independently verified by ChatGPT:
+
+- New Hub is under `Workspace.ABYSS_V2_World`; earlier Edit-mode inspection reported 22 Models / 22 MeshParts, subsequently unwrapped into 22 anchored mesh children.
+- The Hub's six portal pads/arches and stacked-cylinder placeholder landmark are explicitly rejected by the owner. Do not continue polishing this composition. Replace it with the no-portals modern simulator-town direction in `MODERN_SIMULATOR_VISUAL_SPEC.md`.
+- Claude reported that unanchored inserted mesh parts fell into the void; anchoring them made all 22 survive one Play test.
+- Claude then found the Hub's FillBall sand base (centered around y=-26, radius 84) buried the plaza/terraces and prevented player ground contact. He was about to clear/rebuild terrain within the Hub bounds when the usage limit was reached.
+- The Hub's player spawn is not yet verified; the legacy Lobby spawn was still active in the last report.
+- No reliable final Play test or usable screenshots have been supplied. Shops, hoverboard showroom, creature gallery, upgrade area, quest area, and six finished zones are not complete.
+- The legacy Lobby and Prototype_Shallows remain preserved and must not be deleted.
+
+### Resume instruction
+
+Read `CLAUDE_TASK.md` first. It contains the bounded immediate execution sequence. `MODERN_SIMULATOR_VISUAL_SPEC.md` is the authoritative Hub art direction. Older portal-plaza instructions are superseded. Do not repeat the prior diagnostic loop; fix the reported terrain obstruction, anchor meshes, establish the Hub spawn, and perform bounded verification before continuing visual rebuilding.

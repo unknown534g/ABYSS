@@ -1,6 +1,8 @@
 # ABYSS - Full Game Roadmap
 
-ABYSS is intended to become a complete, polished multiplayer underwater exploration and creature-collection game. This roadmap is the execution order. Keep the existing prototypes and backups safe while building replacements alongside them.
+**OVERRIDING OWNER DIRECTION:** The existing Lobby and Prototype_Shallows are rejected legacy prototypes and are NOT the final map. Build a completely new Hub/Lobby and all six stages from scratch under `Workspace.ABYSS_V2_World` (or a documented equivalent), following `WORLD_REBUILD_SPEC.md`. Do not reuse the old maps' layout, geometry, composition, or visual language. Preserve old maps and backups unchanged as rollback/reference material; do not waste time polishing them. The new Hub and six stages are the intended final game world.
+
+ABYSS is intended to become a complete, polished multiplayer underwater exploration and creature-collection game. This roadmap is the execution order. The new world must be a true replacement in design and gameplay, while the old prototypes remain safely archived until explicit cleanup approval.
 
 Status: [ ] not started; [~] in progress or not fully verified; [x] implemented and tested for the stated scope; [?] blocked.
 
@@ -15,10 +17,18 @@ Status: [ ] not started; [~] in progress or not fully verified; [x] implemented 
 - [ ] Verify inventory snapshot round-trip with an observable non-default value or server/client test signal.
 - [ ] Confirm the current code baseline and record exact script sources.
 - [ ] Establish a reliable local source/Git workflow after confirming Roblox export/sync method.
+- [x] Add a place-scoped Rojo 7.8.1 manifest for the v2 source slice, restricted to PlaceId 133167205383260.
+- [x] Make every mapped Rojo container preserve unknown Studio instances; add automated guard tests and keep v2 bootstraps disabled by default.
+- [x] Default ProfileStore.Mock in every environment; require an exact non-production test PlaceId allowlist before real DataStore access.
+- [x] Pin Rojo 7.8.1 and StyLua 2.7.0 with Rokit; add VS Code Rojo/Luau LSP workspace recommendations.
+- [x] Add CI validation for Python contracts, StyLua, Rojo build/sourcemap, and Luau LSP analysis; latest run 50643388441 passed.
+- [ ] Install Rokit on the owner's Windows PC, run `rokit install`, install the Rojo Studio plugin, and install the recommended VS Code extensions.
+- [ ] Enable and verify Roblox Studio's built-in MCP Quick Connect with Claude Desktop without deleting the existing working MCP connection.
+- [ ] First local Rojo sync: back up the place, verify the exact PlaceId, inspect Explorer, and confirm old map/scripts/backups remain untouched before enabling either disabled v2 bootstrap.
 
 ## Phase 1: art direction and visual rebuild (highest priority)
 
-The owner says the current map/design/UI are poor. Do not keep adding content to a visual foundation that has been rejected.
+The owner has rejected the current map, Lobby, and basic UI. Do not extend or polish them into the final experience. The entire playable world must be rebuilt from scratch.
 
 - [ ] Produce the ABYSS visual bible: palette, materials, lighting, shape language, scale, creature proportions, iconography, typography, and UI components.
 - [ ] Study quality references for Roblox environments and UI. Analyze composition, readability, and navigation; do not copy assets or layouts.
@@ -27,14 +37,22 @@ The owner says the current map/design/UI are poor. Do not keep adding content to
 - [x] Check ABYSS_Assets for prior exports. Both FBX files exist; no previous .blend was found. Imported ABYSS_CoralRocks_Split.fbx into Recovered_CoralAssets as 8 objects (360 triangles total), leaving original FBX files untouched.
 - [x] Create first local ArtKit_v1 pass: ten individual FBX files, ArtKit_v1.blend, and three contact sheets. Total reported 2,342 triangles. First pass is a blockout-quality foundation and has not been approved as final art.
 - [~] Create ArtKit_v2 as a separate version. Claude reports nine refined meshes plus the original v1 tube coral carried over unchanged, ten FBX exports, and ArtKit_v2.blend saved. Close-up individual renders and the full contact sheet were still pending when Claude's usage limit ran out. Verify files, finish renders, then present for owner review.
-- [ ] Build a new side-by-side hub prototype (for example Prototype_Lobby_v2) with a strong focal landmark, clear walkable paths, distinct shop areas, hoverboard space, and six readable zone gates/portals.
-- [ ] Build a new side-by-side Shallows prototype (for example Prototype_Shallows_v2) with a memorable walkable layout, varied elevation, caverns/arches, hoverboard routes, creature areas, points of interest, and distinct coral/rock formations, after the refined kit is visually reviewed. Do not claim final Blender meshes are placed in Studio until the asset-import/upload step is actually completed and approved.
-- [ ] Replace the primitive/basic visual language with deliberate custom meshes and cohesive materials. Do not use cube clusters as finished art.
+- [ ] Create `Workspace.ABYSS_V2_World` with a clean Hub + Zones hierarchy. The old Lobby and Prototype_Shallows stay untouched as deprecated legacy content.
+- [ ] Build the NEW final Hub/Lobby from scratch: central spawn plaza, large signature landmark, six distinct gates, shops/services, quest/tutorial space, Creature Gallery, social space, and hoverboard station/test loop.
+- [ ] Build ALL six complete stages, not just one starter area: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench. Follow every stage-specific brief in `WORLD_REBUILD_SPEC.md`.
+- [ ] Give every stage an arrival area, main route, optional discovery route, focal landmark, creature habitats, quest/objective point, safe return/exit, and hoverboard-friendly paths.
+- [ ] Build each stage with a distinct macro silhouette, path topology, elevation rhythm, landmarks, prop families, flora, and lighting treatment. No six palette-swapped copies.
+- [ ] Replace primitive/basic visual language with deliberate custom Blender meshes and cohesive materials. Invisible supports/collision may use Parts; visible hero art may not be primitive placeholders.
+- [ ] Integrate the new Hub as the v2 default spawn destination after its basic Play-mode navigation/spawn test. It is the intended final Lobby, not an optional prototype of the old one.
+- [ ] Make every portal lead to the corresponding new stage and provide a working return path to the new Hub.
+- [ ] Do not block world-building while waiting for an owner review of asset previews. Continue safe local/Studio work, and present actual screenshots at meaningful milestones. Owner approval is required before deleting old maps/backups or publishing, not before creating the new world.
 - [ ] Build a complete simulator-style UI prototype: main HUD plus a colorful left-side navigation rail for Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings; include polished panels, icons, toasts, and responsive states.
+- [ ] Build an original premium ABYSS join/loading screen using ReplicatedFirst: colorful cartoon scene, ABYSS logo, subtle animation, genuine essential-asset progress, short gameplay tips, and smooth transition into the hub; follow `LOADING_SCREEN_SPEC.md` and test cold/warm joins plus mobile layouts.
 - [ ] Ensure the UI design is consistent, polished, readable, and works at mobile aspect ratios.
 - [ ] Provide in-game screenshots at normal camera distance and an asset/triangle/performance summary.
-- [ ] Get owner review of the side-by-side prototypes before replacing the current Lobby or Prototype_Shallows.
-- [ ] After approval, migrate the accepted visual prototypes into the production hierarchy while preserving old backups.
+- [ ] Provide actual Roblox Studio screenshots for the new Hub and all six stages at normal player scale; include spawn view, portals, stage routes, hero landmarks, and representative exploration spaces.
+- [ ] Run Play-mode checks for spawning in the new Hub, entering all six stages, walking, hoverboard traversal, boundaries, and returning to Hub.
+- [ ] Keep the old Lobby/Prototype_Shallows and backups recoverable. Do not delete them without explicit owner approval.
 
 ## Phase 2: complete the first polished playable vertical slice
 
@@ -85,6 +103,10 @@ Acceptance: a new player can spawn at the hub, understand the UI, enter the Shal
 - [ ] Add trading with atomic server ownership checks and confirmation from both players.
 - [ ] Add social hub, parties/co-op where useful, and creature display/gallery features.
 - [ ] Add tutorial, settings, accessibility, and reconnect/error messaging.
+- [ ] Build the Shop UI in placeholder mode using `MONETIZATION_SPEC.md`: clear cards with actual benefits/prices, item previews, ownership states, and purchase confirmation flow.
+- [ ] Add contextual offer cards that appear only at relevant moments (for example, while viewing a hoverboard or upgrade), with a clear dismiss control, sensible frequency caps, and no interruption to active gameplay.
+- [ ] Prototype a 2× Coins Boost offer (15 minutes active play, proposed 9 Robux) with exact effect disclosure; also make equivalent boosts earnable through selected quests/milestones.
+- [ ] Keep all product IDs unset and actual paid prompts disabled until the owner approves Creator Dashboard product setup; implement server-side receipt processing and idempotent reward grants before any real Developer Product is sold.
 
 ## Phase 6: audio, optimization, balance, and release readiness
 
@@ -202,3 +224,12 @@ Required visual acceptance for this direction: show an avatar walking, mounting/
 - [x] Verify GitHub integration has admin/maintain/push access to the private ABYSS repository.
 - [x] Confirm Context7 and Superpowers connections (2026-12-20). Context7 is available for current Roblox Creator documentation; use Superpowers for structured implementation and verification where its workflow is exposed.
 - [ ] Connect Figma if the owner wants a dedicated visual-design workspace.
+
+
+## Additional v2 source work (2026-12-20)
+
+- [x] Fail closed on live DataStore access in all environments unless a specific unpublished non-production test PlaceId is explicitly allowlisted.
+- [x] Add a server-owned creature spawn manager with weighted zone pools and fresh-instance respawn.
+- [x] Wire the manager into the isolated v2 Rojo mapping and server bootstrap.
+- [ ] Create final optimized creature Models under ServerStorage.ABYSS_V2.Creatures and tag spawn markers in the new Hub/zones.
+- [ ] Run Roblox Studio Play tests for population caps, captures, fresh respawns, tag removal, multiplayer, and performance.
