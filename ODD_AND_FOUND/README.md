@@ -22,7 +22,7 @@ You are the founder of a small, slightly peculiar detective agency. A new case a
 Choose a case → inspect scenes and objects → read documents and talk to characters → log clues → connect evidence → make a deduction → see the resolution → earn reputation and Case Credits → recruit/develop staff or personalize the office → open another case.
 
 ## Presentation
-A polished 2.5D interface. The agency office is a miniature diorama in a fixed camera composition, with paper dossiers, layered evidence cards, chunky buttons, tactile motion, and 3D objects/characters rendered in ViewportFrames. Players do not walk around a 3D map.
+A polished 2.5D interface. The agency office is a carefully composed illustrated scene with layered depth, paper dossiers, layered evidence cards, chunky buttons and tactile motion. Human characters and coworkers are original hand-drawn 2D illustrations, never Roblox avatars or 3D character models. Use ViewportFrames only for an occasional non-character object when useful. Players do not walk around a 3D map.
 
 ## First playable milestone
 A new player should be able to:
