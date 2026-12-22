@@ -54,3 +54,11 @@ Every case is a self-contained investigation definition with:
 
 ## 7. Replay value
 Replay should come from new authored cases, optional alternate clue paths, collecting case mementos, team composition and challenge goals. Do not rely on randomizing a solution in a way that makes clues contradictory or unfair.
+
+
+## Social modes
+The case system should support two later extensions without changing the solo case definitions:
+- Co-op Investigation: 2–4 players share case progress, discoveries and an evidence board.
+- Case Race: independent runs of the same fixed case version, with server-computed accuracy/evidence score and time as tie-breaker.
+
+Keep all clues available to every player. Treat team roles as presentation helpers, not gates. See `COOP_AND_COMPETITION.md` for full rules.
