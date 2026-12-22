@@ -26,12 +26,14 @@ Do **not** read or follow the old ABYSS documents, scripts, map specs, creature 
 ## Immediate execution order
 
 ### Stage 0 — Reset safely
-1. Confirm the connected Roblox Studio place before editing.
-2. Save a full local backup of the existing ABYSS place as an `.rbxlx` or `.rbxl` file outside the active project, preferably under `C:\Users\selim\ABYSS_Assets\_LegacyBackup\`. Confirm the file exists and is non-empty.
-3. Do not delete the user's local ABYSS source folder, original Blender files, FBX files, or backups.
-4. Clear ABYSS-specific instances and scripts from the active Studio place only after the backup is verified. Remove the old map, terrain, models, old RemoteEvents, scripts, GUIs, folders, and ABYSS-specific runtime setup. Keep only the minimal default infrastructure needed to create QuipClub.
-5. The old Roblox place ID `133167205383260` and universe/game ID `10790568813` belong to ABYSS. **Do not publish QuipClub to that existing experience.** Do not overwrite or update the public/live ABYSS experience. Work locally in Studio and save a separate local QuipClub place file. A new QuipClub Roblox experience must be created/selected before any future publish; owner approval is required.
-6. If Claude's persistent memory feature is available, remove only ABYSS-project-specific memories and replace them with QuipClub. If persistent memory cannot be edited from this session, say so plainly and follow this repository as the sole source of truth. Do not claim memory was deleted unless verified.
+1. Confirm the connected Roblox Studio place and verify its identity.
+2. Save a full local backup of the old ABYSS place as `ABYSS_Pre_QuipClub_Reset.rbxlx` or `.rbxl` under `C:\Users\selim\ABYSS_Assets\_LegacyBackup\`. Confirm the file exists, is non-empty, and can be reopened/validated.
+3. Create a separate local working copy named `QuipClub.rbxlx` using Studio's Save to File As (or equivalent). Close/disconnect the original cloud ABYSS place and open the local QuipClub copy.
+4. Verify the active Studio document is the local QuipClub copy before clearing anything. Do not modify, save, publish, or overwrite the old cloud ABYSS experience.
+5. Clear ABYSS-specific instances and scripts from the local QuipClub copy only. Remove the old map, terrain, models, old RemoteEvents, scripts, GUIs, folders, and ABYSS-specific runtime setup. Keep only minimal default infrastructure needed to create QuipClub.
+6. Do not delete the user's local ABYSS source folder, original Blender files, FBX files, uploaded account assets, or backups. Clear only instances/references in the local QuipClub place.
+7. The old Roblox place ID `133167205383260` and universe/game ID `10790568813` belong to ABYSS. **Never publish QuipClub to that existing experience.** A new QuipClub Roblox experience must be created/selected before any future publish; owner approval is required.
+8. If Claude's persistent memory feature is available, remove only ABYSS-project-specific memories and replace them with QuipClub. If persistent memory cannot be edited from this session, say so plainly and follow this repository as the sole source of truth. Do not claim memory was deleted unless verified.
 
 ### Stage 1 — Build the UI foundation
 1. Set up the new Rojo hierarchy from `default.project.json` and create clean source folders under `src/`.
