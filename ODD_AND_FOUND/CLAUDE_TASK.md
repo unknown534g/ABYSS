@@ -3,22 +3,24 @@
 **This is the only active task entry point for The Clue Bureau project on this branch.**
 
 ## Read in this order
-1. `README.md`
-2. `GAME_DESIGN.md`
-3. `CORE_GAMEPLAY.md`
-4. `COOP_AND_COMPETITION.md`
-5. `AGENCY_AND_STAFF.md`
-6. `PLAYER_IDENTITY_AND_PROGRESSION.md`
-7. `CONTENT_BIBLE.md`
-8. `ONBOARDING_AND_PACING.md`
-9. `BRAND_AND_ASSET_BRIEF.md`
-10. `UI_VISUAL_DESIGN.md`
-11. `ECONOMY_AND_MONETIZATION.md`
-12. `TECHNICAL_ARCHITECTURE.md`
-13. `SAFETY_AND_PRIVACY.md`
-14. `ROADMAP_AND_ACCEPTANCE.md`
-15. `COMPETITIVE_RESEARCH.md`
-16. `PROJECT_STATE.md`
+1. `DECISIONS_AND_FAQ.md`
+2. `README.md`
+3. `GAME_DESIGN.md`
+4. `CORE_GAMEPLAY.md`
+5. `COOP_AND_COMPETITION.md`
+6. `AGENCY_AND_STAFF.md`
+7. `PLAYER_IDENTITY_AND_PROGRESSION.md`
+8. `CONTENT_BIBLE.md`
+9. `ONBOARDING_AND_PACING.md`
+10. `BRAND_AND_ASSET_BRIEF.md`
+11. `UI_VISUAL_DESIGN.md`
+12. `ECONOMY_AND_MONETIZATION.md`
+13. `TECHNICAL_ARCHITECTURE.md`
+14. `SAFETY_AND_PRIVACY.md`
+15. `ROADMAP_AND_ACCEPTANCE.md`
+16. `COMPETITIVE_RESEARCH.md`
+17. `PROJECT_STATE.md`
+18. `DEVELOPMENT_PROMPTS.md`
 
 ## Product decision
 Working title: **The Clue Bureau**  
@@ -68,3 +70,7 @@ Co-op and fair competition follow the roadmap after the first solo case is solid
 
 ## Done means
 A new saved place exists at `D:\ClueBureau.rbxl`; the first case is playable from start to reveal; player progress and chosen identity persist safely in a test environment; the UI works at desktop and phone aspect ratios; no QuipClub project was touched; and remaining work is listed honestly.
+
+
+## Autonomous work requirement
+The repository contains approved defaults, answers and all five staged prompts. Do not ask the owner routine design questions. Follow the stages in order, test and save each stage, then continue automatically while session limits allow. Update `PROJECT_STATE.md` with a precise resumable handoff before stopping.
