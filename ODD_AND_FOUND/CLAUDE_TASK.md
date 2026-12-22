@@ -10,13 +10,14 @@
 5. `PLAYER_IDENTITY_AND_PROGRESSION.md`
 6. `CONTENT_BIBLE.md`
 7. `ONBOARDING_AND_PACING.md`
-8. `UI_VISUAL_DESIGN.md`
-9. `ECONOMY_AND_MONETIZATION.md`
-10. `TECHNICAL_ARCHITECTURE.md`
-11. `SAFETY_AND_PRIVACY.md`
-12. `ROADMAP_AND_ACCEPTANCE.md`
-13. `COMPETITIVE_RESEARCH.md`
-14. `PROJECT_STATE.md`
+8. `BRAND_AND_ASSET_BRIEF.md`
+9. `UI_VISUAL_DESIGN.md`
+10. `ECONOMY_AND_MONETIZATION.md`
+11. `TECHNICAL_ARCHITECTURE.md`
+12. `SAFETY_AND_PRIVACY.md`
+13. `ROADMAP_AND_ACCEPTANCE.md`
+14. `COMPETITIVE_RESEARCH.md`
+15. `PROJECT_STATE.md`
 
 ## Product decision
 Working title: **The Clue Bureau**  
@@ -30,7 +31,7 @@ Audience: broad Roblox audience; keep all stories age-appropriate and non-graphi
 This is not only a sequence of detective puzzles. Players build a recognizable agency of their own: hire and develop a hand-picked team of memorable NPC coworkers, decorate a layered miniature office, develop a detective specialty, collect case mementos, and show visitors their unique agency identity. Cases are curious, funny, and fair-play mysteries, not murder/crime simulations.
 
 ## Project separation — absolute
-- Work only on this The Clue Bureau project.
+- Work only on The Clue Bureau project.
 - Do not open, edit, convert, overwrite, publish, or reuse `D:\QuipClub.rbxl`.
 - Do not reuse QuipClub scripts, code, UI, IDs, remotes, assets, prompts, game logic, or place files.
 - Do not access any unrelated or retired game, place, asset folder, local backup, or cloud experience.
