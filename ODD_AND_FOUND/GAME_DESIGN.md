@@ -53,3 +53,12 @@ Raise agency reputation → recruit and develop coworkers → unlock office spac
 - Red herrings must be explainable and disproven by discoverable evidence, never arbitrary.
 - A player who reads carefully should be able to solve the case without lucky guessing.
 - Reward curiosity, observation and reasoning, not excessive clicking or repetitive grinding.
+
+
+## 9. Social and competitive layer
+The product is solo-first, not solo-only. Players can choose:
+- Solo Cases for a complete independent investigation.
+- Co-op Investigation for 2–4 friends solving one shared case together.
+- Case Race for optional friendly competition on the same fixed case version.
+
+Co-op creates shared discovery and discussion. Case Race compares evidence quality and deduction accuracy; completion time is only a tie-breaker. Neither mode should block solo progress or make players feel inferior for losing. See `COOP_AND_COMPETITION.md`.
