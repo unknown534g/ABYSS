@@ -1,6 +1,6 @@
 # ACTIVE TASK — ODD & FOUND
 
-This branch is dedicated to the new Roblox project **Odd & Found** (working title). The complete and only active product specification is in `ODD_AND_FOUND/`.
+This branch is dedicated to the new Roblox project **The Clue Bureau** (working title). The complete and only active product specification is in `ODD_AND_FOUND/`.
 
 ## Read first
 1. `ODD_AND_FOUND/CLAUDE_TASK.md`
@@ -23,7 +23,7 @@ This branch is dedicated to the new Roblox project **Odd & Found** (working titl
 - Do not open, edit, convert, overwrite, publish, or reuse the existing `D:\QuipClub.rbxl` place.
 - Do not use QuipClub scripts, assets, UI, remotes, IDs, gameplay, or old place files.
 - Do not access any unrelated or retired Roblox project, place, folder, asset library, or backup.
-- Create a separate local place named `D:\OddAndFound.rbxl` from a fresh Baseplate template. Confirm the active Studio document before editing.
+- Create a separate local place named `D:\ClueBureau.rbxl` from a fresh Baseplate template. Confirm the active Studio document before editing.
 - Never publish or spend Robux. Do not create live products or invent product IDs.
 - The game is UI-first with a stylized 2.5D office diorama. It is not a walkable 3D simulator.
 
