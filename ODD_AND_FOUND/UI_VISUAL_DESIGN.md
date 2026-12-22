@@ -4,7 +4,7 @@
 
 **Selected direction: A — Warm Toybox Detective.** This is the visual source of truth for The Clue Bureau. Do not mix in the Bright Paper Pop or Modern Mystery Lab directions.
 
-The game should feel like a beautifully crafted miniature detective office: warm walnut wood, cream dossier paper, brass details, soft amber lighting and expressive little coworker figures. The result should be inviting, tactile and premium, with clear modern interaction design. It must not look like a generic admin dashboard, a horror detective game or a flat collection of default Roblox frames.
+The game should feel like a beautifully crafted miniature detective office: warm walnut wood, cream dossier paper, brass details and soft amber lighting. The result should be inviting, tactile and premium, with clear desktop game UI. It must still feel unmistakably like a Roblox experience, not an anime game, generic admin dashboard, horror detective game or mobile casual game.
 
 **Tagline:** “Every clue leads somewhere.”
 
@@ -37,7 +37,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 - Rounded but structured panels, layered paper edges, small brass pins, stitched or embossed details used sparingly.
 - Soft warm lighting and gentle shadows. Keep the screen readable and uncluttered.
 - Use subtle texture only where it does not interfere with text.
-- Coworkers should be memorable, expressive, stylized 3D miniature characters with clear silhouettes.
+- Coworkers should be memorable, expressive Roblox-style 3D avatar characters with clear silhouettes and distinct outfits.
 - Evidence props should be recognizable at small sizes and look like physical objects from the same miniature world.
 - Avoid horror lighting, crime-scene clichés, blood, weapons, police tape and grim realism.
 
@@ -62,7 +62,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 - **Dossier card:** warm paper panel, restrained border, title, one-line context, status and one clear action.
 - **Evidence card:** paper-backed object thumbnail, source, discovered observation and pin state.
 - **Evidence pin:** small brass pin or tab; selected state must remain clear without color alone.
-- **Coworker card:** miniature portrait, name, role, personality and exact contribution.
+- **Coworker card:** Roblox avatar portrait / ViewportFrame, name, role, personality and exact contribution.
 - **Primary button:** substantial rounded walnut or brass-accented control with visible idle, hover, pressed, disabled and focus states.
 - **Secondary button:** quiet paper or dark-walnut treatment; never competes with the primary action.
 - **Case stamp:** tasteful ink/brass mark used for casebook completion.
