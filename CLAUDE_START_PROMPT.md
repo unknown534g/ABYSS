@@ -4,7 +4,7 @@ Use the existing public GitHub repository:
 
 **Checkout branch:** `game/odd-and-found`
 
-Read the root `CLAUDE_TASK.md` and `AGENTS.md`, then read the active specifications listed in `ODD_AND_FOUND/CLAUDE_TASK.md`. Do not use the default branch or the QuipClub branch as the source of requirements.
+Read the root `CLAUDE_TASK.md` and `AGENTS.md`, then read the active specifications listed in `ODD_AND_FOUND/CLAUDE_TASK.md`. Do not read other legacy project documents elsewhere in the repository. Do not use the default branch or the QuipClub branch as the source of requirements.
 
 Build **The Clue Bureau**, a new, solo-first Roblox mystery and detective-agency game. The game is UI-first with a polished 2.5D miniature office: ScreenGui for the interface and a small number of ViewportFrames for the office diorama, coworkers and evidence objects. Do not build a walkable 3D world.
 
