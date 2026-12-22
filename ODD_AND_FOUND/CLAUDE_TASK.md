@@ -6,18 +6,19 @@
 1. `README.md`
 2. `GAME_DESIGN.md`
 3. `CORE_GAMEPLAY.md`
-4. `AGENCY_AND_STAFF.md`
-5. `PLAYER_IDENTITY_AND_PROGRESSION.md`
-6. `CONTENT_BIBLE.md`
-7. `ONBOARDING_AND_PACING.md`
-8. `BRAND_AND_ASSET_BRIEF.md`
-9. `UI_VISUAL_DESIGN.md`
-10. `ECONOMY_AND_MONETIZATION.md`
-11. `TECHNICAL_ARCHITECTURE.md`
-12. `SAFETY_AND_PRIVACY.md`
-13. `ROADMAP_AND_ACCEPTANCE.md`
-14. `COMPETITIVE_RESEARCH.md`
-15. `PROJECT_STATE.md`
+4. `COOP_AND_COMPETITION.md`
+5. `AGENCY_AND_STAFF.md`
+6. `PLAYER_IDENTITY_AND_PROGRESSION.md`
+7. `CONTENT_BIBLE.md`
+8. `ONBOARDING_AND_PACING.md`
+9. `BRAND_AND_ASSET_BRIEF.md`
+10. `UI_VISUAL_DESIGN.md`
+11. `ECONOMY_AND_MONETIZATION.md`
+12. `TECHNICAL_ARCHITECTURE.md`
+13. `SAFETY_AND_PRIVACY.md`
+14. `ROADMAP_AND_ACCEPTANCE.md`
+15. `COMPETITIVE_RESEARCH.md`
+16. `PROJECT_STATE.md`
 
 ## Product decision
 Working title: **The Clue Bureau**  
@@ -52,7 +53,7 @@ Build and test the smallest complete vertical slice:
 6. Local save/load prototype with versioned profile data, using safe test-only persistence until approved.
 7. Responsive desktop and phone layouts.
 
-Co-op, larger staff rosters, office expansion, more cases, visitors, and shop cosmetics follow the roadmap. Do not build every future feature before the starter case works.
+Co-op and fair competition follow the roadmap after the first solo case is solid. Larger staff rosters, office expansion, more cases, visitors, and shop cosmetics also follow the roadmap. Do not build every future feature before the starter case works.
 
 ## Execution rules
 - Inspect the existing Studio sessions and identify the active place before modifying anything. If the wrong place is open, do not edit it; create/open the new The Clue Bureau file.
