@@ -1,7 +1,7 @@
 # Technical Architecture
 
 ## Platform
-Roblox Studio + Luau. UI-first with a fixed miniature 2.5D office. Use ScreenGui for panels and a small number of ViewportFrames for office/portrait/evidence renders. No walkable world in MVP.
+Roblox Studio + Luau. UI-first with a fixed, illustrated 2.5D office. Use ScreenGui and layered 2D image assets for the scene, coworker portraits, evidence and cosmetics. All human characters must be drawn 2D illustrations, never Roblox avatars or 3D character models. A small number of ViewportFrames may be used for non-character objects only when useful. No walkable world in MVP.
 
 ## Suggested source tree
 ```
