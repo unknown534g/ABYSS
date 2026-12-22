@@ -28,4 +28,4 @@ Each player's agency can look and feel different through office layout themes, d
 
 ## Project status
 
-See `PROJECT_STATE.md` and `ROADMAP_AND_ACCEPTANCE.md` for the current implementation stage. This branch is `game/odd-and-found`; the QuipClub branch remains separate and untouched.
+See `ODD_AND_FOUND/PROJECT_STATE.md` and `ODD_AND_FOUND/ROADMAP_AND_ACCEPTANCE.md` for the current implementation stage. This branch is `game/odd-and-found`; the QuipClub branch remains separate and untouched.
