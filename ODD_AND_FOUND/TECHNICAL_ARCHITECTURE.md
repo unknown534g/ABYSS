@@ -93,3 +93,14 @@ Target 2–4 players. Shared case state includes clue discoveries and deduction 
 - Invalid IDs, oversized inputs, remote spam and client attempts to grant rewards.
 - Desktop and phone layouts.
 - Server and client Output logs.
+
+
+## Co-op and competitive architecture (later milestones)
+- Use server-authoritative investigation sessions with a stable CaseVersionId.
+- Co-op session state includes member roster, host/ownership transfer, shared clue discoveries, shared board pins/connections, team deduction status, and per-player contribution events.
+- Every essential clue is available to every participant. A role may change UI organization only, never access to required evidence.
+- Player departure must not wipe shared state. Solo can always run independently.
+- Case Race score is computed on the server from the fixed case version, correct deduction, essential clue completion and valid evidence links. Time is a tie-breaker only.
+- Use idempotent completion/reward grants and prevent duplicate-replay reward exploits.
+- Personal-best storage and optional friends/global leaderboard are separate from core case profile persistence. Add global rankings only after privacy and data-integrity review.
+- Do not trust client time, score, completion status, Case Credits or submitted case version.
