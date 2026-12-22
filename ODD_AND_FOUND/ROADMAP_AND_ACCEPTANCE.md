@@ -40,20 +40,27 @@ Build one small, polished, complete case before expanding into a detective-manag
 - No requirement to find another player for solo progression.
 **Pass when:** two-player full case works; host leaving does not corrupt progress; private profile information stays private.
 
-## Milestone 5 — More cases and deeper agency features
+## Milestone 5 — Fair Case Race competition
+- Same fixed case version and identical clues/rules for all competitors.
+- Personal-best score based on correct deduction, essential clues and evidence connections; time is a tie-breaker only.
+- Personal record first, then friends/party comparison; wider leaderboard later if validated.
+- No paid entry, hints, extra retries, boosts or streak punishment.
+**Pass when:** repeated runs use consistent scoring, players can explain how score is calculated, and replays cannot grant duplicate rewards.
+
+## Milestone 6 — More cases and deeper agency features
 - Add 2–3 new cases using the content template.
 - Add coworker familiarity, alternate authored dialogue and optional case interactions.
 - Add a few additional office spaces and cosmetics earned in play.
 - Optional read-only agency visits after privacy controls are ready.
 **Pass when:** each added case passes clue consistency review and mobile readability review.
 
-## Milestone 6 — Shop prototype only
+## Milestone 7 — Shop prototype only
 - Build a nonfunctional shop preview UI if requested.
 - Add cosmetic catalog data and ownership mock states, no real purchase prompts.
 - No live Marketplace IDs, no product config and no publishing.
 **Pass when:** every item preview clearly explains exactly what is included and has no gameplay advantage.
 
-## Milestone 7 — Release-readiness review
+## Milestone 8 — Release-readiness review
 - Full mobile/device test.
 - Performance and memory review, save/load resilience, co-op validation.
 - Roblox moderation/privacy/accessibility review.
