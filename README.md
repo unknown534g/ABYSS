@@ -1,83 +1,48 @@
-# ABYSS
+# QuipClub
 
-ABYSS is a multiplayer, colorful cartoon underwater-themed exploration and creature-collection simulator/adventure for Roblox. Players walk on the seabed, ride hoverboards, explore walkable zones, discover and capture creatures, and progress through simulator-style menus and upgrades.
+**Working title:** QuipClub  
+**Tagline:** Your crew. Your answers. Your chaos.
 
-The target is a **complete, polished Roblox game**, not a technical demo. Players prepare in a memorable hub, walk through distinct underwater-themed regions, ride hoverboards, discover and capture creatures, collect rewards, upgrade tools and boards, unlock zones, and play socially. Players do not swim underwater.
+QuipClub is a UI-only Roblox social party game where friends play short, lively rounds built around guessing each other's answers, predicting the group's choices, and seeing how the room thinks.
 
-## Non-negotiable creative direction
+It is not a 3D simulator. Players do not walk around a map or control an avatar as the core game. The experience is presented through a polished, full-screen 2D interface.
 
-- **Visual style:** polished stylized cartoon low-poly. Colorful, expressive, handcrafted, readable, and clearly non-photorealistic.
-- **Quality bar:** professional Roblox experience quality. Study strong Roblox environment and UI design for layout, readability, pacing, and polish, but create an original ABYSS identity. Never copy another game's assets, maps, names, or UI.
-- **No primitive final art:** plain cubes, default Parts, repeated cylinders, and obvious placeholder geometry are not final assets. Use Blender for important custom meshes and deliberate modular kits. Simple Parts are acceptable for invisible gameplay triggers and temporary blockouts only.
-- **Distinct world design:** the six zones need different silhouettes, route structures, landmarks, creature ecosystems, and gameplay hooks, not six recolors of one terrain patch.
-- **UI art direction:** coherent, attractive, readable cartoon UI with hierarchy, icons, responsive panels, clear feedback, and mobile-aware layout. The current basic HUD is only a placeholder.
-- **Performance:** optimize meshes, textures, scripts, particles, streaming, and memory for desktop and mobile.
+## Core promise
 
-## Full-game target
+Turn a group of friends into a great game night in seconds: join a party, pick a mode, answer a fun prompt, predict the others, and reveal everyone's choices together.
 
-- Six distinct regions: The Shallows, Coral Gardens, Kelp Forest, Sunken Ruins, The Deep, and Abyssal Trench.
-- At least 24 distinctive creatures as an initial content target, with approximately four per region.
-- Active capture gameplay with several tools/skills: Harpoon, Capture Net, Abyss Trap, Sonar, Shockwave, and a late-game Abyssal Core concept.
-- Inventory, collection book/gallery, currencies, gear, upgrades, zone unlocks, quests, daily rewards, trading, multiplayer, onboarding, audio, settings, and mobile support.
-- Server-authoritative capture, economy, inventory, progression, trading, and persistence.
-- Optional monetization only after the free progression loop is enjoyable and complete. Never invent product IDs or publish/configure paid products without explicit owner approval.
+## First playable version
 
-## Current direction
+- 2–8 players per server.
+- A high-quality home screen and party lobby.
+- Invite affordance using supported Roblox platform features.
+- Curated question packs.
+- One fully functional mode: **Guess My Answer**.
+- A rotating Spotlight player.
+- Private answer selection, group predictions, synchronized reveal, server-side scoring, and replay.
+- Desktop, tablet, phone, and gamepad-aware UI.
 
-The owner has explicitly rejected the existing Lobby and Prototype_Shallows as the final map. They are deprecated legacy prototypes and must not be used, polished, or copied as the final environment. Build a completely new Hub/Lobby and all six new stages from scratch under `Workspace.ABYSS_V2_World` (or a documented equivalent), following `WORLD_REBUILD_SPEC.md`. The new Hub becomes the intended v2 spawn destination after basic Play testing. Preserve the old map and backups untouched as rollback/reference material; explicit owner approval is required only before deleting legacy content or publishing, not before ordinary creation of the new world.
+Later modes: Majority Rules, This or That, and Most Likely To. They are not MVP blockers.
 
-The capture code is early groundwork only. Its end-to-end success path has not yet been confirmed by the owner.
+## Design direction
 
-## Project documents
+The interface should feel like a premium, playful party app brought into Roblox: confident typography, expressive color, beautifully composed cards, layered panels, tasteful gradients, crisp iconography, subtle motion, and excellent responsive behavior. It must not look like the default Roblox menu or a generic admin dashboard.
 
-Read these before making a change:
-1. `AGENTS.md` - contributor rules and quality bar.
-2. `GAME_DESIGN.md` - full product and art direction.
-3. `STYLE_GUIDE.md` - visual identity and asset acceptance.
-4. `WORLD_REBUILD_SPEC.md` - complete replacement Hub, world map, six stages, and acceptance criteria.
-5. `HOVERBOARD_SPEC.md` - hoverboard movement and progression contract.
-6. `SIMULATOR_UI_SPEC.md` - simulator rail, Gamepasses, and UI panels.
-7. `PROJECT_STATE.md` - recorded Roblox Studio state and evidence.
-8. `TASKS.md` - full-game roadmap and current priorities.
-9. `AI_WORKFLOW.md` - collaboration and handoff process.
-10. `CURRENT_HANDOFF.md` - latest resume point.
+See:
+- `SOCIAL_GAME_DESIGN.md`
+- `UI_DESIGN_SYSTEM.md`
+- `TECHNICAL_ARCHITECTURE.md`
+- `CONTENT_SAFETY.md`
+- `IMPLEMENTATION_ROADMAP.md`
+- `CLAUDE_TASK.md`
 
-## Development principles
+## Development setup
 
-- Build the game in coherent, testable milestones. Do not try to dump the whole game into one enormous untested script.
-- Prioritize a high-quality visual vertical slice: hub + Shallows + one complete capture/progression loop + polished UI.
-- Use Blender for hero environment props, coral/kelp kits, creatures, portals, and other visible assets where appropriate.
-- Use reusable systems and data-driven content rather than duplicated scripts.
-- Keep authoritative game state and rewards on the server.
-- Preserve backups and current prototypes until replacements are accepted.
-- The owner does not need to approve every ordinary implementation step. Continue through the planned milestones and report progress, but stop for explicit approval before publishing, spending Robux, configuring paid products, deleting backups, changing access, or uploading Roblox assets.
-- Never put credentials or access tokens in this repository.
+The active branch is `game/quipclub-ui-party`. The branch was created from the previous project branch to preserve repository history. The old ABYSS instructions and implementation are legacy material and are not part of QuipClub.
 
-## Important integration boundary
+The Rojo mapping in `default.project.json` is intentionally detached from the old ABYSS place IDs. Do not add the old place or universe IDs back. Build a local QuipClub place first. Create/select a new Roblox experience before any publishing.
 
-The private GitHub repository is the shared written record. It does not automatically sync another AI's private fetch tool, a local VS Code folder, or the live Roblox Studio place. Claude may need the relevant brief pasted into its chat if its fetch integration cannot read this private repository. Do not claim synchronization unless it has actually been configured and tested.
+## Important
+The title is a working title, not a confirmed trademark or guaranteed Roblox name availability. Do a final Roblox title/group search before release.
 
-## Resume point
-
-The latest checkpoint is [CURRENT_HANDOFF.md](CURRENT_HANDOFF.md). Read it first when resuming work after an interrupted session or an AI usage-limit reset.
-
-
-## Visual style contract
-
-See [STYLE_GUIDE.md](STYLE_GUIDE.md) for the non-negotiable colorful cartoon art direction and visual acceptance gates. All assets, environments, creatures, and UI must be judged using actual renders and in-game screenshots, not descriptions alone.
-
-
-## Core movement and UI clarification
-
-Players walk/run on solid walkable terrain; there is no underwater swimming or oxygen/dive-timer gameplay. Hoverboards are a major traversal and progression feature. The UI uses a polished left-side simulator navigation rail with Shop, Gamepasses, Hoverboards, Inventory, Collection, Skills, Zones, Quests, and Settings. See GAME_DESIGN.md and STYLE_GUIDE.md for full requirements.
-
-
-## New implementation specifications
-
-- [HOVERBOARD_SPEC.md](HOVERBOARD_SPEC.md) - board movement, progression, UI, validation, and tests.
-- [SIMULATOR_UI_SPEC.md](SIMULATOR_UI_SPEC.md) - left-side navigation rail, Gamepasses, Hoverboards, and all simulator panels.
-
-
-## Owner's latest world rebuild directive
-
-The current Lobby and Prototype_Shallows are NOT the map ABYSS will use. They are deprecated legacy content. The new Hub and all six stages must be built as a completely new environment. The full design brief is `WORLD_REBUILD_SPEC.md`. The new Hub is the intended new spawn destination; the old map remains preserved only as rollback/reference. Do not let old prototype preservation delay construction of the new game world.
+Do not publish, spend Robux, buy assets, or overwrite the former ABYSS experience.
