@@ -3,25 +3,36 @@
 Last updated: 22 December 2026.
 
 ## Current status
-- Concept and design specifications prepared in GitHub branch `game/odd-and-found`.
-- No new Roblox Studio place has been created by this documentation task.
-- No game code has been implemented by this documentation task.
-- Existing QuipClub place and branch have not been edited.
+- The full product specification, approved decisions/FAQ and five staged Claude implementation prompts are saved in branch `game/odd-and-found`.
+- A master prompt is saved at the repository root: `CLAUDE_START_PROMPT.md`.
+- No new Roblox Studio place or game code has been created by this documentation task.
+- The QuipClub place and its development branch have not been modified by this task.
 - No game has been published and no Robux spent.
-- The title **The Clue Bureau** is a working title only; availability and trademark clearance are not confirmed.
+- The Clue Bureau is a working title; name availability and trademark clearance are not confirmed.
 
-## First implementation target
-A separate fresh place saved as `D:\ClueBureau.rbxl`, with a polished 2.5D agency screen and one complete solo case. The first meaningful clue should be recorded within the first 60 seconds. The initial time-boxed Claude task is a 10-minute vertical-slice attempt; co-op, Case Race, persistence and monetization remain later milestones.
+## Verified repository
+- Repository: `unknown534g/The-Clue-Bureau`
+- Visibility: public
+- Active branch: `game/odd-and-found`
+- Default branch: `main`
+- Working place target: `D:\ClueBureau.rbxl`
+- Do not use or alter `D:\QuipClub.rbxl`.
+
+## Approved product defaults
+See `DECISIONS_AND_FAQ.md`. Do not ask the owner routine questions answered there. Core decisions: 2.5D UI-first office; solo-first mysteries; first meaningful clue within 60 seconds; NPC coworker hiring; personal agency identity; optional 2–4 player co-op; optional fair Case Race; cosmetic/content-based monetization without pay-to-win or pressure.
+
+## Development sequence
+1. First complete solo mystery and starter identity choice.
+2. Hiring, agency identity, progression, persistence and additional cases.
+3. Shared co-op investigation for 2–4 players.
+4. Fair Case Race competition and personal records.
+5. Cosmetic economy, shop foundation, polish and release-readiness testing.
+
+## Resume instructions
+Read this file and the current stage's handoff. Do not repeat completed inspections or rebuild completed features. Continue at the next specific action recorded in the latest handoff. Update this file at every stage boundary and before any usage/context stop.
 
 ## Branch context
-This is a new working branch in the renamed `unknown534g/The-Clue-Bureau` repository, created from the earlier QuipClub development branch. It separates current files and future work, but it does **not** erase earlier Git history or make a separate repository. The `game/quipclub-ui-party` branch remains separate and untouched.
-
-## Open decisions
-- Final game title, Roblox experience title and logo.
-- Whether to retain this repository or move to a separate new repository before public release.
-- Final art assets and any licensed audio.
-- Future co-op scope and persistence testing.
-- Actual prices and product IDs (not to be configured during prototype).
+This is a separate working branch in the renamed repository, created from earlier QuipClub development history. The branch isolates the new project's files and active instructions, but it does not erase previous Git history or make a separate repository. Keep all QuipClub branches and place files untouched.
 
 ## Do not misreport
-Specifications in GitHub are not a playable build. Claude must not say the game, place, assets or features exist until implemented and tested in Roblox Studio.
+Specifications and prompts are not a playable build. Report only what has actually been implemented, saved and tested.
