@@ -11,3 +11,6 @@ Implement one polished starter case, **The Moonlight Medal Mix-Up**. The first-t
 Prioritize a working end-to-end experience over a large feature count. Follow the monetization boundary: no live shop, product IDs, purchase prompts, paid hints, paid random hiring or pay-to-win. Design later revenue around optional, clearly previewed cosmetics and fixed story expansions only.
 
 Save frequently. Test the first case from start to resolution, verify first-minute onboarding, inspect phone/desktop layouts, and report exactly what is implemented, tested and still blocked. Do not publish or spend Robux.
+
+
+Social features are part of the design: implement optional 2–4 player Co-op Investigation and friendly Case Race competition according to `COOP_AND_COMPETITION.md`, but follow the roadmap. Do not delay the first polished solo case. Co-op must share one evidence board and allow friends to find clues together. Competition must use identical fixed case versions and fair scoring, with accuracy/evidence quality ahead of speed.
