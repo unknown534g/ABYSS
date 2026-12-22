@@ -1,4 +1,4 @@
-# Game Design — Odd & Found
+# Game Design — The Clue Bureau
 
 ## 1. Product vision
 Create a welcoming mystery game that combines the satisfaction of solving a clever puzzle with the ownership fantasy of running a small, quirky detective agency. The mysteries bring players in; the coworker team and personalized office give them a reason to care about their agency and return.
@@ -14,7 +14,7 @@ Create a welcoming mystery game that combines the satisfaction of solving a clev
 Every case gives the player a clear question, a set of discoverable clues, and a satisfying explanation. Between cases, the player can make their agency more personal: select coworkers, decorate the office, display achievements, and shape a detective identity.
 
 ## 4. Differentiation
-The genre already includes Roblox detective games focused on crime scenes, suspect interrogation and culprit identification. Odd & Found differentiates through:
+The genre already includes Roblox detective games focused on crime scenes, suspect interrogation and culprit identification. The Clue Bureau differentiates through:
 - **Whimsical mysteries rather than grim crime scenes.**
 - **Agency management:** hiring, assigning, developing and showcasing an NPC crew.
 - **Player identity:** every agency becomes a curated expression of its owner.
