@@ -212,3 +212,20 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 - Clues and controls remain readable on desktop and mobile.
 - No Bright Paper Pop or Modern Mystery Lab styling leaks into the implementation.
 - The design supports a solo player and does not depend on a crowded 3D environment.
+
+
+## Non-negotiable reference fidelity
+
+The first Warm Toybox Detective concept image is the visual target. Preserve its composition and visual personality: the office home screen, dark walnut framing, warm cream dossier panels, brass-gold actions, rich amber lighting, layered screen layouts and cinematic miniature-office backgrounds. Do not simplify this into a flat dashboard or redesign the screen structure.
+
+**Character-only adjustment:** coworkers are Roblox avatars. Use recognizable Roblox avatar proportions and Roblox-style 3D rendering, with original outfits and silhouettes. They must belong naturally in the same miniature office world. No anime styling.
+
+**Desktop presentation:** preserve the original wide, landscape game-screen composition. The reference is a PC Roblox game UI, not a phone app. Do not introduce mobile-first layouts, giant mobile-style cards, oversized pill buttons, bottom-tab navigation or endless vertical stacks. Responsive adaptations must retain the same visual identity.
+
+### Image file expected in the repository
+
+When the user adds the generated reference image, it should be placed at:
+
+`ODD_AND_FOUND/references/warm-toybox-roblox-ui-reference.png`
+
+Inspect that image before implementation and use it alongside this document. If the image is not present, follow this written specification and do not claim to have inspected it. The image is a visual reference, not a source of gameplay logic or exact text.
