@@ -4,7 +4,7 @@
 
 **Selected direction: A — Warm Toybox Detective.** This is the visual source of truth for The Clue Bureau. Do not mix in the Bright Paper Pop or Modern Mystery Lab directions.
 
-The game should feel exactly like the original selected Warm Toybox Detective reference: a beautifully crafted miniature detective office with warm walnut wood, cream dossier paper, brass details, soft amber lighting, layered elegant UI panels and a polished 3D diorama. Preserve the original composition, atmosphere, visual richness and screen personality. It must not become a generic dashboard, a mobile-app layout or a conventional game-management interface.
+The game should feel exactly like the original selected Warm Toybox Detective reference: a beautifully crafted miniature detective office with warm walnut wood, cream dossier paper, brass details, soft amber lighting, layered elegant UI panels and a carefully composed illustrated 2D office scene with subtle layered depth. Preserve the original composition, atmosphere, visual richness and screen personality. It must not become a generic dashboard, a mobile-app layout or a conventional game-management interface.
 
 **Tagline:** “Every clue leads somewhere.”
 
@@ -37,7 +37,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 - Rounded but structured panels, layered paper edges, small brass pins, stitched or embossed details used sparingly.
 - Soft warm lighting and gentle shadows. Keep the screen readable and uncluttered.
 - Use subtle texture only where it does not interfere with text.
-- Coworkers should be memorable, expressive Roblox-style 3D avatar characters with clear silhouettes and distinct outfits.
+- Coworkers must be memorable, hand-drawn 2D illustrated characters with clear silhouettes, expressive faces and distinct outfits. Do not use Roblox avatars, R6/R15 rigs, blocky 3D people, photorealistic people or anime.
 - Evidence props should be recognizable at small sizes and look like physical objects from the same miniature world.
 - Avoid horror lighting, crime-scene clichés, blood, weapons, police tape and grim realism.
 
@@ -51,7 +51,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 ## 2.5D implementation
 
 - Main office: a fixed, carefully composed miniature diorama inside the UI.
-- Use Roblox ViewportFrames for selected 3D assets: office miniature, coworker portraits, evidence props and cosmetic previews.
+- Build the office, coworkers, evidence and cosmetic art primarily from separate illustrated 2D image assets in ScreenGui. ViewportFrames are optional for a non-character object only when they clearly improve the experience; never use them for coworker or human character avatars.
 - Normal ScreenGui panels sit above/around the diorama: dossiers, cards, navigation, status and controls.
 - Give depth through overlapping layers, paper edges, soft UI shadows, restrained parallax, idle character movement and subtle prop motion.
 - No walkable office, locomotion, large 3D map or free camera in the MVP.
@@ -62,7 +62,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 - **Dossier card:** warm paper panel, restrained border, title, one-line context, status and one clear action.
 - **Evidence card:** paper-backed object thumbnail, source, discovered observation and pin state.
 - **Evidence pin:** small brass pin or tab; selected state must remain clear without color alone.
-- **Coworker card:** polished 3D Roblox avatar portrait / ViewportFrame, name, role, personality and exact contribution. Match the original reference's paper-and-walnut framing.
+- **Coworker card:** original hand-drawn 2D illustrated portrait, name, role, personality and exact contribution. Match the original reference's paper-and-walnut framing.
 - **Primary button:** substantial rounded walnut or brass-accented control with visible idle, hover, pressed, disabled and focus states.
 - **Secondary button:** quiet paper or dark-walnut treatment; never competes with the primary action.
 - **Case stamp:** tasteful ink/brass mark used for casebook completion.
@@ -74,7 +74,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 1. **Agency Home:** miniature office diorama, current case dossier, one primary “Continue Case” / “Open Case” action and compact navigation.
 2. **Case Briefing:** dossier cover, short objective, case length estimate and start button.
 3. **Investigation Desk:** scene/object inspector, clue notebook and progress.
-4. **Evidence Inspector:** optional 3D object in ViewportFrame with accessible text description.
+4. **Evidence Inspector:** clear illustrated object artwork with an accessible text description.
 5. **Evidence Board:** clearly arranged clue cards and connectors; provide a tap-to-connect alternative for touch.
 6. **Deduction:** one clear question at a time with large, readable answer choices.
 7. **Resolution:** concise solution explanation and casebook stamp.
@@ -136,7 +136,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 ## 2.5D implementation
 
 - Main office: a fixed, carefully composed miniature diorama inside the UI.
-- Use Roblox ViewportFrames for selected 3D assets: office miniature, coworker portraits, evidence props and cosmetic previews.
+- Build the office, coworkers, evidence and cosmetic art primarily from separate illustrated 2D image assets in ScreenGui. ViewportFrames are optional for a non-character object only when they clearly improve the experience; never use them for coworker or human character avatars.
 - Normal ScreenGui panels sit above/around the diorama: dossiers, cards, navigation, status and controls.
 - Give depth through overlapping layers, paper edges, soft UI shadows, restrained parallax, idle character movement and subtle prop motion.
 - No walkable office, locomotion, large 3D map or free camera in the MVP.
@@ -147,7 +147,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 - **Dossier card:** warm paper panel, restrained border, title, one-line context, status and one clear action.
 - **Evidence card:** paper-backed object thumbnail, source, discovered observation and pin state.
 - **Evidence pin:** small brass pin or tab; selected state must remain clear without color alone.
-- **Coworker card:** Roblox avatar portrait / ViewportFrame, name, role, personality and exact contribution.
+- **Coworker card:** hand-drawn 2D illustrated portrait, name, role, personality and exact contribution.
 - **Primary button:** substantial rounded walnut or brass-accented control with visible idle, hover, pressed, disabled and focus states.
 - **Secondary button:** quiet paper or dark-walnut treatment; never competes with the primary action.
 - **Case stamp:** tasteful ink/brass mark used for casebook completion.
@@ -159,7 +159,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 1. **Agency Home:** miniature office diorama, current case dossier, one primary “Continue Case” / “Open Case” action and compact navigation.
 2. **Case Briefing:** dossier cover, short objective, case length estimate and start button.
 3. **Investigation Desk:** scene/object inspector, clue notebook and progress.
-4. **Evidence Inspector:** optional 3D object in ViewportFrame with accessible text description.
+4. **Evidence Inspector:** clear illustrated object artwork with an accessible text description.
 5. **Evidence Board:** clearly arranged clue cards and connectors; provide a tap-to-connect alternative for touch.
 6. **Deduction:** one clear question at a time with large, readable answer choices.
 7. **Resolution:** concise solution explanation and casebook stamp.
@@ -218,7 +218,7 @@ Use color with restraint. Keep readable contrast, and never communicate a state 
 
 The first Warm Toybox Detective concept image is the visual target. Preserve its composition and visual personality: the office home screen, dark walnut framing, warm cream dossier panels, brass-gold actions, rich amber lighting, layered screen layouts and cinematic miniature-office backgrounds. Do not simplify this into a flat dashboard or redesign the screen structure.
 
-**Character-only adjustment:** coworkers are Roblox avatars. Use recognizable Roblox avatar proportions and Roblox-style 3D rendering, with original outfits and silhouettes. They must belong naturally in the same miniature office world. No anime styling.
+**Owner-approved character art rule:** coworkers and all human characters are original drawn 2D illustrations. Do not use Roblox avatars, R6/R15 rigs, blocky or plastic 3D people, photorealistic people or anime. This rule overrides any older reference to Roblox-style avatars or 3D character portraits.
 
 **Desktop presentation:** preserve the original wide, landscape game-screen composition. The reference is a PC Roblox game UI, not a phone app. Do not introduce mobile-first layouts, giant mobile-style cards, oversized pill buttons, bottom-tab navigation or endless vertical stacks. Responsive adaptations must retain the same visual identity.
 
