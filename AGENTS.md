@@ -42,3 +42,12 @@ The sole active specification is `ODD_AND_FOUND/`. Begin with `ODD_AND_FOUND/CLA
 - Check Output for errors and test a complete case from start to conclusion.
 - Distinguish implemented, simulated, and manually tested behavior.
 - Do not publish or configure production monetization.
+
+
+## Autonomous development and token efficiency
+- The approved product decisions and answers are in `ODD_AND_FOUND/DECISIONS_AND_FAQ.md`. Do not ask the owner to repeat or decide anything already covered there.
+- The five ordered implementation stages are in `ODD_AND_FOUND/DEVELOPMENT_PROMPTS.md`. Complete and test each stage before continuing.
+- Read the active specification once per task/stage, not repeatedly. Avoid repeated broad inspections, repeated summaries, unnecessary documentation, speculative feature work and nonfunctional placeholders.
+- Prefer making the next concrete code change over explaining plans. Keep status messages brief.
+- Continue to the next stage automatically while context, usage and tools allow. Update `ODD_AND_FOUND/PROJECT_STATE.md` at each stage boundary or before stopping, including exact next action.
+- If blocked by unavailable tools, continue independent work. Ask the owner only for a genuinely required external permission/action.
