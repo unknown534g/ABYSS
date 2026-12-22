@@ -1,48 +1,31 @@
-# QuipClub
+# Odd & Found
 
-**Working title:** QuipClub  
-**Tagline:** Your crew. Your answers. Your chaos.
+**Working title:** Odd & Found  
+**Tagline:** Unusual cases. Unforgettable detectives.
 
-QuipClub is a UI-only Roblox social party game where friends play short, lively rounds built around guessing each other's answers, predicting the group's choices, and seeing how the room thinks.
+Odd & Found is a whimsical detective-agency game for Roblox. Players investigate strange, lighthearted mysteries, recruit a crew of memorable NPC specialists, build a distinctive agency office, and solve cases solo or with friends.
 
-It is not a 3D simulator. Players do not walk around a map or control an avatar as the core game. The experience is presented through a polished, full-screen 2D interface.
+## The distinctive idea
 
-## Core promise
+This is not a generic murder-mystery game. Cases revolve around curious mix-ups, impossible-looking oddities, missing objects, peculiar inventions, puzzling routines, and playful secrets. The player is not just solving cases: they are building an agency with a recognizable identity and a team they chose.
 
-Turn a group of friends into a great game night in seconds: join a party, pick a mode, answer a fun prompt, predict the others, and reveal everyone's choices together.
+## Experience format
 
-## First playable version
+- UI-first, 2.5D presentation.
+- The office is a layered miniature diorama shown inside the interface, not a walkable world.
+- Evidence objects, staff portraits and office details can use Roblox ViewportFrames.
+- Solo play is a first-class experience; co-op is an enhancement, not a requirement.
+- Target co-op size: 1–4 players per investigation.
+- MVP must include a complete, satisfying first case before broad content expansion.
 
-- 2–8 players per server.
-- A high-quality home screen and party lobby.
-- Invite affordance using supported Roblox platform features.
-- Curated question packs.
-- One fully functional mode: **Guess My Answer**.
-- A rotating Spotlight player.
-- Private answer selection, group predictions, synchronized reveal, server-side scoring, and replay.
-- Desktop, tablet, phone, and gamepad-aware UI.
+## Core loop
 
-Later modes: Majority Rules, This or That, and Most Likely To. They are not MVP blockers.
+Choose a case → inspect evidence → talk to characters → connect clues → make a deduction → solve the mystery → earn agency reputation and Case Credits → recruit or develop staff → personalize the office and detective identity → choose another case.
 
-## Design direction
+## Player distinction
 
-The interface should feel like a premium, playful party app brought into Roblox: confident typography, expressive color, beautifully composed cards, layered panels, tasteful gradients, crisp iconography, subtle motion, and excellent responsive behavior. It must not look like the default Roblox menu or a generic admin dashboard.
+Each player's agency can look and feel different through office layout themes, desk objects, evidence-board design, staff roster, staff outfits, detective title, signature stamp, casebook collection and displayed case mementos. Paid items are cosmetic only.
 
-See:
-- `SOCIAL_GAME_DESIGN.md`
-- `UI_DESIGN_SYSTEM.md`
-- `TECHNICAL_ARCHITECTURE.md`
-- `CONTENT_SAFETY.md`
-- `IMPLEMENTATION_ROADMAP.md`
-- `CLAUDE_TASK.md`
+## Project status
 
-## Development setup
-
-The active branch is `game/quipclub-ui-party`. The branch was created from the previous project branch to preserve repository history. The old ABYSS instructions and implementation are legacy material and are not part of QuipClub.
-
-The Rojo mapping in `default.project.json` is intentionally detached from the old ABYSS place IDs. Do not add the old place or universe IDs back. Build a local QuipClub place first. Create/select a new Roblox experience before any publishing.
-
-## Important
-The title is a working title, not a confirmed trademark or guaranteed Roblox name availability. Do a final Roblox title/group search before release.
-
-Do not publish, spend Robux, buy assets, or overwrite the former ABYSS experience.
+See `PROJECT_STATE.md` and `ROADMAP_AND_ACCEPTANCE.md` for the current implementation stage. This branch is `game/odd-and-found`; the QuipClub branch remains separate and untouched.
