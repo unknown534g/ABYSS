@@ -20,7 +20,7 @@ The sole active specification is `ODD_AND_FOUND/`. Begin with `ODD_AND_FOUND/CLA
 
 ## Visual quality
 - The main experience is a polished 2.5D interface with a living miniature office scene, layered dossier cards, clear typography and tactile interactions.
-- Use Roblox `ViewportFrame` for contained 3D dioramas, staff portraits, evidence objects and cosmetics where useful. Do not build a walkable world for the MVP.
+- Build the office, coworkers and human characters primarily from layered 2D illustrations in ScreenGui. Coworkers and all human characters must be drawn 2D art, never Roblox avatars, R6/R15 rigs, blocky 3D people, photorealistic people or anime. A ViewportFrame may be used for a non-character object only when it clearly improves the experience. Do not build a walkable world for the MVP.
 - Support desktop, tablet and phone. Prefer responsive constraints/layouts over hard-coded screen positions.
 - Animations must be short, lightweight, non-blocking, and respect reduced-motion settings.
 - Do not ship generic default buttons, blank panels or nonfunctional controls.
