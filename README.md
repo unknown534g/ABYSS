@@ -1,9 +1,9 @@
-# Odd & Found
+# The Clue Bureau
 
-**Working title:** Odd & Found  
-**Tagline:** Unusual cases. Unforgettable detectives.
+**Working title:** The Clue Bureau  
+**Tagline:** Every clue leads somewhere.
 
-Odd & Found is a whimsical detective-agency game for Roblox. Players investigate strange, lighthearted mysteries, recruit a crew of memorable NPC specialists, build a distinctive agency office, and solve cases solo or with friends.
+The Clue Bureau is a whimsical detective-agency game for Roblox. Players investigate strange, lighthearted mysteries, recruit a crew of memorable NPC specialists, build a distinctive agency office, and solve cases solo or with friends.
 
 ## The distinctive idea
 
