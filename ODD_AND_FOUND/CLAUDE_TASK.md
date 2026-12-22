@@ -20,7 +20,11 @@
 15. `ROADMAP_AND_ACCEPTANCE.md`
 16. `COMPETITIVE_RESEARCH.md`
 17. `PROJECT_STATE.md`
-18. `DEVELOPMENT_PROMPTS.md`
+18. `NEXT_SESSION_HANDOFF.md`
+19. `EXPANSION_BLUEPRINT.md`
+20. `CASE_002_DESIGN.md` (after the persistence gate)
+21. `ASSET_PRODUCTION_PIPELINE.md` (when preparing new artwork)
+22. `DEVELOPMENT_PROMPTS.md`
 
 ## Product decision
 Working title: **The Clue Bureau**  
@@ -31,6 +35,8 @@ Players: complete solo experience, optional co-op for 2–4 players.
 Audience: broad Roblox audience; keep all stories age-appropriate and non-graphic.
 
 ## What makes it special
+
+**Approved character art rule:** every coworker and human character must be drawn 2D illustration. No Roblox avatars, R6/R15 rigs, blocky 3D people, photorealistic people or anime. This owner-approved direction supersedes older visual-spec wording.
 This is not only a sequence of detective puzzles. Players build a recognizable agency of their own: hire and develop a hand-picked team of memorable NPC coworkers, decorate a layered miniature office, develop a detective specialty, collect case mementos, and show visitors their unique agency identity. Cases are curious, funny, and fair-play mysteries, not murder/crime simulations.
 
 ## Project separation — absolute
@@ -62,6 +68,7 @@ Co-op and fair competition follow the roadmap after the first solo case is solid
 - Build source code in the structure described in `TECHNICAL_ARCHITECTURE.md`.
 - Keep code modular, server-authoritative, and data-driven.
 - Save frequently. Run the full first case from beginning to end.
+- Before Case 2, verify real DataStore persistence in a test-only environment and sync the actual current Studio source into ODD_AND_FOUND in the active GitHub branch. Follow NEXT_SESSION_HANDOFF.md; do not assume the Studio build is already in GitHub.
 - Test solo, then 2-player co-op, and test a player leaving mid-case after co-op exists.
 - Check Output and report exact errors.
 - Distinguish implemented, simulated, and manually tested features.
