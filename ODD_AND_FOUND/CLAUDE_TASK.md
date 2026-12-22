@@ -1,6 +1,6 @@
-# CLAUDE TASK — ODD & FOUND
+# CLAUDE TASK — THE CLUE BUREAU
 
-**This is the only active task entry point for the The Clue Bureau project on this branch.**
+**This is the only active task entry point for The Clue Bureau project on this branch.**
 
 ## Read in this order
 1. `README.md`
@@ -38,10 +38,13 @@ This is not only a sequence of detective puzzles. Players build a recognizable a
 - Do not publish, spend Robux, configure live products, or invent Marketplace IDs.
 - The active branch is `game/odd-and-found`. Do not switch to `main` or `game/quipclub-ui-party` for implementation.
 
+## Simplicity and first-minute rule
+A player should start investigating within 15 seconds and record one real, useful clue within 60 seconds. This is a small gameplay accomplishment, not a fake reward. Use `ONBOARDING_AND_PACING.md`. No long intro, multi-page tutorial, shop popup, forced party, exaggerated praise, or confetti. Keep the first session to one case, one recruit choice after the case, and one office identity choice.
+
 ## First implementation target
 Build and test the smallest complete vertical slice:
 1. A polished 2.5D agency home screen with a convincing miniature office diorama.
-2. A solo-first tutorial and one complete, fair, lighthearted starter case.
+2. A solo-first, minimal onboarding flow that records one meaningful clue within 60 seconds, then one complete, fair, lighthearted starter case.
 3. Evidence inspection, clue notebook, evidence board, deduction and satisfying case resolution.
 4. A post-case agency progression screen and an initial recruit choice from three clearly described NPC coworkers.
 5. A basic identity layer: detective profile card, agency theme choice, signature stamp, and display of recruited coworker.
