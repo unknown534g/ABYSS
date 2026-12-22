@@ -4,7 +4,7 @@ Read the active The Clue Bureau specification files once, in the order listed in
 
 Critical: create a fresh Roblox place at `D:\ClueBureau.rbxl`. Do not open, modify, reuse, overwrite or publish `D:\QuipClub.rbxl` or any previous project. The current task is a new game, not a QuipClub feature update.
 
-Keep the design simple and UI-first with a polished 2.5D miniature office using ScreenGui and a small number of ViewportFrames. No walkable 3D world. Make solo play complete; co-op is optional and comes after the solo case works.
+Keep the design UI-first with a polished 2.5D office built mainly from layered 2D illustrations and ScreenGui. All human characters and coworkers must be drawn 2D art, never Roblox avatars or 3D character models. ViewportFrames are optional for non-character props only. No walkable 3D world. Make solo play complete; co-op is optional.
 
 Implement one polished starter case, **The Moonlight Medal Mix-Up**. The first-time player must perform a meaningful observation and record a useful clue within 60 seconds, without a long tutorial, fake reward, exaggerated praise, confetti spam or purchase prompts. After the first case, let the player choose one of three clearly differentiated NPC coworkers and one office identity detail.
 
