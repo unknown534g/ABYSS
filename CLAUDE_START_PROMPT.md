@@ -1,38 +1,17 @@
 Repository:
 https://github.com/unknown534g/The-Clue-Bureau.git
 
-Checkout branch: game/odd-and-found
+Branch: game/odd-and-found
 
-Read CLAUDE_TASK.md and AGENTS.md, then read only the active files listed in ODD_AND_FOUND/CLAUDE_TASK.md. Do not inspect unrelated legacy documents or other branches.
+Build The Clue Bureau using the complete specifications in this branch.
 
-## Goal: a playable 10-minute vertical-slice prototype
+1. Read the root `CLAUDE_TASK.md` and `AGENTS.md`.
+2. Read the active specifications in the exact order listed in `ODD_AND_FOUND/CLAUDE_TASK.md`, including `DECISIONS_AND_FAQ.md` and `DEVELOPMENT_PROMPTS.md`.
+3. Do not inspect unrelated legacy documents or other branches.
+4. Follow the five implementation stages in `ODD_AND_FOUND/DEVELOPMENT_PROMPTS.md` in order. Implement and test each stage before starting the next. Continue autonomously while context, usage and tools allow; do not ask me routine questions or for choices already answered in the repo.
+5. Create and work only in a fresh Roblox place saved as `D:\ClueBureau.rbxl`. Never open, edit, reuse or overwrite `D:\QuipClub.rbxl` or use any QuipClub code, assets, UI, IDs, remotes or place files.
+6. Keep the game solo-playable, UI-first and 2.5D. Do not build a walkable 3D map. Deliver the first useful clue within 60 seconds.
+7. Save and commit progress to this branch when possible. After each stage, update `ODD_AND_FOUND/PROJECT_STATE.md` with exact implemented work, tests, blockers and the next action. If you hit a usage/context limit, leave a resumable handoff instead of asking broad questions.
+8. Do not publish, spend Robux, configure real products, delete unrelated projects or perform account-level changes.
 
-Create a completely new Roblox Baseplate place and save it as D:\ClueBureau.rbxl.
-
-Do not open, modify, reuse or overwrite D:\QuipClub.rbxl. Do not reuse QuipClub code, assets, UI, IDs, remotes or game logic. Work only in the new place.
-
-Build only this first playable slice:
-
-1. A polished, simple 2.5D detective office home screen. Use a strong ScreenGui layout with layered cards and a small ViewportFrame diorama only if it is quick and reliable. No walkable 3D world.
-2. One complete solo case: The Moonlight Medal Mix-Up.
-3. Three clear evidence interactions: inspect the fair photo, compare the event schedule, and inspect the mislabeled padded box / prop checklist.
-4. A simple evidence notebook that records discoveries.
-5. A fair final deduction with clear answer choices and a concise explanation of why the answer is correct.
-6. Within the first 60 seconds, the player must make one genuinely useful observation and see it recorded as their first lead. Use understated feedback: clue card slides into the file, a small stamp appears, and progress updates to "1 lead found". No corny praise, fake reward, confetti spam, long tutorial or shop popup.
-7. After solving the case, show a casebook stamp and let the player choose one of three starter NPC coworkers. Show one simple office identity choice if time allows.
-
-## Hard scope limit
-
-Time-box implementation to about 10 minutes. Prioritize a working end-to-end case over perfect art or future features. Do not build co-op, Case Race, leaderboards, DataStores, a shop, extra cases, a full hiring economy, visitor system or complex progression now. Those systems are already designed in the specs and belong to later milestones. Keep the architecture clean enough to add them later.
-
-Use only a small number of scripts and components. Avoid unnecessary frameworks, repeated inspections, extra research and long planning. Do not create nonfunctional buttons or placeholder systems. If the full slice cannot fit, finish the playable case loop first and clearly list what remains.
-
-## Test and handoff
-- Save D:\ClueBureau.rbxl.
-- Press Play and complete the case from start to solution.
-- Confirm the first meaningful clue is recorded within 60 seconds.
-- Check desktop layout and one narrow/mobile layout.
-- Check Output for errors.
-- Report exactly what is implemented, what was actually tested, and any blockers.
-
-Do not publish, spend Robux, create live Marketplace products or configure purchase IDs.
+Use documented defaults for routine decisions. If a minor detail is unspecified, choose the simplest maintainable option and continue. Be concise, avoid repeated inspections and planning, and prioritize a working tested game over lengthy explanations. Never claim tests or saves that did not happen.
