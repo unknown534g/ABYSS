@@ -1,22 +1,38 @@
-Use this public repository:
-https://github.com/unknown534g/QuipClub.git
+Repository:
+https://github.com/unknown534g/The-Clue-Bureau.git
 
 Checkout branch: game/odd-and-found
 
-Read CLAUDE_TASK.md and AGENTS.md, then follow the exact reading order in ODD_AND_FOUND/CLAUDE_TASK.md. Do not read other legacy project documents elsewhere in the repository.
+Read CLAUDE_TASK.md and AGENTS.md, then read only the active files listed in ODD_AND_FOUND/CLAUDE_TASK.md. Do not inspect unrelated legacy documents or other branches.
 
-Build The Clue Bureau as specified. Create a fresh Baseplate place and save it as D:\ClueBureau.rbxl. Do not open, edit, reuse or overwrite D:\QuipClub.rbxl or reuse any QuipClub code, assets, IDs, remotes or place files.
+## Goal: a playable 10-minute vertical-slice prototype
 
-Keep the game simple and UI-first, with a polished 2.5D miniature detective office, not a walkable 3D world. Build one complete solo starter case first. A new player must start within 15 seconds and record a genuinely useful clue within 60 seconds. Make the accomplishment subtle and earned, not corny or overproduced.
+Create a completely new Roblox Baseplate place and save it as D:\ClueBureau.rbxl.
 
-After the first case, add the initial choice of one of three NPC coworkers and one office identity detail. Preserve solo play as a complete experience.
+Do not open, modify, reuse or overwrite D:\QuipClub.rbxl. Do not reuse QuipClub code, assets, UI, IDs, remotes or game logic. Work only in the new place.
 
-The game must also include two social paths, implemented in roadmap order:
-- Co-op Investigation for 2–4 friends: one shared case, shared evidence board, everyone can find and pin clues together, and safe continuation if someone leaves.
-- Case Race: optional friendly competition on the exact same case version, using fair scoring based on deduction accuracy and evidence quality; time is only a tie-breaker. Add personal records first, wider leaderboards later.
+Build only this first playable slice:
 
-Do not let social features delay the first complete solo case. Never fake online players. Do not shame losing players or create streak punishment, paid entries, paid hints or pay-to-win advantages.
+1. A polished, simple 2.5D detective office home screen. Use a strong ScreenGui layout with layered cards and a small ViewportFrame diorama only if it is quick and reliable. No walkable 3D world.
+2. One complete solo case: The Moonlight Medal Mix-Up.
+3. Three clear evidence interactions: inspect the fair photo, compare the event schedule, and inspect the mislabeled padded box / prop checklist.
+4. A simple evidence notebook that records discoveries.
+5. A fair final deduction with clear answer choices and a concise explanation of why the answer is correct.
+6. Within the first 60 seconds, the player must make one genuinely useful observation and see it recorded as their first lead. Use understated feedback: clue card slides into the file, a small stamp appears, and progress updates to "1 lead found". No corny praise, fake reward, confetti spam, long tutorial or shop popup.
+7. After solving the case, show a casebook stamp and let the player choose one of three starter NPC coworkers. Show one simple office identity choice if time allows.
 
-Design future monetization around optional cosmetics and fixed, previewable case expansions. No live purchases, product IDs, shop purchase prompts, publishing or Robux spending during this prototype.
+## Hard scope limit
 
-Save frequently. Test the first case end-to-end, the 60-second clue milestone, desktop/phone layouts, and then co-op and Case Race as those milestones are implemented. Report what is actually implemented and tested, plus specific blockers. Avoid repeated inspections and long planning; read the specs once and start building.
+Time-box implementation to about 10 minutes. Prioritize a working end-to-end case over perfect art or future features. Do not build co-op, Case Race, leaderboards, DataStores, a shop, extra cases, a full hiring economy, visitor system or complex progression now. Those systems are already designed in the specs and belong to later milestones. Keep the architecture clean enough to add them later.
+
+Use only a small number of scripts and components. Avoid unnecessary frameworks, repeated inspections, extra research and long planning. Do not create nonfunctional buttons or placeholder systems. If the full slice cannot fit, finish the playable case loop first and clearly list what remains.
+
+## Test and handoff
+- Save D:\ClueBureau.rbxl.
+- Press Play and complete the case from start to solution.
+- Confirm the first meaningful clue is recorded within 60 seconds.
+- Check desktop layout and one narrow/mobile layout.
+- Check Output for errors.
+- Report exactly what is implemented, what was actually tested, and any blockers.
+
+Do not publish, spend Robux, create live Marketplace products or configure purchase IDs.
