@@ -36,3 +36,13 @@ A new player should be able to:
 
 ## Working title note
 "The Clue Bureau" is a creative working title, not a confirmed Roblox experience name, trademark, or legally cleared brand. Search Roblox, relevant app stores, web domains, and trademark databases before release. Do not block prototype development on naming research.
+
+
+## Social play and friendly competition
+
+The game has three distinct ways to play:
+- **Solo Cases:** full experience for players who are alone.
+- **Co-op Investigation:** 2–4 friends work together on one shared evidence board, inspect clues, and agree on a deduction.
+- **Case Race:** players solve the same fixed case challenge independently and compare a transparent score. Accuracy and evidence quality matter more than speed.
+
+Competition is friendly and optional. No pay-to-win, paid hints, entry fees, streak loss or public shaming. See `COOP_AND_COMPETITION.md`.
