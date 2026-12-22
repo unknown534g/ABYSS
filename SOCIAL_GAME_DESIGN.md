@@ -14,16 +14,28 @@ This is a social party game, not a friendship diagnostic. Scores are temporary g
 - No required voice chat, text chat, or external app.
 - Core play must work with mouse, touch, keyboard, and gamepad.
 
-## Core loop
+## Psychology-informed design principles
+
+Use motivation research to make play satisfying, not coercive. The game should earn repeat visits because the social rounds are fun and friction is low.
+
+- **Relatedness:** create moments where friends feel connected: shared reveals, funny discoveries, team reactions, and positive group recaps. Do not frame scores as a true measure of friendship.
+- **Autonomy:** let the group choose modes, prompt categories, round length, and whether to skip a prompt. Avoid pressuring anyone to answer personal questions.
+- **Competence:** make rules obvious, actions easy to understand, and feedback immediate. Show exactly why points were awarded.
+- **Flow:** keep each phase short and purposeful, with a clear goal, immediate feedback, and no needless dead time. Match the pace to a casual group rather than demanding fast reflexes.
+- **Social comfort:** keep prompts simple enough to answer in a group, but provide private answer entry where needed. Never require someone to perform, disclose a secret, or become the target of a negative vote.
+
+### Core loop
 1. Join a server and land on the QuipClub home/lobby UI.
 2. Join the current party or create the session as host.
 3. Choose a mode and a curated prompt pack.
 4. Read the rules in one short, skippable card.
 5. Play short rounds with a visible phase indicator and timer.
-6. Reveal everyone’s choices together.
-7. Award points and show a round recap.
+6. Reveal everyone’s choices together as soon as the round is ready to resolve.
+7. Award points and show an immediate, clear round recap.
 8. Rotate the Spotlight / next decision maker.
 9. End with a group recap and a one-tap replay option.
+
+**Never add an artificial 20-minute wait to reveal completed results, then charge Robux to skip it.** A wait caused by other players answering must be short, clearly timed, and have a free timeout/continue path. The default result should be immediate once everyone has answered or the fair timeout ends.
 
 ## MVP mode: Guess My Answer
 
