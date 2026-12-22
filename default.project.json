@@ -1,10 +1,10 @@
 {
-  "name": "OddAndFound",
+  "name": "ClueBureau",
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
-      "OddAndFound": {
+      "ClueBureau": {
         "$className": "Folder",
         "Shared": {
           "$path": "src/shared"
@@ -19,7 +19,7 @@
     },
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "OddAndFound": {
+      "ClueBureau": {
         "$path": "src/server"
       }
     },
@@ -27,7 +27,7 @@
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
-        "OddAndFoundClient": {
+        "ClueBureauClient": {
           "$path": "src/client"
         }
       }
