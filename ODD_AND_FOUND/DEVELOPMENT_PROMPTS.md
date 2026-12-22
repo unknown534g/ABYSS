@@ -10,7 +10,7 @@ The prompts are intentionally staged so Claude spends tokens building the game, 
 - Read the active source of truth in root `CLAUDE_TASK.md`, `AGENTS.md`, and the relevant files inside `ODD_AND_FOUND/`.
 - The only Roblox place for this game is `D:\ClueBureau.rbxl`. Never open or modify `D:\QuipClub.rbxl` or reuse any QuipClub/previous-project scripts, assets, IDs, remotes, code or place files.
 - Work in the existing Clue Bureau project once created. Do not recreate working systems or start over.
-- Keep the game UI-first with a polished 2.5D miniature office. Use ScreenGui for the interface and a small number of ViewportFrames for contained 3D dioramas, characters and evidence objects. No walkable 3D map.
+- Keep the game UI-first with a polished 2.5D miniature office made primarily from layered 2D illustrations and ScreenGui. All coworkers and human characters must be drawn 2D art, never Roblox avatars or 3D character models. ViewportFrames are optional for non-character objects only. No walkable 3D map.
 - Keep solo play complete. Co-op and competition are optional social modes, never a requirement to progress.
 - Keep content fictional, lighthearted and age-appropriate.
 - Make all progress and rewards server-authoritative. Validate all client requests.
