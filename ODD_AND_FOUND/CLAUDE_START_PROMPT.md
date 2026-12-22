@@ -1,6 +1,6 @@
 Continue with the new game specified in `ODD_AND_FOUND/CLAUDE_TASK.md` on branch `game/odd-and-found`.
 
-Read the active Odd & Found specification files once, in the order listed in `ODD_AND_FOUND/CLAUDE_TASK.md`, then implement the roadmap in order. The product working title in the current spec is **The Clue Bureau**.
+Read the active The Clue Bureau specification files once, in the order listed in `ODD_AND_FOUND/CLAUDE_TASK.md`, then implement the roadmap in order. The product working title in the current spec is **The Clue Bureau**.
 
 Critical: create a fresh Roblox place at `D:\ClueBureau.rbxl`. Do not open, modify, reuse, overwrite or publish `D:\QuipClub.rbxl` or any previous project. The current task is a new game, not a QuipClub feature update.
 
