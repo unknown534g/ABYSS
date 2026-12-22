@@ -1,41 +1,73 @@
-# CLAUDE TASK — ABYSS CURRENT EXECUTION
+# CLAUDE TASK — QUIPCLUB
 
-**Read this file first.** This is the single current task entry point. For visual decisions, `MODERN_SIMULATOR_VISUAL_SPEC.md` is authoritative over older portal/lobby wording. Before making visual decisions, open `VISUAL_REFERENCE_BOARD.md` and inspect the embedded game screenshots.
+**Read this file first. It is the only active task entry point.** This branch starts a new game. The former ABYSS project is retired on this branch and must not influence the new game.
 
-## Current objective
+## Product
 
-Fix the existing new Hub's basic playability, then replace its rejected blockout appearance with the modern simulator-town direction in `MODERN_SIMULATOR_VISUAL_SPEC.md`, using `VISUAL_REFERENCE_BOARD.md` as a concrete visual benchmark. The current Hub is reported to exist in Edit mode with 22 inserted meshes, but its terrain/collision and player spawn have not been verified. Do not assume it works.
+Working title: **QuipClub**  
+Tagline: **Your crew. Your answers. Your chaos.**  
+Genre: UI-only multiplayer social party game for Roblox.  
+Player count: 2–8 per server.  
+Camera/gameplay: no walkable map, no character movement, no 3D environment. The experience is played through a full-screen, responsive 2D interface.
 
-## One bounded execution sequence
+Read, in order:
+1. `README.md`
+2. `AGENTS.md`
+3. `SOCIAL_GAME_DESIGN.md`
+4. `UI_DESIGN_SYSTEM.md`
+5. `TECHNICAL_ARCHITECTURE.md`
+6. `CONTENT_SAFETY.md`
+7. `IMPLEMENTATION_ROADMAP.md`
+8. `MEMORY_AND_STUDIO_RESET.md`
+9. `PROJECT_STATE.md`
 
-1. Inspect the exact current Studio state once. Preserve all unsaved work and the old `Lobby` and `Prototype_Shallows`.
-2. Stop Play mode. Fix the Hub ground locally within its designated bounds only. The previous report identified a FillBall sand base burying the walkable plaza; verify and correct that specific obstruction. Ensure mesh assets are anchored.
-3. Add a safe Hub spawn point and route the new player spawn to it. Disable the legacy Lobby spawn, but do not delete the legacy Lobby or backups.
-4. Save the place.
-5. Run one fresh Play test. Verify the Hub meshes remain, the character spawns safely, and the player can walk across the plaza and main path. If this fails, fix the specific failure, then run one final verification test. Do not loop Play/Stop diagnostics.
-6. Once the Hub is playable, stop extending the current portal-blockout design. Rebuild its visual composition according to `MODERN_SIMULATOR_VISUAL_SPEC.md` and the screenshot references in `VISUAL_REFERENCE_BOARD.md`: no portals, no empty pads, no generic pillar arches. Build a cohesive connected simulator town with actual modeled service buildings and a strong landmark.
-7. Use Blender ArtKit_v2 assets already available locally. Do not rebuild valid assets. Routine local Blender modeling, renders, exports, and reversible Studio work may proceed. Do not spend Robux, publish, or perform paid uploads.
-8. Add actual in-world service destinations: Shop, hoverboard showroom/test loop, creature gallery, upgrades/skills, quests/daily rewards, and six physical zone routes. No fake buttons or empty pads.
-9. Capture actual Roblox Studio screenshots at spawn and ground level. Compare them against the reference board for composition, polish, density, color, and readability. Report exact work, test result, and remaining work.
+Do **not** read or follow the old ABYSS documents, scripts, map specs, creature specs, simulator specs, Blender instructions, or asset references. They are legacy material only. This file and the QuipClub documents above supersede them.
 
-## Hard constraints
+## Immediate execution order
 
-- The old `Workspace.Lobby` and `Workspace.Prototype_Shallows` are rejected legacy content. Preserve them unchanged as rollback/reference. Do not use their layout as the new design.
-- No portal pads, portal arches, or six-portal plaza. Older repository documents may contain these requirements; this task and `MODERN_SIMULATOR_VISUAL_SPEC.md` supersede them.
-- No visible primitive blockout parts as final art.
-- Players walk/run on solid ground. No underwater swimming locomotion, oxygen meter, or dive timer.
-- Do not copy Pet Simulator 99 assets, exact layouts, UI, icons, or branding. Use the reference board only for broad quality and presentation standards.
-- Do not delete backups, publish, spend Robux, configure paid products, or use production DataStores.
-- Do not spend the session repeatedly starting/stopping Play, re-reading the same documents, or writing plans. Execute the sequence and save checkpoints.
-- Never claim completion from hierarchy counts alone. Supply actual screenshots and Play-mode evidence.
+### Stage 0 — Reset safely
+1. Confirm the connected Roblox Studio place before editing.
+2. Save a full local backup of the existing ABYSS place as an `.rbxlx` or `.rbxl` file outside the active project, preferably under `C:\Users\selim\ABYSS_Assets\_LegacyBackup\`. Confirm the file exists and is non-empty.
+3. Do not delete the user's local ABYSS source folder, original Blender files, FBX files, or backups.
+4. Clear ABYSS-specific instances and scripts from the active Studio place only after the backup is verified. Remove the old map, terrain, models, old RemoteEvents, scripts, GUIs, folders, and ABYSS-specific runtime setup. Keep only the minimal default infrastructure needed to create QuipClub.
+5. The old Roblox place ID `133167205383260` and universe/game ID `10790568813` belong to ABYSS. **Do not publish QuipClub to that existing experience.** Do not overwrite or update the public/live ABYSS experience. Work locally in Studio and save a separate local QuipClub place file. A new QuipClub Roblox experience must be created/selected before any future publish; owner approval is required.
+6. If Claude's persistent memory feature is available, remove only ABYSS-project-specific memories and replace them with QuipClub. If persistent memory cannot be edited from this session, say so plainly and follow this repository as the sole source of truth. Do not claim memory was deleted unless verified.
 
-## Source of truth order
+### Stage 1 — Build the UI foundation
+1. Set up the new Rojo hierarchy from `default.project.json` and create clean source folders under `src/`.
+2. Build the full-screen QuipClub interface, design tokens, responsive layout, navigation, loading state, and accessible input states.
+3. The first screen must already look like a polished released game, not a Roblox template or default ScreenGui.
+4. Create the party lobby flow: host/quick play, player roster, invite affordance, mode/pack selection, and ready/start states. Do not fake a working invite or room code if its backend is not implemented.
 
-1. This file for the immediate task and execution order.
-2. `MODERN_SIMULATOR_VISUAL_SPEC.md` for current Hub design and visual acceptance.
-3. `VISUAL_REFERENCE_BOARD.md` for concrete screenshot references and visual comparison criteria.
-4. `GAME_DESIGN.md`, `STYLE_GUIDE.md`, `SIMULATOR_UI_SPEC.md`, and `HOVERBOARD_SPEC.md` for game systems and style.
-5. `PROJECT_STATE.md` and `CURRENT_HANDOFF.md` for verified project facts, not as permission to ignore this task.
-6. Older instructions that request portal plazas are superseded.
+### Stage 2 — Build one complete playable mode
+Implement **Guess My Answer** end to end before building more modes:
+1. 2–8 players in one server session.
+2. A rotating Spotlight player privately answers a curated multiple-choice prompt.
+3. Other players predict the Spotlight player's answer without seeing it.
+4. Reveal the real answer and predictions simultaneously.
+5. Award points on the server, rotate the Spotlight player, and continue for the configured rounds.
+6. Handle joins/leaves, host departure, timeout, invalid/duplicate input, and session end.
 
-Before ending a session, update `PROJECT_STATE.md`, `CURRENT_HANDOFF.md`, and `implementation/v2/STATUS.md` with evidence-based facts. Keep this task file current and concise.
+A polished, correct mode is more important than four unfinished modes.
+
+### Stage 3 — Add modes after the first mode passes
+Add Majority Rules, This or That, and Most Likely To only after the core mode is tested. Keep all prompts curated and friendly. See `CONTENT_SAFETY.md`.
+
+### Stage 4 — QA and polish
+Test with Roblox Studio's local server and multiple clients. Verify server-authoritative scoring, UI layouts at desktop and mobile aspect ratios, all session transitions, and error states. Capture actual Studio screenshots and video only if available. Do not claim a test that was not run.
+
+## Non-negotiable constraints
+- UI-first 2D experience. No Blender, meshes, terrain, 3D lobby, portals, pets, hoverboards, exploration, or character movement.
+- Never reuse ABYSS assets, scripts, game systems, or visual identity.
+- Use native Roblox UI instances and original UI composition; do not use random free models or default Roblox menu styling.
+- Do not copy another game's branding, exact UI, icons, layouts, or prompt text.
+- No free-text player-generated prompts in the MVP. Use curated content only.
+- No custom chat system. Use Roblox platform features only where appropriate.
+- No paid APIs, paid assets, asset uploads with fees, Robux spending, gamepasses, or Developer Products during the MVP.
+- Do not publish. Do not change or overwrite the old ABYSS live experience.
+- Back up before resetting. Never delete the only copy of user assets or backups.
+- Make actual changes. Avoid repeated inspection loops and long theoretical plans.
+- Save checkpoints and report exact files/instances changed, tests run, evidence, and remaining work.
+
+## First deliverable
+A new QuipClub local place with the old ABYSS content removed from the active Studio workspace, a beautiful responsive home/lobby UI, a functioning 2–8 player party session, and one complete Guess My Answer round loop. Do not expand scope before this works.
