@@ -32,6 +32,11 @@ The sole active specification is `ODD_AND_FOUND/`. Begin with `ODD_AND_FOUND/CLA
 - Staff are fictional NPC coworkers. Never represent them as real players.
 - Custom free text is out of scope for the MVP unless Roblox TextService filtering and moderation flows are designed and tested.
 
+## Social systems
+- Follow `ODD_AND_FOUND/COOP_AND_COMPETITION.md` for optional shared co-op and fair competition.
+- Solo play is always complete; no player waits for matchmaking.
+- Co-op shared clue state and Case Race scoring are server-authoritative. Time is only a tie-breaker. Never fake players or grant paid advantages.
+
 ## Testing and reporting
 - Test solo first, then two-player co-op, then reconnect/leave behavior.
 - Check Output for errors and test a complete case from start to conclusion.
