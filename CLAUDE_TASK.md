@@ -66,6 +66,7 @@ Test with Roblox Studio's local server and multiple clients. Verify server-autho
 - No free-text player-generated prompts in the MVP. Use curated content only.
 - No custom chat system. Use Roblox platform features only where appropriate.
 - No paid APIs, paid assets, asset uploads with fees, Robux spending, gamepasses, or Developer Products during the MVP.
+- Follow `MONETIZATION_SPEC.md`: no artificial result waits, pay-to-skip reveals, pay-to-win, paid random rewards, false urgency, or pressure-based purchases. Consider only optional, transparent cosmetics/fixed-content purchases after the free game is proven fun.
 - Do not publish. Do not change or overwrite the old ABYSS live experience.
 - Back up before resetting. Never delete the only copy of user assets or backups.
 - Make actual changes. Avoid repeated inspection loops and long theoretical plans.
