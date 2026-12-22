@@ -14,3 +14,6 @@ Save frequently. Test the first case from start to resolution, verify first-minu
 
 
 Social features are part of the design: implement optional 2–4 player Co-op Investigation and friendly Case Race competition according to `COOP_AND_COMPETITION.md`, but follow the roadmap. Do not delay the first polished solo case. Co-op must share one evidence board and allow friends to find clues together. Competition must use identical fixed case versions and fair scoring, with accuracy/evidence quality ahead of speed.
+
+
+Social mode design is fully specified in `COOP_AND_COMPETITION.md`. Do not start with co-op matchmaking; first ship the complete solo case and initial identity choices, then implement 2–4 player shared investigation and finally Case Race scoring. The first sendable entry point is the root `CLAUDE_START_PROMPT.md`.
