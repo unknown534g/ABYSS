@@ -20,6 +20,8 @@ Read, in order:
 7. `IMPLEMENTATION_ROADMAP.md`
 8. `MEMORY_AND_STUDIO_RESET.md`
 9. `PROJECT_STATE.md`
+10. `GAME_PSYCHOLOGY_RESEARCH.md`
+11. `MONETIZATION_SPEC.md`
 
 Do **not** read or follow the old ABYSS documents, scripts, map specs, creature specs, simulator specs, Blender instructions, or asset references. They are legacy material only. This file and the QuipClub documents above supersede them.
 
