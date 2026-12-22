@@ -7,20 +7,27 @@
       "QuipClub": {
         "$className": "Folder",
         "Shared": {
-          "$path": "src/shared"
+          "$className": "Folder"
+        },
+        "Remotes": {
+          "$className": "Folder"
         }
       }
     },
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "QuipClub": {
-        "$path": "src/server"
+        "$className": "Folder"
       }
     },
     "StarterGui": {
       "$className": "StarterGui",
       "QuipClubUI": {
-        "$path": "src/ui"
+        "$className": "ScreenGui",
+        "$properties": {
+          "ResetOnSpawn": false,
+          "DisplayOrder": 100
+        }
       }
     },
     "StarterPlayer": {
@@ -28,7 +35,7 @@
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "QuipClubClient": {
-          "$path": "src/client"
+          "$className": "Folder"
         }
       }
     }
