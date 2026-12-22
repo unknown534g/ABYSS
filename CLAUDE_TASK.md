@@ -1,4 +1,4 @@
-# ACTIVE TASK — ODD & FOUND
+# ACTIVE TASK — THE CLUE BUREAU
 
 This branch is dedicated to the new Roblox project **The Clue Bureau** (working title). The complete and only active product specification is in `ODD_AND_FOUND/`.
 
@@ -10,13 +10,14 @@ This branch is dedicated to the new Roblox project **The Clue Bureau** (working 
 5. `ODD_AND_FOUND/AGENCY_AND_STAFF.md`
 6. `ODD_AND_FOUND/PLAYER_IDENTITY_AND_PROGRESSION.md`
 7. `ODD_AND_FOUND/CONTENT_BIBLE.md`
-8. `ODD_AND_FOUND/UI_VISUAL_DESIGN.md`
-9. `ODD_AND_FOUND/ECONOMY_AND_MONETIZATION.md`
-10. `ODD_AND_FOUND/TECHNICAL_ARCHITECTURE.md`
-11. `ODD_AND_FOUND/SAFETY_AND_PRIVACY.md`
-12. `ODD_AND_FOUND/ROADMAP_AND_ACCEPTANCE.md`
-13. `ODD_AND_FOUND/COMPETITIVE_RESEARCH.md`
-14. `ODD_AND_FOUND/PROJECT_STATE.md`
+8. `ODD_AND_FOUND/ONBOARDING_AND_PACING.md`
+9. `ODD_AND_FOUND/UI_VISUAL_DESIGN.md`
+10. `ODD_AND_FOUND/ECONOMY_AND_MONETIZATION.md`
+11. `ODD_AND_FOUND/TECHNICAL_ARCHITECTURE.md`
+12. `ODD_AND_FOUND/SAFETY_AND_PRIVACY.md`
+13. `ODD_AND_FOUND/ROADMAP_AND_ACCEPTANCE.md`
+14. `ODD_AND_FOUND/COMPETITIVE_RESEARCH.md`
+15. `ODD_AND_FOUND/PROJECT_STATE.md`
 
 ## Critical project separation
 - This is a new game, not a QuipClub update.
@@ -26,6 +27,9 @@ This branch is dedicated to the new Roblox project **The Clue Bureau** (working 
 - Create a separate local place named `D:\ClueBureau.rbxl` from a fresh Baseplate template. Confirm the active Studio document before editing.
 - Never publish or spend Robux. Do not create live products or invent product IDs.
 - The game is UI-first with a stylized 2.5D office diorama. It is not a walkable 3D simulator.
+
+## First-minute requirement
+A new player must begin investigating within 15 seconds and record a meaningful clue within 60 seconds. Use `ODD_AND_FOUND/ONBOARDING_AND_PACING.md`. Keep the first session simple: one case, one clear clue interaction, one first-case completion, then one recruit choice and one office identity choice.
 
 ## Execution
 Follow the ordered milestones in `ODD_AND_FOUND/ROADMAP_AND_ACCEPTANCE.md`. Build a small, complete, playable vertical slice first. Preserve work, save frequently, test in Studio, and report exact implementation and test results. Do not claim a feature is tested unless it was actually exercised.
