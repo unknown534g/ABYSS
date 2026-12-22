@@ -1,11 +1,11 @@
-# Odd & Found — Agent Rules
+# The Clue Bureau — Agent Rules
 
 ## Source of truth
 The sole active specification is `ODD_AND_FOUND/`. Begin with `ODD_AND_FOUND/CLAUDE_TASK.md`. Ignore other historical root-level project documents and all previous-project specifications. Never infer that a script, asset, place, ID, or system from another game should be reused.
 
 ## Project identity and separation
-- Project: Odd & Found (working title), a whimsical detective-agency mystery game.
-- Work only in a separate fresh local place: `D:\OddAndFound.rbxl`.
+- Project: The Clue Bureau (working title), a whimsical detective-agency mystery game.
+- Work only in a separate fresh local place: `D:\ClueBureau.rbxl`.
 - Do not open or modify `D:\QuipClub.rbxl`, any QuipClub project, any previous game, or any unrelated asset folder.
 - Verify the active Studio document before every write session.
 - Never publish, spend Robux, create real Marketplace products, or use live product IDs without explicit later approval.
