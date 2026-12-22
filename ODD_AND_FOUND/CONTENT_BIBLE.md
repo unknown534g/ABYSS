@@ -66,3 +66,17 @@ For every case define the answer before writing clues:
 - Red herrings must be disproven by discoverable evidence.
 - Players can revisit clues.
 - Do not turn every case into suspect interrogation. Rotate timeline, matching, visual differences, document comparison, pattern recognition, spatial arrangement and object inspection.
+
+
+## Starter-case implementation order
+The tutorial-free first clue must be a real timeline deduction:
+- Evidence A: the fair photo is timestamped **12:10 PM** and clearly shows the Moonlight Medal on its display stand.
+- Evidence B: the event schedule says the display was cleared at **12:20 PM** for the paint demonstration.
+- Ask: **"What do these two records tell you?"**
+- Correct observation: **"The medal was still on display at 12:10, and the display was cleared later."**
+- On a correct selection, log the clue as **"Display timeline confirmed"**. The player has now made a useful deduction, not merely clicked an object.
+- If the player chooses incorrectly, offer a neutral nudge to compare the timestamps; do not punish or take away progress.
+
+Later case beats reveal the temporary padded box, the loose label, the prop-shelf checklist and the ribbon in the rehearsal photo. Final explanation should make clear that it was a harmless chain of mix-ups and identify where the medal is.
+
+Keep the complete first case compact. Do not require every planned feature (staff assignments, visitors, shop, furniture inventory, multiplayer) to be built before this case can ship.
