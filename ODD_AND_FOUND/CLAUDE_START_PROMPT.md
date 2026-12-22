@@ -1,0 +1,13 @@
+Continue with the new game specified in `ODD_AND_FOUND/CLAUDE_TASK.md` on branch `game/odd-and-found`.
+
+Read the active Odd & Found specification files once, in the order listed in `ODD_AND_FOUND/CLAUDE_TASK.md`, then implement the roadmap in order. The product working title in the current spec is **The Clue Bureau**.
+
+Critical: create a fresh Roblox place at `D:\ClueBureau.rbxl`. Do not open, modify, reuse, overwrite or publish `D:\QuipClub.rbxl` or any previous project. The current task is a new game, not a QuipClub feature update.
+
+Keep the design simple and UI-first with a polished 2.5D miniature office using ScreenGui and a small number of ViewportFrames. No walkable 3D world. Make solo play complete; co-op is optional and comes after the solo case works.
+
+Implement one polished starter case, **The Moonlight Medal Mix-Up**. The first-time player must perform a meaningful observation and record a useful clue within 60 seconds, without a long tutorial, fake reward, exaggerated praise, confetti spam or purchase prompts. After the first case, let the player choose one of three clearly differentiated NPC coworkers and one office identity detail.
+
+Prioritize a working end-to-end experience over a large feature count. Follow the monetization boundary: no live shop, product IDs, purchase prompts, paid hints, paid random hiring or pay-to-win. Design later revenue around optional, clearly previewed cosmetics and fixed story expansions only.
+
+Save frequently. Test the first case from start to resolution, verify first-minute onboarding, inspect phone/desktop layouts, and report exactly what is implemented, tested and still blocked. Do not publish or spend Robux.
